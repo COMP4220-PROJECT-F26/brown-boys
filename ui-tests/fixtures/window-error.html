@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Study Planner</title>
+    <style>:root {
+    --ink:#17243d;
+    --muted:#64718a;
+    --blue:#3159d7;
+    --blue-dark:#2446b6;
+    --line:#e0e6f0;
+    --pale:#edf2ff;
+    --bg:#f5f7fc;
+    --green:#24714b;
+    --radius:16px
+}
+
+* {
+    box-sizing:border-box
+}
+
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.55;
+    font-size:16px
+}
+
+main {
+    max-width:1080px;
+    margin:0 auto;
+    padding:28px 32px 40px
+}
+
+a {
+    color:var(--blue)
+}
+
+h1,h2,h3,h4,p {
+    margin-top:0
+}
+
+h1,h2,h3 {
+    line-height:1.25;
+    letter-spacing:-.025em
+}
+
+h1 {
+    font-size:clamp(30px,4vw,40px);
+    margin-bottom:12px
+}
+
+h2 {
+    font-size:clamp(24px,3vw,29px);
+    margin-bottom:10px
+}
+
+h3 {
+    font-size:19px;
+    margin-bottom:18px
+}
+
+h4 {
+    font-size:16px
+}
+
+small {
+    font-size:13px
+}
+
+p {
+    margin-bottom:16px
+}
+
+button,input,select {
+    font:inherit
+}
+
+button,.button-link {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:46px;
+    padding:11px 18px;
+    border:1px solid transparent;
+    border-radius:10px;
+    background:var(--blue);
+    color:white;
+    font-weight:650;
+    font-size:14px;
+    cursor:pointer;
+    line-height:1.3;
+    text-decoration:none
+}
+
+button:hover,.button-link:hover {
+    background:var(--blue-dark)
+}
+
+button:disabled {
+    opacity:.55;
+    cursor:wait
+}
+
+.secondary {
+    background:#edf2ff;
+    color:var(--blue);
+    border-color:#e3eaff
+}
+
+.secondary:hover {
+    background:#e0e9ff
+}
+
+.danger {
+    background:#fff1f1;
+    color:#a33434
+}
+
+.danger:hover {
+    background:#ffe3e3
+}
+
+.quiet {
+    padding:6px 10px;
+    min-height:34px;
+    background:transparent;
+    color:var(--muted);
+    border-color:var(--line);
+    font-size:13px
+}
+
+.quiet:hover {
+    background:#f0f3fa;
+    color:var(--ink)
+}
+
+label {
+    display:grid;
+    gap:7px;
+    font-size:14px;
+    font-weight:650;
+    min-width:0
+}
+
+label small {
+    font-weight:400;
+    line-height:1.45;
+    color:var(--muted)
+}
+
+input,select {
+    width:100%;
+    min-width:0;
+    min-height:48px;
+    padding:11px 12px;
+    border:1px solid #c4cede;
+    background:#fff;
+    color:var(--ink);
+    border-radius:9px
+}
+
+input::placeholder {
+    color:#8d98aa
+}
+
+input:focus,select:focus {
+    border-color:var(--blue)
+}
+
+:focus-visible {
+    outline:3px solid #91aaf5;
+    outline-offset:3px
+}
+
+h2:focus,#wizard-content:focus {
+    outline:none
+}
+
+[hidden] {
+    display:none!important
+}
+
+.skip-link {
+    position:fixed;
+    left:12px;
+    top:-80px;
+    padding:12px;
+    background:white;
+    z-index:10
+}
+
+.skip-link:focus {
+    top:12px
+}
+
+.muted {
+    color:var(--muted)
+}
+
+.app-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding-bottom:28px
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    font-weight:750;
+    color:var(--ink);
+    font-size:19px
+}
+
+.brand-icon {
+    display:grid;
+    place-items:center;
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    background:var(--blue);
+    color:white;
+    font-size:21px
+}
+
+.header-note,.app-footnote {
+    font-size:13px;
+    color:var(--muted)
+}
+
+.page-intro {
+    margin:18px 0 30px
+}
+
+.eyebrow {
+    font-size:11px;
+    letter-spacing:.13em;
+    font-weight:750;
+    color:var(--blue);
+    margin-bottom:10px
+}
+
+.intro-copy {
+    color:var(--muted);
+    max-width:620px;
+    font-size:16px
+}
+
+.wizard-nav {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:6px;
+    background:white;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:7px;
+    margin-bottom:32px
+}
+
+.wizard-nav a {
+    display:flex;
+    gap:11px;
+    align-items:center;
+    padding:13px 12px;
+    color:var(--muted);
+    text-decoration:none;
+    border-radius:10px
+}
+
+.wizard-nav a strong {
+    display:block;
+    font-size:14px
+}
+
+.wizard-nav a small {
+    display:block;
+    font-size:12px;
+    margin-top:2px
+}
+
+.wizard-nav a:hover {
+    background:#f5f7fc
+}
+
+.wizard-nav a[aria-current="step"] {
+    background:var(--pale);
+    color:var(--blue)
+}
+
+.step-number {
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+    width:30px;
+    height:30px;
+    background:#f0f3f9;
+    border-radius:50%;
+    font-size:13px;
+    font-weight:750
+}
+
+.wizard-nav a[aria-current="step"] .step-number {
+    background:var(--blue);
+    color:white
+}
+
+.step-heading {
+    margin:0 0 24px
+}
+
+.step-heading>p:last-child {
+    max-width:700px;
+    color:var(--muted);
+    margin-bottom:0
+}
+
+.step-panel {
+    scroll-margin-top:20px
+}
+
+.step-panel+.step-panel {
+    margin-top:48px
+}
+
+.wizard-ready .step-panel+.step-panel {
+    margin-top:0
+}
+
+.panel,.exam-card,.availability-day {
+    background:white;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+    margin:18px 0
+}
+
+.exam-form {
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    align-items:start;
+    gap:20px
+}
+
+.exam-form>button {
+    grid-column:1/-1;
+    justify-self:start
+}
+
+.step-footer {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    margin-top:24px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+    font-size:13px
+}
+
+.footer-actions,.inline-actions,.exam-tools {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap
+}
+
+.text-link {
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none
+}
+
+.text-link:hover {
+    text-decoration:underline
+}
+
+.helper-box {
+    background:#edf2ff;
+    border:1px solid #dae4ff;
+    border-radius:12px;
+    padding:17px 20px;
+    color:#425578;
+    font-size:14px;
+    margin:20px 0
+}
+
+.helper-box strong {
+    color:var(--ink)
+}
+
+.helper-box p {
+    margin:5px 0 0
+}
+
+.helper-box p strong {
+    font-weight:650
+}
+
+.notice,.plan-notice {
+    background:var(--pale);
+    border:1px solid #dbe5ff;
+    color:#425578;
+    padding:17px 20px;
+    border-radius:12px;
+    margin:18px 0;
+    font-size:14px
+}
+
+.error,.wizard-warning {
+    padding:12px 14px;
+    background:#fff0f0;
+    border:1px solid #f5d4d4;
+    border-radius:9px;
+    color:#a02b2b;
+    font-size:14px;
+    margin:12px 0
+}
+
+.save-message {
+    background:#e9f7ef;
+    color:#1d6941;
+    border:1px solid #ccebd9;
+    border-radius:10px;
+    padding:12px 16px;
+    margin-bottom:22px;
+    font-size:14px
+}
+
+.empty {
+    padding:20px 0;
+    color:var(--muted);
+    font-size:14px
+}
+
+.saved-exams>h3 {
+    margin-top:28px;
+    margin-bottom:12px
+}
+
+.exam-header {
+    display:flex;
+    align-items:start;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap
+}
+
+.exam-header h3 {
+    margin:0 0 6px;
+    font-size:20px
+}
+
+.exam-fields {
+    flex:1;
+    min-width:210px
+}
+
+.exam-fields p {
+    margin:0;
+    color:var(--muted);
+    font-size:14px
+}
+
+.exam-fields label+label {
+    margin-top:12px
+}
+
+.exam-choice {
+    margin-top:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    border-top:1px solid var(--line);
+    padding-top:16px
+}
+
+.exam-choice small {
+    color:var(--muted)
+}
+
+.exam-tools button {
+    min-height:36px;
+    font-size:13px;
+    padding:8px 12px
+}
+
+.topic-selector {
+    max-width:430px
+}
+
+.topic-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    margin-bottom:16px;
+    flex-wrap:wrap
+}
+
+.topic-heading h3 {
+    margin:0 0 5px
+}
+
+.topic-heading p {
+    margin:0;
+    color:var(--muted);
+    font-size:14px
+}
+
+.topic-summary {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:14px 0 22px
+}
+
+.topic-summary span {
+    background:#f3f6fc;
+    padding:6px 10px;
+    border-radius:7px;
+    font-size:13px;
+    color:var(--muted)
+}
+
+.table-wrap {
+    overflow-x:auto
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px
+}
+
+th,td {
+    padding:14px 10px;
+    text-align:left;
+    border-bottom:1px solid var(--line);
+    vertical-align:middle;
+    overflow-wrap:anywhere
+}
+
+th {
+    font-size:12px;
+    color:var(--muted);
+    font-weight:650;
+    background:#f8faff
+}
+
+.topic-row td:first-child {
+    min-width:155px
+}
+
+.topic-row td:nth-child(2) {
+    min-width:110px
+}
+
+.topic-row td:nth-child(3) {
+    min-width:135px
+}
+
+.topic-row small {
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:3px
+}
+
+.topic-actions {
+    min-width:180px
+}
+
+.topic-actions button {
+    min-height:36px;
+    font-size:13px;
+    padding:8px 11px
+}
+
+.topic-actions .error {
+    flex-basis:100%
+}
+
+.topic-row input {
+    min-height:42px
+}
+
+.topic-form {
+    display:grid;
+    grid-template-columns:1.5fr 1.25fr 1fr;
+    gap:15px;
+    align-items:start
+}
+
+.topic-form>button {
+    grid-column:1/-1;
+    justify-self:start
+}
+
+.topic-add {
+    margin-top:25px;
+    padding-top:22px;
+    border-top:1px solid var(--line)
+}
+
+.topic-add h4 {
+    margin-bottom:16px
+}
+
+.topic-card .empty {
+    padding:12px 0
+}
+
+.topic-row td:nth-child(2) input {
+    max-width:110px
+}
+
+[data-inline-editor] [data-edit] {
+    display:none
+}
+
+[data-inline-editor][data-editing="true"] [data-view] {
+    display:none
+}
+
+[data-inline-editor][data-editing="true"] [data-edit] {
+    display:block
+}
+
+[data-inline-editor][data-editing="true"] .inline-actions[data-edit] {
+    display:flex
+}
+
+.window-form {
+    display:grid;
+    grid-template-columns:1.2fr 1fr 1fr;
+    gap:18px;
+    align-items:start
+}
+
+.window-budget {
+    grid-column:1/-1;
+    max-width:520px
+}
+
+.window-form>button {
+    grid-column:1/-1;
+    justify-self:start
+}
+
+.window-help {
+    margin:8px 0 0;
+    color:var(--muted);
+    font-size:13px
+}
+
+.study-day-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:start;
+    gap:16px;
+    flex-wrap:wrap
+}
+
+.study-day-heading h3 {
+    margin:0
+}
+
+.study-day-heading p {
+    font-size:13px;
+    color:var(--muted);
+    margin:4px 0 0
+}
+
+.limit-editor {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap
+}
+
+.study-limit-form {
+    align-items:end
+}
+
+.study-limit-form label {
+    max-width:210px
+}
+
+.day-budget {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin:20px 0
+}
+
+.day-budget>div {
+    padding:13px 15px;
+    background:#f6f8fc;
+    border-radius:10px
+}
+
+.day-budget dt {
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:5px
+}
+
+.day-budget dd {
+    margin:0;
+    font-size:20px;
+    font-weight:700
+}
+
+.day-budget .allowance {
+    background:#edf3ff
+}
+
+.budget-exhausted {
+    padding:13px 15px;
+    background:#fff7e8;
+    border:1px solid #efdfbb;
+    border-radius:9px;
+    font-size:13px;
+    color:#7d5922;
+    margin:14px 0
+}
+
+.free-time-list {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap
+}
+
+.free-time-chip {
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    padding:9px 10px 9px 14px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    font-size:14px
+}
+
+.free-time-chip form {
+    margin:0
+}
+
+.free-time-chip button {
+    min-height:30px;
+    padding:5px 8px;
+    font-size:12px
+}
+
+.day-actions {
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-top:18px
+}
+
+.day-actions p {
+    margin:0;
+    color:var(--muted);
+    font-size:13px
+}
+
+.review-summary {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:20px
+}
+
+.review-summary>div {
+    background:white;
+    border:1px solid var(--line);
+    padding:16px 19px;
+    border-radius:12px
+}
+
+.review-summary strong {
+    display:block;
+    font-size:19px
+}
+
+.review-summary span {
+    color:var(--muted);
+    font-size:13px
+}
+
+.plan-header {
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    align-items:center;
+    flex-wrap:wrap
+}
+
+.plan-header h3 {
+    margin:0 0 6px
+}
+
+.plan-header p {
+    max-width:540px;
+    color:var(--muted);
+    font-size:14px;
+    margin:0
+}
+
+.generated-label {
+    font-size:12px;
+    color:var(--muted);
+    margin-top:22px
+}
+
+.plan-totals {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin:20px 0 28px
+}
+
+.plan-totals>div {
+    display:grid;
+    gap:5px;
+    padding:18px;
+    background:#f3f6fb;
+    border-radius:12px
+}
+
+.plan-totals strong {
+    font-size:26px;
+    letter-spacing:-.025em
+}
+
+.plan-totals span {
+    font-size:13px;
+    color:var(--muted)
+}
+
+.plan-totals>div:last-child {
+    background:#edf7f1
+}
+
+.plan-day {
+    margin:24px 0 8px;
+    color:#4d5f7c;
+    font-size:14px;
+    font-weight:650
+}
+
+.session-row {
+    display:grid;
+    grid-template-columns:160px minmax(0,1fr) auto auto;
+    gap:18px;
+    align-items:center;
+    padding:17px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14px
+}
+
+.session-time {
+    font-weight:650
+}
+
+.session-topic {
+    display:grid;
+    gap:3px;
+    overflow-wrap:anywhere
+}
+
+.session-topic .muted {
+    font-size:13px
+}
+
+.session-length {
+    white-space:nowrap;
+    font-size:13px;
+    padding:6px 9px;
+    background:#edf2ff;
+    border-radius:7px
+}
+
+.session-row button {
+    font-size:13px;
+    min-height:40px;
+    padding:9px 13px
+}
+
+.completed-badge {
+    color:var(--green);
+    background:#e9f6ee;
+    font-size:12px;
+    font-weight:650;
+    border-radius:99px;
+    padding:7px 12px
+}
+
+.completed-history {
+    margin-top:28px;
+    padding-top:25px;
+    border-top:1px solid var(--line)
+}
+
+.completed-history>p {
+    font-size:13px;
+    color:var(--muted)
+}
+
+.plan-shortfalls {
+    padding:20px;
+    border:1px solid #eddab3;
+    background:#fff9ee;
+    border-radius:12px;
+    margin:24px 0
+}
+
+.plan-shortfalls h3 {
+    font-size:18px;
+    margin-bottom:9px
+}
+
+.plan-shortfalls p,.plan-shortfalls li {
+    font-size:14px
+}
+
+.plan-shortfalls h4 {
+    margin-bottom:6px
+}
+
+.plan-shortfalls ul {
+    margin:0 0 12px;
+    padding-left:20px
+}
+
+.shortfall-actions {
+    display:flex;
+    gap:16px;
+    margin-top:16px;
+    flex-wrap:wrap
+}
+
+.app-footnote {
+    text-align:center;
+    margin:32px 0 0
+}
+
+.step-panel .step-heading {
+    margin-bottom:22px
+}
+
+@media(max-width:760px) {
+    main {
+        padding:22px 20px
+    }
+    .header-note {
+        display:none
+    }
+    .page-intro {
+        margin-top:14px
+    }
+    .wizard-nav {
+        gap:3px;
+        padding:5px
+    }
+    .wizard-nav a {
+        padding:10px 3px;
+        flex-direction:column;
+        gap:6px;
+        text-align:center
+    }
+    .wizard-nav a small {
+        display:none
+    }
+    .wizard-nav a strong {
+        font-size:11px
+    }
+    .step-number {
+        width:26px;
+        height:26px
+    }
+    .panel,.exam-card,.availability-day {
+        padding:20px
+    }
+    .topic-form,.exam-form,.window-form {
+        grid-template-columns:1fr
+    }
+    .window-budget {
+        max-width:none
+    }
+    .exam-choice {
+        align-items:start;
+        flex-direction:column
+    }
+    .review-summary {
+        gap:8px
+    }
+    .review-summary>div {
+        padding:12px
+    }
+    .review-summary strong {
+        font-size:17px
+    }
+    .day-budget {
+        gap:8px
+    }
+    .day-budget>div {
+        padding:11px
+    }
+    .day-budget dt {
+        font-size:11px
+    }
+    .day-budget dd {
+        font-size:18px
+    }
+    .step-footer {
+        align-items:stretch;
+        flex-wrap:wrap
+    }
+    .step-footer>button,.step-footer>.footer-actions {
+        flex:1
+    }
+    .footer-actions {
+        justify-content:flex-end
+    }
+    .session-row {
+        grid-template-columns:minmax(0,1fr) auto;
+        gap:10px
+    }
+    .session-time {
+        grid-column:1/-1
+    }
+    .session-row form {
+        grid-column:1/-1
+    }
+    .session-row form button {
+        width:100%
+    }
+    .completed-badge {
+        justify-self:start
+    }
+    .topic-actions {
+        min-width:165px
+    }
+    .exam-tools {
+        gap:6px
+    }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    .step-panel {
+        animation:step-in .18s ease-out
+    }
+    @keyframes step-in {
+        from {
+            opacity:.4;
+            transform:translateY(5px)
+        }
+        to {
+            opacity:1;
+            transform:translateY(0)
+        }
+    }
+}
+
+.form-save-actions {
+    grid-column:1/-1;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap
+}
+</style>
+</head>
+<body data-initial-step="3" data-error-exam="0" data-has-exams="true" data-has-topics="true" data-today="2030-11-18">
+<a class="skip-link" href="#wizard-content">Skip to current step</a>
+<main>
+    <header class="app-header">
+        <a class="brand" href="#exams" aria-label="Study Planner home"><span class="brand-icon" aria-hidden="true">S</span> Study Planner</a>
+        <span class="header-note">A little planning. A clearer next step.</span>
+    </header>
+    <div class="page-intro">
+        <p class="eyebrow">YOUR EXAM, ONE STEP AT A TIME</p>
+        <h1>Let’s make a study plan.</h1>
+        <p class="intro-copy">Tell us what’s coming up and when you’re free. We’ll put the study time in place.</p>
+    </div>
+    <nav class="wizard-nav" aria-label="Study plan steps">
+        <a href="#exams" data-go-step="1"><span class="step-number">1</span><span><strong>Your exam</strong><small>Name &amp; date</small></span></a>
+        <a href="#topics" data-go-step="2"><span class="step-number">2</span><span><strong>Your topics</strong><small>What to study</small></span></a>
+        <a href="#availability" data-go-step="3"><span class="step-number">3</span><span><strong>Your time</strong><small>When you’re free</small></span></a>
+        <a href="#study-plan" data-go-step="4"><span class="step-number">4</span><span><strong>Your plan</strong><small>Review &amp; study</small></span></a>
+    </nav>
+    <noscript><p class="notice">JavaScript is off, so all four steps are shown below. You can still save your information using the forms.</p></noscript>
+    <div id="save-message" class="save-message" role="status" hidden></div>
+    <div id="wizard-content" tabindex="-1">
+        <section class="step-panel" id="exams" data-step="1" aria-labelledby="exam-heading">
+            <header class="step-heading"><p class="eyebrow">STEP 1 OF 4</p><h2 id="exam-heading" tabindex="-1">Which exam are you preparing for?</h2><p>Start with one exam. You can add more whenever you need to.</p></header>
+            <div class="panel">
+                <h3>Add an exam</h3>
+                
+                <form action="/exams" method="post" class="exam-form" data-draft data-server-error="false">
+                    <label>Exam or course name<input name="name" value="" placeholder="e.g. Calculus final" autocomplete="off" required><small>Use a name you’ll recognize in your schedule.</small></label>
+                    <label>Exam date<input type="date" name="examDate" value="" min="2030-11-18" required><small>Study sessions will be placed before this day.</small></label>
+                    <div class="form-save-actions"><button>Save exam &amp; add topics <span aria-hidden="true">→</span></button><button type="button" class="quiet" data-clear-form>Clear fields</button></div>
+                </form>
+            </div>
+            <div class="saved-exams"><h3>Your saved exams</h3><article class="exam-card" id="exam-1">
+    <header class="exam-header" data-inline-editor
+        data-editing="false" data-edit-form="exam-edit-1">
+    <div class="exam-fields">
+        <h3 data-view>Calculus</h3><p data-view>Exam date: 2030-12-16</p>
+        <label data-edit>Exam name
+            <input form="exam-edit-1" name="name" value="Calculus"
+                   data-saved-value="Calculus" required >
+        </label>
+        <label data-edit>Exam date
+            <input form="exam-edit-1" type="date" name="examDate"
+                   value="2030-12-16" data-saved-value="2030-12-16" min="2030-11-18" required>
+        </label>
+    </div>
+    <div class="exam-tools">
+        <div data-view class="inline-actions">
+            <button type="button" class="secondary" data-start-edit aria-expanded="false">Edit exam</button>
+            <form action="/exams/delete" method="post"
+                  onsubmit="return confirm('Delete this exam and its topics? Completed history will stay saved.');">
+                <input type="hidden" name="id" value="1">
+                <button class="danger">Delete exam</button>
+            </form>
+        </div>
+        <form data-edit id="exam-edit-1" action="/exams/update" method="post" class="inline-actions">
+            <input type="hidden" name="id" value="1">
+            <button>Save</button>
+            <button type="button" class="secondary" data-cancel-edit>Cancel</button>
+        </form>
+    </div>
+</header>
+
+    <div class="exam-choice">
+        <small>1 topic(s) saved · 60 min left to study</small>
+        <a class="button-link secondary" href="#topics-exam-1">Review topics →</a>
+    </div>
+</article>
+<article class="exam-card" id="exam-2">
+    <header class="exam-header" data-inline-editor
+        data-editing="false" data-edit-form="exam-edit-2">
+    <div class="exam-fields">
+        <h3 data-view>Physics</h3><p data-view>Exam date: 2030-12-20</p>
+        <label data-edit>Exam name
+            <input form="exam-edit-2" name="name" value="Physics"
+                   data-saved-value="Physics" required >
+        </label>
+        <label data-edit>Exam date
+            <input form="exam-edit-2" type="date" name="examDate"
+                   value="2030-12-20" data-saved-value="2030-12-20" min="2030-11-18" required>
+        </label>
+    </div>
+    <div class="exam-tools">
+        <div data-view class="inline-actions">
+            <button type="button" class="secondary" data-start-edit aria-expanded="false">Edit exam</button>
+            <form action="/exams/delete" method="post"
+                  onsubmit="return confirm('Delete this exam and its topics? Completed history will stay saved.');">
+                <input type="hidden" name="id" value="2">
+                <button class="danger">Delete exam</button>
+            </form>
+        </div>
+        <form data-edit id="exam-edit-2" action="/exams/update" method="post" class="inline-actions">
+            <input type="hidden" name="id" value="2">
+            <button>Save</button>
+            <button type="button" class="secondary" data-cancel-edit>Cancel</button>
+        </form>
+    </div>
+</header>
+
+    <div class="exam-choice">
+        <small>0 topic(s) saved · 0 min left to study</small>
+        <a class="button-link secondary" href="#topics-exam-2">Add topics →</a>
+    </div>
+</article>
+</div>
+            <footer class="step-footer"><span class="muted">Your saved exams stay here for later.</span><button type="button" data-next-step="2">Next: topics <span aria-hidden="true">→</span></button></footer>
+        </section>
+        <section class="step-panel" id="topics" data-step="2" aria-labelledby="topics-heading">
+            <header class="step-heading"><p class="eyebrow">STEP 2 OF 4</p><h2 id="topics-heading" tabindex="-1">What do you need to study?</h2><p>Break your exam into small topics. Tell us which ones need the most attention.</p></header>
+            <label class="topic-selector">Topics for which exam?<select id="topic-exam-selector"><option value="1">Calculus</option><option value="2">Physics</option></select></label>
+            <div class="helper-box"><strong>A quick example</strong><p>“Derivatives” · confidence <strong>2 / 5</strong> · <strong>90 minutes</strong> of study in total. Less confident topics are scheduled first within each exam.</p></div>
+            <article class="panel topic-card" id="topics-exam-1"
+         data-topic-exam="1" data-topic-count="1">
+    <header class="topic-heading">
+        <div><h3>Calculus</h3><p>Exam: 2030-12-16</p></div>
+        <a class="text-link" href="#exam-1">Edit exam details</a>
+    </header>
+    <div class="topic-summary">
+        <span>1 topic(s) saved</span><span>90 min estimated in total</span>
+        <span>30 min completed · 60 min left</span>
+    </div>
+    <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Topic</th><th scope="col">Confidence</th>
+            <th scope="col">Study time</th><th scope="col">Actions</th></tr></thead>
+        <tbody><tr class="topic-row" data-inline-editor
+    data-editing="false" data-edit-form="topic-edit-1">
+    <td>
+        <span data-view>Derivatives</span>
+        <input data-edit form="topic-edit-1"
+               name="name" aria-label="Topic name"
+               value="Derivatives" data-saved-value="Derivatives"
+               required >
+    </td>
+    <td>
+        <span data-view>2 / 5</span>
+        <input data-edit form="topic-edit-1"
+               type="number" name="confidence"
+               aria-label="Confidence from 1 to 5"
+               min="1" max="5" step="1"
+               value="2" data-saved-value="2" required>
+    </td>
+    <td>
+        <span data-view>90 min total<small>30 completed · 60 left</small></span>
+        <input data-edit form="topic-edit-1"
+               type="number" name="minutes"
+               aria-label="Study minutes"
+               min="1" step="1"
+               value="90" data-saved-value="90" required>
+    </td>
+    <td class="topic-actions">
+        <div data-view class="inline-actions">
+            <button type="button" class="secondary"
+                    data-start-edit aria-expanded="false">
+                Edit
+            </button>
+            <form action="/topics" method="post"
+                  onsubmit="return confirm('Delete this topic?');">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="examId" value="1">
+                <input type="hidden" name="topicId" value="1">
+                <button class="danger">Delete</button>
+            </form>
+        </div>
+
+        <form data-edit id="topic-edit-1"
+              action="/topics" method="post"
+              class="inline-actions">
+            <input type="hidden" name="action" value="update">
+            <input type="hidden" name="examId" value="1">
+            <input type="hidden" name="topicId" value="1">
+            <button>Save</button>
+            <button type="button" class="secondary" data-cancel-edit>
+                Cancel
+            </button>
+            
+        </form>
+    </td>
+</tr>
+</tbody>
+    </table></div>
+    <div class="topic-add"><h4>Add a topic</h4>
+        <form action="/topics" method="post" class="topic-form" data-draft data-server-error="false">
+            <input type="hidden" name="examId" value="1">
+            <label>Topic name<input name="name" value=""
+                placeholder="e.g. Derivatives" required >
+                <small>One chapter, skill, or question type.</small></label>
+            <label>How confident are you?<select name="confidence" required><option value="">Choose confidence</option><option value="1">1 — Need a lot of help</option><option value="2">2 — Need some practice</option><option value="3">3 — Getting there</option><option value="4">4 — Mostly confident</option><option value="5">5 — Very confident</option></select>
+                <small>1 needs the most help; 5 feels comfortable.</small></label>
+            <label>Total study minutes<input type="number" name="minutes" value=""
+                min="1" step="1" placeholder="e.g. 90" required>
+                <small>Total time needed, including completed study.</small></label>
+            <div class="form-save-actions"><button>Save topic</button><button type="button" class="quiet" data-clear-form>Clear fields</button></div>
+        </form>
+    </div>
+</article>
+<article class="panel topic-card" id="topics-exam-2"
+         data-topic-exam="2" data-topic-count="0">
+    <header class="topic-heading">
+        <div><h3>Physics</h3><p>Exam: 2030-12-20</p></div>
+        <a class="text-link" href="#exam-2">Edit exam details</a>
+    </header>
+    <div class="topic-summary">
+        <span>0 topic(s) saved</span><span>0 min estimated in total</span>
+        <span>0 min completed · 0 min left</span>
+    </div>
+    <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Topic</th><th scope="col">Confidence</th>
+            <th scope="col">Study time</th><th scope="col">Actions</th></tr></thead>
+        <tbody><tr><td colspan="4" class="empty">No topics saved yet. Add your first topic below.</td></tr></tbody>
+    </table></div>
+    <div class="topic-add"><h4>Add a topic</h4>
+        <form action="/topics" method="post" class="topic-form" data-draft data-server-error="false">
+            <input type="hidden" name="examId" value="2">
+            <label>Topic name<input name="name" value=""
+                placeholder="e.g. Derivatives" required >
+                <small>One chapter, skill, or question type.</small></label>
+            <label>How confident are you?<select name="confidence" required><option value="">Choose confidence</option><option value="1">1 — Need a lot of help</option><option value="2">2 — Need some practice</option><option value="3">3 — Getting there</option><option value="4">4 — Mostly confident</option><option value="5">5 — Very confident</option></select>
+                <small>1 needs the most help; 5 feels comfortable.</small></label>
+            <label>Total study minutes<input type="number" name="minutes" value=""
+                min="1" step="1" placeholder="e.g. 90" required>
+                <small>Total time needed, including completed study.</small></label>
+            <div class="form-save-actions"><button>Save topic</button><button type="button" class="quiet" data-clear-form>Clear fields</button></div>
+        </form>
+    </div>
+</article>
+
+            <footer class="step-footer"><button type="button" class="secondary" data-prev-step="1">← Back: exams</button><div class="footer-actions"><a href="#exams" class="text-link">Add another exam</a><button type="button" data-next-step="3">Next: study time →</button></div></footer>
+        </section>
+        <section class="step-panel" id="availability" data-step="3" aria-labelledby="time-heading">
+    <header class="step-heading"><p class="eyebrow">STEP 3 OF 4</p>
+        <h2 id="time-heading" tabindex="-1">When do you have time to study?</h2>
+        <p>Add a free window before your exam day. Start with one day; you can add more below.</p>
+    </header>
+    <div class="panel"><h3>Add a study window</h3>
+<p class="error" role="alert">That time overlaps an existing slot on this date.</p>    <form action="/availability" method="post" class="window-form" data-draft data-server-error="true" id="window-form">
+        <input type="hidden" name="action" value="saveWindow">
+        <label>Date<input type="date" name="date" value="2030-11-19" min="2030-11-18" required></label>
+        <label>Free from<input type="time" name="start" value="11:00" step="60" required></label>
+        <label>Until<input type="time" name="end" value="13:00" step="60" required></label>
+        <label class="window-budget">Daily study limit in minutes <span class="muted">(optional)</span>
+            <input type="number" name="minutes" value="500" min="0" step="1" placeholder="Use the whole window for a new day">
+            <small id="window-budget-help">Leave blank to use this whole window on a new day. For an existing day, blank keeps its current limit.</small>
+        </label>
+        <div class="form-save-actions"><button>Save study time</button><button type="button" class="quiet" data-clear-form>Clear fields</button></div>
+    </form>
+    <p class="window-help">Example: free from 6–8 PM, but only want to study for 90 minutes? Enter 90 as the daily limit. Limits are shared across all exams.</p>
+    </div>
+<h3>Your saved study days</h3><article class="availability-day" id="availability-2030-11-19" data-study-date="2030-11-19" data-daily-limit="30">
+    <header class="study-day-heading">
+        <div><h3>Tue, Nov 19, 2030</h3><p>This limit covers the whole day, across all exams.</p></div>
+        <div class="limit-editor" data-inline-editor data-editing="false" data-edit-form="limit-2030-11-19">
+            <button data-view type="button" class="secondary" data-start-edit aria-expanded="false">Edit daily limit</button>
+            <form data-edit id="limit-2030-11-19" action="/availability" method="post" class="inline-actions study-limit-form">
+                <input type="hidden" name="action" value="saveLimit">
+                <input type="hidden" name="date" value="2030-11-19">
+                <input type="hidden" name="existing" value="1">
+                <label>Daily limit (minutes)<input type="number" name="minutes" value="30" data-saved-value="30" min="0" step="1" required><small>Use 0 for a day off from new study sessions.</small></label>
+                <button>Save limit</button><button type="button" class="secondary" data-cancel-edit>Cancel</button>
+            </form>
+        </div>
+    </header>
+    <dl class="day-budget">
+        <div><dt>Daily limit</dt><dd>30 min</dd></div>
+        <div><dt>Already completed</dt><dd>30 min</dd></div>
+        <div class="allowance"><dt>Limit left after completed work</dt><dd>0 min</dd></div>
+    </dl>
+<p class="budget-exhausted">Daily limit reached. Increase the limit or add a different day to fit more study time. Extra free hours alone won’t increase this allowance.</p><p class="window-help">The planner also needs unused free time before an exam. Saved windows:</p><div class="free-time-list"><div class="free-time-chip"><span>10:00 AM – 12:00 PM</span>
+    <form action="/availability" method="post">
+        <input type="hidden" name="action" value="deleteSlot">
+        <input type="hidden" name="date" value="2030-11-19">
+        <input type="hidden" name="slotId" value="1">
+        <button class="quiet" aria-label="Remove free window 10:00 AM to 12:00 PM on 2030-11-19">Remove</button>
+    </form>
+</div>
+</div><div class="day-actions"><button type="button" class="quiet" data-add-window="2030-11-19">Add another window on this day</button><p>Changing study time means your plan needs to be updated.</p></div></article>    <footer class="step-footer"><button type="button" class="secondary" data-prev-step="2">← Back: topics</button>
+        <button type="button" data-next-step="4">Next: review my plan →</button></footer>
+</section>
+
+        <section class="step-panel" id="study-plan" data-step="4" aria-labelledby="plan-heading">
+            <header class="step-heading"><p class="eyebrow">STEP 4 OF 4</p><h2 id="plan-heading" tabindex="-1">Here’s where it comes together.</h2><p>Build a schedule from your saved details. Completed work will stay saved when you update it.</p></header>
+            <div class="review-summary"><div><strong>2</strong><span>Exam(s) saved</span></div>
+<div><strong>1</strong><span>Topic(s) saved</span></div>
+<div><strong>60 min</strong><span>Study work left</span></div>
+</div>
+            <section class="panel study-plan">
+    <header class="plan-header">
+        <div>
+            <h3>Build your schedule</h3>
+            <p>We’ll schedule earlier exams first, then less confident topics.
+            Your free windows and daily limits set how much can fit.</p>
+        </div>
+        <form action="/plan" method="post">
+            <button>Generate study plan</button>
+        </form>
+    </header>
+<p class="generated-label">Last generated Nov 18, 9:00 AM</p>
+<div class="plan-totals">
+    <div><strong>0 min</strong><span>Scheduled</span></div>
+    <div><strong>60 min</strong><span>Doesn’t fit yet</span></div>
+    <div><strong>30 min</strong><span>Completed</span></div>
+</div>
+<h3>Planned sessions</h3><p class="plan-notice">No sessions were scheduled. Check that your free hours are in the future and before your exam dates.</p><div class="plan-shortfalls">
+    <h3>Some study time still needs a place</h3>
+    <p>Try adding free time before the exam, increasing a daily limit,
+    or adjusting a study estimate to reflect the work you need.</p>
+<h4>Calculus — 60 min left</h4><ul><li>Derivatives: 60 min</li></ul><div class="shortfall-actions"><a class="text-link" href="#availability">Change study time →</a><a class="text-link" href="#topics">Review topic estimates →</a></div></div><div class="completed-history"><h3>Completed history</h3><p class="muted">30 minutes completed. This history stays saved when you rebuild your plan. Times below are the sessions’ scheduled times.</p><h4 class="plan-day">Tue, Nov 19, 2030</h4><article class="session-row session-entry">
+    <div class="session-time">10:00 AM – 10:30 AM</div>
+    <div class="session-topic">
+        <strong>Derivatives</strong>
+        <span class="muted">Calculus</span>
+    </div>
+    <span class="session-length">30 min</span>
+<span class="completed-badge">Completed</span></article></div></section>
+            <footer class="step-footer"><button type="button" class="secondary" data-prev-step="3">← Back: study time</button><span class="muted">Need to change something? Use the steps above.</span></footer>
+        </section>
+    </div>
+    <p class="app-footnote">Your saved changes are kept on this computer.</p>
+</main>
+<script>(() => {
+    function editorForm(editor) {
+        return document.getElementById(editor.dataset.editForm);
+    }
+
+    function savedFields(editor) {
+        return Array.from(editorForm(editor).elements)
+            .filter(field => field.hasAttribute('data-saved-value'));
+    }
+
+    function cancelEditing(editor, focusButton = true) {
+        for (const field of savedFields(editor)) {
+            field.value = field.dataset.savedValue;
+        }
+
+        editor.querySelectorAll('[role="alert"]')
+            .forEach(item => item.remove());
+
+        editor.dataset.editing = 'false';
+
+        const button = editor.querySelector('[data-start-edit]');
+        button.setAttribute('aria-expanded', 'false');
+
+        if (focusButton) button.focus();
+    }
+
+    document.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+
+        const button = event.target.closest(
+            '[data-start-edit], [data-cancel-edit]');
+
+        if (!button) return;
+
+        const editor = button.closest('[data-inline-editor]');
+        if (!editor) return;
+
+        if (button.hasAttribute('data-cancel-edit')) {
+            cancelEditing(editor);
+            return;
+        }
+
+        const active = document.querySelector(
+            '[data-inline-editor][data-editing="true"]');
+
+        if (active && active !== editor) {
+            const changed = savedFields(active).some(
+                field => field.value !== field.dataset.savedValue);
+
+            if (changed &&
+                !window.confirm('Discard the other unsaved changes?')) {
+                return;
+            }
+
+            cancelEditing(active, false);
+        }
+
+        editor.dataset.editing = 'true';
+        button.setAttribute('aria-expanded', 'true');
+
+        const firstField = savedFields(editor)[0];
+        if (firstField) firstField.focus();
+    });
+})();
+</script><script>(() => {
+    const panels = [...document.querySelectorAll('.step-panel[data-step]')];
+    if (panels.length !== 4) return;
+    const selector = document.getElementById('topic-exam-selector');
+    const topicCards = [...document.querySelectorAll('[data-topic-exam]')];
+    let activeStep = 1;
+    let submitting = false;
+
+    // Browsers can block session storage. Navigation still works without it.
+    const remember = (key, value) => {
+        try { sessionStorage.setItem('studyPlanner.' + key, String(value)); } catch (_) {}
+    };
+    const recalled = key => {
+        try { return sessionStorage.getItem('studyPlanner.' + key); } catch (_) { return null; }
+    };
+    function route(hash) {
+        let value;
+        try { value = decodeURIComponent(hash.replace(/^#/, '')); } catch (_) { return null; }
+        const topic = value.match(/^topics-exam-(\d+)$/);
+        if (topic) return {step: 2, exam: topic[1]};
+        if (value === 'topics') return {step: 2};
+        if (value === 'exams' || /^exam-\d+$/.test(value)) return {step: 1};
+        if (value === 'availability' || /^availability-/.test(value)) return {step: 3};
+        if (value === 'study-plan') return {step: 4};
+        return null;
+    }
+    function selectExam(id) {
+        if (!selector) return;
+        if (![...selector.options].some(option => option.value === String(id))) {
+            id = selector.options[0]?.value;
+        }
+        selector.value = String(id || '');
+        topicCards.forEach(card => { card.hidden = card.dataset.topicExam !== selector.value; });
+        remember('exam', selector.value);
+    }
+    function currentPanel() { return panels.find(panel => Number(panel.dataset.step) === activeStep); }
+    function editableFields(form) {
+        return [...form.elements].filter(field => field instanceof HTMLInputElement
+            || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement)
+            .filter(field => !field.disabled && !['hidden', 'submit', 'button'].includes(field.type));
+    }
+    function initialValue(field) {
+        if (field.hasAttribute('data-saved-value')) return field.dataset.savedValue;
+        if (field instanceof HTMLSelectElement) {
+            return [...field.options].find(option => option.defaultSelected)?.value || field.options[0]?.value || '';
+        }
+        return field.defaultValue;
+    }
+    function dirtyForms() {
+        return [...currentPanel().querySelectorAll('form[data-draft], form[data-edit]')]
+            .filter(form => !form.closest('[hidden]'))
+            .filter(form => !form.hasAttribute('data-edit')
+                || form.closest('[data-inline-editor]')?.dataset.editing === 'true')
+            .filter(form => form.dataset.serverError === 'true'
+                || editableFields(form).some(field => field.value !== initialValue(field)));
+    }
+    function warning(message) {
+        const panel = currentPanel();
+        let note = panel.querySelector('.wizard-warning');
+        if (!note) {
+            note = document.createElement('p');
+            note.className = 'wizard-warning';
+            note.setAttribute('role', 'alert');
+            note.tabIndex = -1;
+            panel.querySelector('.step-heading').after(note);
+        }
+        note.textContent = message;
+        note.focus();
+    }
+    function leaveStep() {
+        const forms = dirtyForms();
+        if (!forms.length) return true;
+        if (!window.confirm('You have unsaved changes. Leave this step and discard them?')) return false;
+        forms.forEach(form => {
+            const editor = form.closest('[data-inline-editor]');
+            if (editor) editor.querySelector('[data-cancel-edit]')?.click();
+            else {
+                form.querySelector('[data-clear-form]')?.click();
+                form.reset();
+            }
+        });
+        return true;
+    }
+    function showStep(number, focus = true, updateHash = true) {
+        if (![1, 2, 3, 4].includes(Number(number))) number = 1;
+        activeStep = Number(number);
+        if (focus) document.getElementById('save-message').hidden = true;
+        panels.forEach(panel => { panel.hidden = Number(panel.dataset.step) !== activeStep; });
+        document.querySelectorAll('[data-go-step]').forEach(link => {
+            if (Number(link.dataset.goStep) === activeStep) link.setAttribute('aria-current', 'step');
+            else link.removeAttribute('aria-current');
+        });
+        remember('step', activeStep);
+        if (updateHash) {
+            const hash = activeStep === 2 && selector ? 'topics-exam-' + selector.value : currentPanel().id;
+            history.replaceState(null, '', location.pathname + location.search + '#' + hash);
+        }
+        if (focus) {
+            currentPanel().querySelector('h2')?.focus({preventScroll: true});
+            document.querySelector('.wizard-nav').scrollIntoView({block: 'start'});
+        }
+    }
+
+    document.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const clear = event.target.closest('[data-clear-form]');
+        if (clear) {
+            const form = clear.closest('form');
+            editableFields(form).forEach(field => {
+                const value = form.id === 'window-form' && field.name === 'date'
+                    ? document.body.dataset.today : '';
+                field.value = value;
+                if (field instanceof HTMLSelectElement) {
+                    [...field.options].forEach(option => { option.defaultSelected = option.value === value; });
+                } else field.defaultValue = value;
+            });
+            form.dataset.serverError = 'false';
+            form.parentElement.querySelector('[role="alert"]')?.remove();
+            currentPanel().querySelector('.wizard-warning')?.remove();
+            updateBudgetHelp();
+            editableFields(form)[0]?.focus();
+            return;
+        }
+        const addWindow = event.target.closest('[data-add-window]');
+        if (addWindow) {
+            const form = document.getElementById('window-form');
+            if (dirtyForms().length) {
+                warning('Save or clear your current entries before adding another window.');
+                return;
+            }
+            form.elements.date.value = addWindow.dataset.addWindow;
+            updateBudgetHelp();
+            form.elements.start.focus();
+            form.scrollIntoView({block: 'center'});
+            return;
+        }
+        const button = event.target.closest('[data-next-step], [data-prev-step]');
+        const link = event.target.closest('a[href^="#"]');
+        const destination = link ? route(link.hash) : null;
+        if (!button && !destination) return;
+        event.preventDefault();
+        const target = button ? Number(button.dataset.nextStep || button.dataset.prevStep) : destination.step;
+        if (button?.hasAttribute('data-next-step')) {
+            if (dirtyForms().length) {
+                warning('Your entries aren’t saved yet. Use the save button in this step, then continue.');
+                return;
+            }
+            if (activeStep === 1 && document.body.dataset.hasExams !== 'true') {
+                warning('Save your first exam above before moving on to topics.');
+                return;
+            }
+            const selected = topicCards.find(card => !card.hidden);
+            if (activeStep === 2 && (!selected || Number(selected.dataset.topicCount) === 0)) {
+                warning('Save at least one topic for this exam before choosing study time.');
+                return;
+            }
+        } else if (!leaveStep()) return;
+        currentPanel().querySelector('.wizard-warning')?.remove();
+        if (destination?.exam) selectExam(destination.exam);
+        showStep(target);
+        if (link && /^#exam-/.test(link.hash)) document.querySelector(link.hash)?.scrollIntoView({block: 'center'});
+    });
+
+    selector?.addEventListener('change', () => {
+        const next = selector.value;
+        if (!leaveStep()) { selector.value = recalled('exam') || selector.options[0].value; return; }
+        selectExam(next);
+        showStep(2, false);
+    });
+    document.addEventListener('submit', event => {
+        if (event.defaultPrevented) return;
+        submitting = true;
+        const button = event.submitter;
+        if (button) {
+            button.setAttribute('aria-busy', 'true');
+            // Delay disabling until the browser has collected form data.
+            setTimeout(() => { button.disabled = true; }, 0);
+        }
+    });
+    window.addEventListener('beforeunload', event => {
+        if (!submitting && dirtyForms().length) {
+            event.preventDefault();
+            event.returnValue = '';
+        }
+    });
+    window.addEventListener('pageshow', () => {
+        submitting = false;
+        document.querySelectorAll('button[aria-busy]').forEach(button => {
+            button.disabled = false;
+            button.removeAttribute('aria-busy');
+        });
+    });
+    window.addEventListener('hashchange', () => {
+        const next = route(location.hash);
+        if (!next) return;
+        if (!leaveStep()) { showStep(activeStep, false); return; }
+        if (next.exam) selectExam(next.exam);
+        showStep(next.step, true, false);
+    });
+
+    const windowForm = document.getElementById('window-form');
+    function updateBudgetHelp() {
+        if (!windowForm) return;
+        const help = document.getElementById('window-budget-help');
+        const date = windowForm.elements.date.value;
+        const savedDay = [...document.querySelectorAll('[data-study-date]')]
+            .find(day => day.dataset.studyDate === date);
+        if (savedDay) {
+            help.textContent = `This day has a ${savedDay.dataset.dailyLimit}-minute limit. Leave blank to keep it, or enter a new daily limit.`;
+        } else {
+            const start = windowForm.elements.start.value.split(':').map(Number);
+            const end = windowForm.elements.end.value.split(':').map(Number);
+            const minutes = end[0] * 60 + end[1] - start[0] * 60 - start[1];
+            help.textContent = Number.isFinite(minutes) && minutes > 0
+                ? `This window is ${minutes} minutes. Leave blank to use up to ${minutes} minutes on this day, or enter a smaller limit.`
+                : 'Leave blank to use this whole window as the daily limit for a new day. Use 0 for a day off.';
+        }
+    }
+    windowForm?.addEventListener('input', updateBudgetHelp);
+    updateBudgetHelp();
+
+    const requested = route(location.hash);
+    const errorStep = Number(document.body.dataset.initialStep);
+    selectExam(errorStep === 2 ? document.body.dataset.errorExam : requested?.exam || recalled('exam'));
+    document.body.classList.add('wizard-ready');
+    showStep(errorStep || requested?.step || Number(recalled('step')) || 1,
+        false, Boolean(errorStep) || !requested);
+    const savedNotices = {
+        exam: 'Exam saved. Add or review its topics, then continue.',
+        'exam-deleted': 'Exam removed. Completed study history stays saved.',
+        topic: 'Topic saved. Add another topic, or choose Next: study time.',
+        'topic-deleted': 'Topic removed. You can update your plan after making changes.',
+        time: 'Study time saved. Check the daily allowance below, then review your plan.',
+        limit: 'Daily limit saved. Generate an updated plan to use it.',
+        'time-removed': 'Free window removed. Update your plan to use the remaining hours.',
+        completed: 'Session marked completed. Your progress and history are saved.',
+        plan: 'Your plan is updated. Review the sessions and any work that still needs time.'
+    };
+    const currentUrl = new URL(location.href);
+    const savedNotice = savedNotices[currentUrl.searchParams.get('saved')];
+    if (!errorStep && savedNotice) {
+        const message = document.getElementById('save-message');
+        message.textContent = savedNotice;
+        message.hidden = false;
+    }
+    if (currentUrl.searchParams.has('saved')) {
+        currentUrl.searchParams.delete('saved');
+        history.replaceState(null, '', currentUrl.pathname + currentUrl.search + currentUrl.hash);
+    }
+    if (errorStep) {
+        const alert = currentPanel().querySelector('[role="alert"]');
+        if (alert) {
+            alert.tabIndex = -1;
+            alert.focus();
+        }
+    }
+})();
+</script></body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "study-planner-ui-checks",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"test:ui": "node --test ui-tests/*.test.cjs"},
+  "devDependencies": {"jsdom": "26.1.0"}
+}

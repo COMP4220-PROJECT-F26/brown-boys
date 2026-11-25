@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mistake Tracker · Study Planner</title><style>:root {
+    --ink:#17243d;
+    --muted:#64718a;
+    --blue:#3159d7;
+    --blue-dark:#2446b6;
+    --line:#e0e6f0;
+    --pale:#edf2ff;
+    --bg:#f5f7fc;
+    --green:#24714b;
+    --radius:16px
+}
+
+* {
+    box-sizing:border-box
+}
+
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.55;
+    font-size:16px
+}
+
+main {
+    max-width:1080px;
+    margin:0 auto;
+    padding:28px 32px 40px
+}
+
+a {
+    color:var(--blue)
+}
+
+h1,h2,h3,h4,p {
+    margin-top:0
+}
+
+h1,h2,h3 {
+    line-height:1.25;
+    letter-spacing:-.025em
+}
+
+h1 {
+    font-size:clamp(30px,4vw,40px);
+    margin-bottom:12px
+}
+
+h2 {
+    font-size:clamp(24px,3vw,29px);
+    margin-bottom:10px
+}
+
+h3 {
+    font-size:19px;
+    margin-bottom:18px
+}
+
+h4 {
+    font-size:16px
+}
+
+small {
+    font-size:13px
+}
+
+p {
+    margin-bottom:16px
+}
+
+button,input,select {
+    font:inherit
+}
+
+button,.button-link {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:46px;
+    padding:11px 18px;
+    border:1px solid transparent;
+    border-radius:10px;
+    background:var(--blue);
+    color:white;
+    font-weight:650;
+    font-size:14px;
+    cursor:pointer;
+    line-height:1.3;
+    text-decoration:none
+}
+
+button:hover,.button-link:hover {
+    background:var(--blue-dark)
+}
+
+button:disabled {
+    opacity:.55;
+    cursor:wait
+}
+
+.secondary {
+    background:#edf2ff;
+    color:var(--blue);
+    border-color:#e3eaff
+}
+
+.secondary:hover {
+    background:#e0e9ff
+}
+
+.danger {
+    background:#fff1f1;
+    color:#a33434
+}
+
+.danger:hover {
+    background:#ffe3e3
+}
+
+.quiet {
+    padding:6px 10px;
+    min-height:34px;
+    background:transparent;
+    color:var(--muted);
+    border-color:var(--line);
+    font-size:13px
+}
+
+.quiet:hover {
+    background:#f0f3fa;
+    color:var(--ink)
+}
+
+label {
+    display:grid;
+    gap:7px;
+    font-size:14px;
+    font-weight:650;
+    min-width:0
+}
+
+label small {
+    font-weight:400;
+    line-height:1.45;
+    color:var(--muted)
+}
+
+input,select {
+    width:100%;
+    min-width:0;
+    min-height:48px;
+    padding:11px 12px;
+    border:1px solid #c4cede;
+    background:#fff;
+    color:var(--ink);
+    border-radius:9px
+}
+
+input::placeholder {
+    color:#8d98aa
+}
+
+input:focus,select:focus {
+    border-color:var(--blue)
+}
+
+:focus-visible {
+    outline:3px solid #91aaf5;
+    outline-offset:3px
+}
+
+h2:focus,#wizard-content:focus {
+    outline:none
+}
+
+[hidden] {
+    display:none!important
+}
+
+.skip-link {
+    position:fixed;
+    left:12px;
+    top:-80px;
+    padding:12px;
+    background:white;
+    z-index:10
+}
+
+.skip-link:focus {
+    top:12px
+}
+
+.muted {
+    color:var(--muted)
+}
+
+.app-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding-bottom:28px
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    font-weight:750;
+    color:var(--ink);
+    font-size:19px
+}
+
+.brand-icon {
+    display:grid;
+    place-items:center;
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    background:var(--blue);
+    color:white;
+    font-size:21px
+}
+
+.header-note,.app-footnote {
+    font-size:13px;
+    color:var(--muted)
+}
+
+.page-intro {
+    margin:18px 0 30px
+}
+
+.eyebrow {
+    font-size:11px;
+    letter-spacing:.13em;
+    font-weight:750;
+    color:var(--blue);
+    margin-bottom:10px
+}
+
+.intro-copy {
+    color:var(--muted);
+    max-width:620px;
+    font-size:16px
+}
+
+.wizard-nav {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:6px;
+    background:white;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:7px;
+    margin-bottom:32px
+}
+
+.wizard-nav a {
+    display:flex;
+    gap:11px;
+    align-items:center;
+    padding:13px 12px;
+    color:var(--muted);
+    text-decoration:none;
+    border-radius:10px
+}
+
+.wizard-nav a strong {
+    display:block;
+    font-size:14px
+}
+
+.wizard-nav a small {
+    display:block;
+    font-size:12px;
+    margin-top:2px
+}
+
+.wizard-nav a:hover {
+    background:#f5f7fc
+}
+
+.wizard-nav a[aria-current="step"] {
+    background:var(--pale);
+    color:var(--blue)
+}
+
+.step-number {
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+    width:30px;
+    height:30px;
+    background:#f0f3f9;
+    border-radius:50%;
+    font-size:13px;
+    font-weight:750
+}
+
+.wizard-nav a[aria-current="step"] .step-number {
+    background:var(--blue);
+    color:white
+}
+
+.step-heading {
+    margin:0 0 24px
+}
+
+.step-heading>p:last-child {
+    max-width:700px;
+    color:var(--muted);
+    margin-bottom:0
+}
+
+.step-panel {
+    scroll-margin-top:20px
+}
+
+.step-panel+.step-panel {
+    margin-top:48px
+}
+
+.wizard-ready .step-panel+.step-panel {
+    margin-top:0
+}
+
+.panel,.exam-card,.availability-day {
+    background:white;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+    margin:18px 0
+}
+
+.exam-form {
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    align-items:start;
+    gap:20px
+}
+
+.exam-form>button {
+    grid-column:1/-1;
+    justify-self:start
+}
+
+.step-footer {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    margin-top:24px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+    font-size:13px
+}
+
+.footer-actions,.inline-actions,.exam-tools {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap
+}
+
+.text-link {
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none
+}
+
+.text-link:hover {
+    text-decoration:underline
+}
+
+.helper-box {
+    background:#edf2ff;
+    border:1px solid #dae4ff;
+    border-radius:12px;
+    padding:17px 20px;
+    color:#425578;
+    font-size:14px;
+    margin:20px 0
+}
+
+.helper-box strong {
+    color:var(--ink)
+}
+
+.helper-box p {
+    margin:5px 0 0
+}
+
+.helper-box p strong {
+    font-weight:650
+}
+
+.notice,.plan-notice {
+    background:var(--pale);
+    border:1px solid #dbe5ff;
+    color:#425578;
+    padding:17px 20px;
+    border-radius:12px;
+    margin:18px 0;
+    font-size:14px
+}
+
+.error,.wizard-warning {
+    padding:12px 14px;
+    background:#fff0f0;
+    border:1px solid #f5d4d4;
+    border-radius:9px;
+    color:#a02b2b;
+    font-size:14px;
+    margin:12px 0
+}
+
+.save-message {
+    background:#e9f7ef;
+    color:#1d6941;
+    border:1px solid #ccebd9;
+    border-radius:10px;
+    padding:12px 16px;
+    margin-bottom:22px;
+    font-size:14px
+}
+
+.empty {
+    padding:20px 0;
+    color:var(--muted);
+    font-size:14px
+}
+
+.saved-exams>h3 {
+    margin-top:28px;
+    margin-bottom:12px
+}
+
+.exam-header {
+    display:flex;
+    align-items:start;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap
+}
+
+.exam-header h3 {
+    margin:0 0 6px;
+    font-size:20px
+}
+
+.exam-fields {
+    flex:1;
+    min-width:210px
+}
+
+.exam-fields p {
+    margin:0;
+    color:var(--muted);
+    font-size:14px
+}
+
+.exam-fields label+label {
+    margin-top:12px
+}
+
+.exam-choice {
+    margin-top:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    border-top:1px solid var(--line);
+    padding-top:16px
+}
+
+.exam-choice small {
+    color:var(--muted)
+}
+
+.exam-tools button {
+    min-height:36px;
+    font-size:13px;
+    padding:8px 12px
+}
+
+.topic-selector {
+    max-width:430px
+}
+
+.topic-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    margin-bottom:16px;
+    flex-wrap:wrap
+}
+
+.topic-heading h3 {
+    margin:0 0 5px
+}
+
+.topic-heading p {
+    margin:0;
+    color:var(--muted);
+    font-size:14px
+}
+
+.topic-summary {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:14px 0 22px
+}
+
+.topic-summary span {
+    background:#f3f6fc;
+    padding:6px 10px;
+    border-radius:7px;
+    font-size:13px;
+    color:var(--muted)
+}
+
+.table-wrap {
+    overflow-x:auto
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px
+}
+
+th,td {
+    padding:14px 10px;
+    text-align:left;
+    border-bottom:1px solid var(--line);
+    vertical-align:middle;
+    overflow-wrap:anywhere
+}
+
+th {
+    font-size:12px;
+    color:var(--muted);
+    font-weight:650;
+    background:#f8faff
+}
+
+.topic-row td:first-child {
+    min-width:155px
+}
+
+.topic-row td:nth-child(2) {
+    min-width:110px
+}
+
+.topic-row td:nth-child(3) {
+    min-width:135px
+}
+
+.topic-row small {
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:3px
+}
+
+.topic-actions {
+    min-width:180px
+}
+
+.topic-actions button {
+    min-height:36px;
+    font-size:13px;
+    padding:8px 11px
+}
+
+.topic-actions .error {
+    flex-basis:100%
+}
+
+.topic-row input {
+    min-height:42px
+}
+
+.topic-form {
+    display:grid;
+    grid-template-columns:1.5fr 1.25fr 1fr;
+    gap:15px;
+    align-items:start
+}
+
+.topic-form>button {
+    grid-column:1/-1;
+    justify-self:start
+}
+
+.topic-add {
+    margin-top:25px;
+    padding-top:22px;
+    border-top:1px solid var(--line)
+}
+
+.topic-add h4 {
+    margin-bottom:16px
+}
+
+.topic-card .empty {
+    padding:12px 0
+}
+
+.topic-row td:nth-child(2) input {
+    max-width:110px
+}
+
+[data-inline-editor] [data-edit] {
+    display:none
+}
+
+[data-inline-editor][data-editing="true"] [data-view] {
+    display:none
+}
+
+[data-inline-editor][data-editing="true"] [data-edit] {
+    display:block
+}
+
+[data-inline-editor][data-editing="true"] .inline-actions[data-edit] {
+    display:flex
+}
+
+.window-form {
+    display:grid;
+    grid-template-columns:1.2fr 1fr 1fr;
+    gap:18px;
+    align-items:start
+}
+
+.window-budget {
+    grid-column:1/-1;
+    max-width:520px
+}
+
+.window-form>button {
+    grid-column:1/-1;
+    justify-self:start
+}
+
+.window-help {
+    margin:8px 0 0;
+    color:var(--muted);
+    font-size:13px
+}
+
+.study-day-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:start;
+    gap:16px;
+    flex-wrap:wrap
+}
+
+.study-day-heading h3 {
+    margin:0
+}
+
+.study-day-heading p {
+    font-size:13px;
+    color:var(--muted);
+    margin:4px 0 0
+}
+
+.limit-editor {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap
+}
+
+.study-limit-form {
+    align-items:end
+}
+
+.study-limit-form label {
+    max-width:210px
+}
+
+.day-budget {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin:20px 0
+}
+
+.day-budget>div {
+    padding:13px 15px;
+    background:#f6f8fc;
+    border-radius:10px
+}
+
+.day-budget dt {
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:5px
+}
+
+.day-budget dd {
+    margin:0;
+    font-size:20px;
+    font-weight:700
+}
+
+.day-budget .allowance {
+    background:#edf3ff
+}
+
+.budget-exhausted {
+    padding:13px 15px;
+    background:#fff7e8;
+    border:1px solid #efdfbb;
+    border-radius:9px;
+    font-size:13px;
+    color:#7d5922;
+    margin:14px 0
+}
+
+.free-time-list {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap
+}
+
+.free-time-chip {
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    padding:9px 10px 9px 14px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    font-size:14px
+}
+
+.free-time-chip form {
+    margin:0
+}
+
+.free-time-chip button {
+    min-height:30px;
+    padding:5px 8px;
+    font-size:12px
+}
+
+.day-actions {
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-top:18px
+}
+
+.day-actions p {
+    margin:0;
+    color:var(--muted);
+    font-size:13px
+}
+
+.review-summary {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:20px
+}
+
+.review-summary>div {
+    background:white;
+    border:1px solid var(--line);
+    padding:16px 19px;
+    border-radius:12px
+}
+
+.review-summary strong {
+    display:block;
+    font-size:19px
+}
+
+.review-summary span {
+    color:var(--muted);
+    font-size:13px
+}
+
+.plan-header {
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    align-items:center;
+    flex-wrap:wrap
+}
+
+.plan-header h3 {
+    margin:0 0 6px
+}
+
+.plan-header p {
+    max-width:540px;
+    color:var(--muted);
+    font-size:14px;
+    margin:0
+}
+
+.generated-label {
+    font-size:12px;
+    color:var(--muted);
+    margin-top:22px
+}
+
+.plan-totals {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin:20px 0 28px
+}
+
+.plan-totals>div {
+    display:grid;
+    gap:5px;
+    padding:18px;
+    background:#f3f6fb;
+    border-radius:12px
+}
+
+.plan-totals strong {
+    font-size:26px;
+    letter-spacing:-.025em
+}
+
+.plan-totals span {
+    font-size:13px;
+    color:var(--muted)
+}
+
+.plan-totals>div:last-child {
+    background:#edf7f1
+}
+
+.plan-day {
+    margin:24px 0 8px;
+    color:#4d5f7c;
+    font-size:14px;
+    font-weight:650
+}
+
+.session-row {
+    display:grid;
+    grid-template-columns:160px minmax(0,1fr) auto auto;
+    gap:18px;
+    align-items:center;
+    padding:17px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14px
+}
+
+.session-time {
+    font-weight:650
+}
+
+.session-topic {
+    display:grid;
+    gap:3px;
+    overflow-wrap:anywhere
+}
+
+.session-topic .muted {
+    font-size:13px
+}
+
+.session-length {
+    white-space:nowrap;
+    font-size:13px;
+    padding:6px 9px;
+    background:#edf2ff;
+    border-radius:7px
+}
+
+.session-row button {
+    font-size:13px;
+    min-height:40px;
+    padding:9px 13px
+}
+
+.completed-badge {
+    color:var(--green);
+    background:#e9f6ee;
+    font-size:12px;
+    font-weight:650;
+    border-radius:99px;
+    padding:7px 12px
+}
+
+.completed-history {
+    margin-top:28px;
+    padding-top:25px;
+    border-top:1px solid var(--line)
+}
+
+.completed-history>p {
+    font-size:13px;
+    color:var(--muted)
+}
+
+.plan-shortfalls {
+    padding:20px;
+    border:1px solid #eddab3;
+    background:#fff9ee;
+    border-radius:12px;
+    margin:24px 0
+}
+
+.plan-shortfalls h3 {
+    font-size:18px;
+    margin-bottom:9px
+}
+
+.plan-shortfalls p,.plan-shortfalls li {
+    font-size:14px
+}
+
+.plan-shortfalls h4 {
+    margin-bottom:6px
+}
+
+.plan-shortfalls ul {
+    margin:0 0 12px;
+    padding-left:20px
+}
+
+.shortfall-actions {
+    display:flex;
+    gap:16px;
+    margin-top:16px;
+    flex-wrap:wrap
+}
+
+.app-footnote {
+    text-align:center;
+    margin:32px 0 0
+}
+
+.step-panel .step-heading {
+    margin-bottom:22px
+}
+
+@media(max-width:760px) {
+    main {
+        padding:22px 20px
+    }
+    .header-note {
+        display:none
+    }
+    .page-intro {
+        margin-top:14px
+    }
+    .wizard-nav {
+        gap:3px;
+        padding:5px
+    }
+    .wizard-nav a {
+        padding:10px 3px;
+        flex-direction:column;
+        gap:6px;
+        text-align:center
+    }
+    .wizard-nav a small {
+        display:none
+    }
+    .wizard-nav a strong {
+        font-size:11px
+    }
+    .step-number {
+        width:26px;
+        height:26px
+    }
+    .panel,.exam-card,.availability-day {
+        padding:20px
+    }
+    .topic-form,.exam-form,.window-form {
+        grid-template-columns:1fr
+    }
+    .window-budget {
+        max-width:none
+    }
+    .exam-choice {
+        align-items:start;
+        flex-direction:column
+    }
+    .review-summary {
+        gap:8px
+    }
+    .review-summary>div {
+        padding:12px
+    }
+    .review-summary strong {
+        font-size:17px
+    }
+    .day-budget {
+        gap:8px
+    }
+    .day-budget>div {
+        padding:11px
+    }
+    .day-budget dt {
+        font-size:11px
+    }
+    .day-budget dd {
+        font-size:18px
+    }
+    .step-footer {
+        align-items:stretch;
+        flex-wrap:wrap
+    }
+    .step-footer>button,.step-footer>.footer-actions {
+        flex:1
+    }
+    .footer-actions {
+        justify-content:flex-end
+    }
+    .session-row {
+        grid-template-columns:minmax(0,1fr) auto;
+        gap:10px
+    }
+    .session-time {
+        grid-column:1/-1
+    }
+    .session-row form {
+        grid-column:1/-1
+    }
+    .session-row form button {
+        width:100%
+    }
+    .completed-badge {
+        justify-self:start
+    }
+    .topic-actions {
+        min-width:165px
+    }
+    .exam-tools {
+        gap:6px
+    }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    .step-panel {
+        animation:step-in .18s ease-out
+    }
+    @keyframes step-in {
+        from {
+            opacity:.4;
+            transform:translateY(5px)
+        }
+        to {
+            opacity:1;
+            transform:translateY(0)
+        }
+    }
+}
+
+.form-save-actions {
+    grid-column:1/-1;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap
+}
+
+.feature-links { display:flex;gap:6px;flex-wrap:wrap; }
+.feature-links a { font-size:13px;font-weight:650;padding:8px 12px;border-radius:8px;text-decoration:none; }
+.feature-links a[aria-current="page"] { background:#e6edff;color:#284fc7; }
+@media(max-width:760px) { .app-header {flex-wrap:wrap;gap:14px;} .feature-links {width:100%;} }
+
+.feature-links{display:flex;gap:6px;flex-wrap:wrap}.feature-links a{font-size:13px;font-weight:650;padding:8px 12px;border-radius:8px;text-decoration:none}.feature-links a[aria-current="page"]{background:#e6edff;color:#284fc7}.assignment-picker{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin:22px 0}.assignment-picker label{max-width:440px;width:100%}.mistake-step{margin-top:26px}.mistake-draft fieldset{border:0;padding:0;margin:0;display:grid;gap:22px;min-width:0}.mistake-draft fieldset>button{justify-self:start}.marks-field{max-width:260px}.assignment-field textarea{resize:vertical;font-family:inherit;line-height:1.5;white-space:pre-wrap}.assignment-field .upload-control{display:block;margin-top:10px;font-size:13px;font-weight:500}.upload-control input{margin-top:7px;min-height:36px;font-size:12px;max-width:420px;border-style:dashed}.import-note{font-size:13px;color:#526079;margin:8px 0 0}.import-note.import-error{color:#a02b2b}.assignment-field small{color:#64718a}.mistake-step textarea{width:100%;border:1px solid #c4cede;border-radius:9px;padding:12px;font:inherit;line-height:1.5;min-width:0}.mistake-notice{padding:13px 18px;background:#e9f7ef;color:#246b47;border-radius:10px;margin:18px 0}.grade-action>p{color:#64718a;font-size:14px;max-width:650px}.grade-action button{margin-top:8px}.feedback-heading{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.feedback-topic{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#526b9a}.status-badge{display:inline-block;border-radius:99px;padding:6px 10px;background:#f0f3f9;color:#526079;font-size:12px}.status-badge.correct{background:#e9f7ef;color:#24714b}.status-badge.partly_correct,.status-badge.needs_review{background:#fff3db;color:#875f19}.status-badge.incorrect{background:#fff0f0;color:#a33434}.feedback-item h3,.practice-item h3{overflow-wrap:anywhere}.feedback-item blockquote{margin:5px 0 18px;padding:13px 16px;border-left:3px solid #becdf3;background:#f6f8fd;white-space:pre-wrap;font-size:14px;overflow-wrap:anywhere}.quote-label{font-size:12px;color:#64718a;margin-bottom:3px}.feedback-item>p,.practice-item>p{font-size:14px}.feedback-choice{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-top:24px}.feedback-choice label{display:flex;align-items:center;gap:10px}.feedback-choice input[type="checkbox"]{width:20px;height:20px;min-height:20px;flex-shrink:0}.feedback-item fieldset{border:1px solid #dae3f5;border-radius:12px;margin:18px 0 0;padding:18px;display:grid;gap:14px}.feedback-item fieldset[hidden]{display:none}.feedback-item fieldset>button{justify-self:start}.suggested-score{font-size:34px;font-weight:750;letter-spacing:-.04em;margin-bottom:8px}.suggested-score span{font-size:20px;color:#64718a}.item-marks{color:#526079;font-size:13px}.practice-item details{padding:14px;background:#f5f7fc;border-radius:9px;margin-bottom:18px}.practice-item summary{cursor:pointer;font-weight:650;font-size:14px}.practice-item details p{margin-top:12px;font-size:14px}.practice-form{display:grid;gap:14px}.practice-form p{margin:0}.grading-pending{text-align:center}.grading-pending h3{margin-top:14px}.grading-dot{display:inline-block;width:18px;height:18px;border-radius:50%;background:#3159d7}.char-budget{font-size:13px;color:#64718a}.char-budget.over-limit{color:#a02b2b}.mistake-warning{padding:12px 15px;border:1px solid #f0d6d6;background:#fff1f1;color:#a02b2b;border-radius:10px}.feedback-item [data-feedback-fields] input,.feedback-item [data-feedback-fields] textarea{font-size:14px}@media(max-width:760px){.app-header{flex-wrap:wrap;gap:14px}.feature-links{width:100%}.assignment-picker{align-items:start;flex-direction:column}.feedback-choice{align-items:start;flex-direction:column}.practice-form .inline-actions button{width:100%}.suggested-score{font-size:28px}}
+
+.pdf-preview{margin:14px 0;padding:16px;background:#f3f6fc;border:1px solid #d7e0f0;border-radius:12px}.pdf-preview[hidden]{display:none}.pdf-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:12px 0}.pdf-pages a{display:flex;flex-direction:column;gap:6px;text-align:center;text-decoration:none;font-size:13px}.pdf-pages img{width:100%;height:auto;border:1px solid #cbd4e4;background:white}.pdf-reading pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;max-height:500px;overflow:auto}.pdf-reading details{margin-top:15px}
+</style></head>
+<body data-assignment-id="1" data-mstep="1" data-merror="false" data-instruction-length="32" data-answer-length="0">
+<main>
+    <header class="app-header"><a class="brand" href="/"><span class="brand-icon" aria-hidden="true">S</span> Study Planner</a><nav class="feature-links" aria-label="Study tools"><a href="/">Exam planner</a><a href="/mistakes" aria-current="page">Mistake Tracker</a></nav></header>
+    <div class="page-intro"><p class="eyebrow">LEARN FROM THE WORK YOU’VE ALREADY DONE</p><h1>Mistakes are a starting point.</h1><p class="intro-copy">Get suggested feedback on an assignment, then practise the parts that need work.</p></div>
+    <nav class="wizard-nav" aria-label="Assignment feedback steps">
+        <a href="?id=1&step=1" data-mgo="1"><span class="step-number">1</span><span><strong>Assignment</strong><small>Instructions &amp; rubric</small></span></a>
+        <a href="?id=1&step=2" data-mgo="2"><span class="step-number">2</span><span><strong>Your answers</strong><small>Upload or type</small></span></a>
+        <a href="?id=1&step=3" data-mgo="3"><span class="step-number">3</span><span><strong>Feedback</strong><small>Review suggestions</small></span></a>
+        <a href="?id=1&step=4" data-mgo="4"><span class="step-number">4</span><span><strong>Practice</strong><small>Try it again</small></span></a>
+    </nav>
+    <div class="mistake-notice" id="mistake-notice" role="status" hidden></div>
+    <p class="window-help">PDFs keep every page image, including diagrams. Upload your files or type your work, then review them before requesting AI feedback.</p>
+    <div class="assignment-picker"><label>Working on<select id="assignment-picker"><option value="">New assignment</option><option value="1" selected>Addition · draft</option></select></label><a class="text-link" href="/mistakes">Start a new assignment</a></div><section class="mistake-step" data-mstep="1">
+    <header class="step-heading"><p class="eyebrow">STEP 1 OF 4</p><h2 tabindex="-1">What was the assignment?</h2>
+        <p>Add the instructions. A rubric or answer key makes the suggested grading more useful.</p></header>
+<form action="/mistakes" method="post" class="panel mistake-draft" data-server-error="false"><input type="hidden" name="action" value="saveInstructions"><input type="hidden" name="id" value="1"><fieldset ><label>Assignment name<input name="title" maxlength="120" data-saved-value="Addition" value="Addition" placeholder="e.g. Calculus assignment 3" required></label><div class="assignment-field" data-document-role="instructions"><label>Assignment instructions<textarea name="instructions" data-saved-value="Q1: Find 2 + 2." id="text-instructions" rows="7" maxlength="12000" >Q1: Find 2 + 2.</textarea><small>Paste every question and requirement you want checked.</small></label><input type="hidden" data-document-token name="instructionsDocument" value="5444eb5d-8c46-4586-9925-5657ee3c08cd" data-saved-value="5444eb5d-8c46-4586-9925-5657ee3c08cd"><template data-saved-document><p><strong>graph.pdf · 2 page(s)</strong></p><p class="window-help">All page images are included. Open a page to zoom in.</p><div class="pdf-pages"><a href="/mistakes/page?document=5444eb5d-8c46-4586-9925-5657ee3c08cd&amp;page=1" target="_blank" rel="noopener"><img src="/mistakes/page?document=5444eb5d-8c46-4586-9925-5657ee3c08cd&amp;page=1" loading="lazy" alt="PDF page 1"><span>Page 1</span></a><a href="/mistakes/page?document=5444eb5d-8c46-4586-9925-5657ee3c08cd&amp;page=2" target="_blank" rel="noopener"><img src="/mistakes/page?document=5444eb5d-8c46-4586-9925-5657ee3c08cd&amp;page=2" loading="lazy" alt="PDF page 2"><span>Page 2</span></a></div><button type="button" class="quiet" data-remove-document>Remove PDF</button></template><div class="pdf-preview" data-pdf-preview ><p><strong>graph.pdf · 2 page(s)</strong></p><p class="window-help">All page images are included. Open a page to zoom in.</p><div class="pdf-pages"><a href="/mistakes/page?document=5444eb5d-8c46-4586-9925-5657ee3c08cd&amp;page=1" target="_blank" rel="noopener"><img src="/mistakes/page?document=5444eb5d-8c46-4586-9925-5657ee3c08cd&amp;page=1" loading="lazy" alt="PDF page 1"><span>Page 1</span></a><a href="/mistakes/page?document=5444eb5d-8c46-4586-9925-5657ee3c08cd&amp;page=2" target="_blank" rel="noopener"><img src="/mistakes/page?document=5444eb5d-8c46-4586-9925-5657ee3c08cd&amp;page=2" loading="lazy" alt="PDF page 2"><span>Page 2</span></a></div><button type="button" class="quiet" data-remove-document>Remove PDF</button></div><label class="upload-control">Or upload PDF, DOCX or TXT<input type="file" accept=".pdf,.docx,.txt" data-import="instructions"></label><p class="import-note" id="import-note-instructions" role="status"></p></div><div class="assignment-field" data-document-role="rubric"><label>Rubric or answer key (optional)<textarea name="rubric" data-saved-value="Q1 worth 2 marks." id="text-rubric" rows="7" maxlength="12000" >Q1 worth 2 marks.</textarea><small>Include the marking criteria and point values if you have them.</small></label><input type="hidden" data-document-token name="rubricDocument" value="" data-saved-value=""><template data-saved-document></template><div class="pdf-preview" data-pdf-preview hidden></div><label class="upload-control">Or upload PDF, DOCX or TXT<input type="file" accept=".pdf,.docx,.txt" data-import="rubric"></label><p class="import-note" id="import-note-rubric" role="status"></p></div><label class="marks-field">Total marks (optional)<input type="number" name="maxMarks" min="0.01" max="10000" step="0.01" data-saved-value="2" value="2" placeholder="e.g. 50"><small>Use the stated total. Leave blank if it is not given.</small></label><button>Save instructions &amp; continue →</button></fieldset></form><footer class="step-footer"><span class="muted">Your saved work stays on this computer.</span><button type="button" data-mnext="2">Next: answers →</button></footer></section><section class="mistake-step" data-mstep="2"><header class="step-heading"><p class="eyebrow">STEP 2 OF 4</p><h2 tabindex="-1">Add your answers.</h2><p>Use the same question numbers as the instructions. Review uploaded text before saving it.</p></header><form action="/mistakes" method="post" class="panel mistake-draft" data-server-error="false"><input type="hidden" name="action" value="saveAnswers"><input type="hidden" name="id" value="1"><fieldset ><div class="assignment-field" data-document-role="answers"><label>Your answers<textarea name="answers" data-saved-value="" id="text-answers" rows="12" maxlength="12000" required></textarea><small>Include your working, explanations, or code. No uploaded code will be executed.</small></label><input type="hidden" data-document-token name="answersDocument" value="" data-saved-value=""><template data-saved-document></template><div class="pdf-preview" data-pdf-preview hidden></div><label class="upload-control">Or upload PDF, DOCX or TXT<input type="file" accept=".pdf,.docx,.txt" data-import="answers"></label><p class="import-note" id="import-note-answers" role="status"></p></div><button>Save answers &amp; continue →</button></fieldset></form><footer class="step-footer"><button type="button" class="secondary" data-mgo="1">← Back</button><button type="button" data-mnext="3">Next: check my work →</button></footer></section><section class="mistake-step" data-mstep="3"><header class="step-heading"><p class="eyebrow">STEP 3 OF 4</p><h2 tabindex="-1">Review your feedback.</h2><p>Suggested marks are a study aid. Check the evidence before saving a mistake for practice.</p></header><p class="notice">Save your instructions and answers before asking for feedback.</p><div class="panel pdf-reading"><h3>PDF page readings</h3><p>0 of 2 saved PDF pages read. These AI readings can contain mistakes.</p></div><footer class="step-footer"><button type="button" class="secondary" data-mgo="2">← Back</button><button type="button" data-mnext="4">Next: practise mistakes →</button></footer></section><section class="mistake-step" data-mstep="4"><header class="step-heading"><p class="eyebrow">STEP 4 OF 4</p><h2 tabindex="-1">Turn mistakes into practice.</h2><p>Untried items and items needing practice come first. A later unsuccessful retry brings an item back to the front group.</p></header><div class="panel"><h3>Your practice queue is empty.</h3><p>After checking an assignment, select the feedback items you agree with and save them here.</p><button type="button" data-mgo="3">Back to feedback</button></div><footer class="step-footer"><button type="button" class="secondary" data-mgo="3">← Back</button></footer></section>
+    <p class="app-footnote">Suggested grading can be wrong. Confirm feedback before using it as a saved mistake.</p>
+</main><script>(() => {
+    const sections = [...document.querySelectorAll('.mistake-step[data-mstep]')];
+    if (sections.length !== 4) return;
+    let active = Number(document.body.dataset.mstep) || 1;
+    let submitting = false;
+    let importing = false;
+    let feedbackReady = false;
+    const assignmentId = document.body.dataset.assignmentId;
+    const section = () => sections.find(element => Number(element.dataset.mstep) === active);
+    function notice(text, bad = false) {
+        const element = document.getElementById('mistake-notice');
+        element.textContent = text; element.hidden = false;
+        element.classList.toggle('mistake-warning', bad);
+        if (bad) { element.tabIndex = -1; element.focus(); }
+    }
+    function dirty() {
+        const forms = [...section().querySelectorAll('form.mistake-draft, form.practice-form, #save-feedback')];
+        return forms.some(form => form.dataset.serverError === 'true' || [...form.elements].some(field => {
+            if(field.hasAttribute('data-document-token') && !field.matches(':disabled')) return field.value !== field.dataset.savedValue;
+            if (field.matches(':disabled') || !['INPUT', 'TEXTAREA', 'SELECT'].includes(field.tagName) || ['hidden','submit','file'].includes(field.type)) return false;
+            if (field.type === 'checkbox') return field.checked !== field.defaultChecked;
+            return field.value !== field.defaultValue;
+        }));
+    }
+    function leave() {
+        if (importing) { notice('Wait for the file to finish loading before changing steps.', true); return false; }
+        return !dirty() || window.confirm('You have unsaved entries. Leave this step and discard them?');
+    }
+    function show(step, focus = true) {
+        if (![1,2,3,4].includes(step)) step = 1;
+        if (step === 3 && feedbackReady) {
+            location.href = '/mistakes?id=' + encodeURIComponent(assignmentId) + '&step=3'; return;
+        }
+        active = step;
+        sections.forEach(element => { element.hidden = Number(element.dataset.mstep) !== active; });
+        document.querySelectorAll('.wizard-nav [data-mgo]').forEach(link => {
+            if (Number(link.dataset.mgo) === active) link.setAttribute('aria-current','step');
+            else link.removeAttribute('aria-current');
+        });
+        const url = new URL(location.href); url.searchParams.set('step',String(active));
+        history.replaceState(null,'',url.pathname + url.search);
+        if (focus) { section().querySelector('h2')?.focus({preventScroll:true}); document.querySelector('.wizard-nav').scrollIntoView({block:'start'}); }
+    }
+    document.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const remove = event.target.closest('[data-remove-document]');
+        if(remove){
+            const container=remove.closest('[data-document-role]');
+            const token=container.querySelector('[data-document-token]');token.value='';
+            container.querySelector('[data-pdf-preview]').hidden=true;
+            const text=container.querySelector('textarea');
+            if(/^\[Attached PDF: .* — all \d+ pages\]$/.test(text.value))text.value='';
+            text.required=container.dataset.documentRole!=='rubric';
+            countCharacters();return;
+        }
+        const edit = event.target.closest('[data-edit-feedback]');
+        const cancel = event.target.closest('[data-cancel-feedback]');
+        if (edit || cancel) {
+            const item = (edit || cancel).closest('.feedback-item');
+            const fields = item.querySelector('[data-feedback-fields]');
+            if (cancel) {
+                fields.querySelectorAll('input,textarea').forEach(field => { field.value = field.dataset.originalValue ?? field.defaultValue; });
+                fields.hidden = true; fields.disabled = true;
+            } else {
+                fields.hidden = false; fields.disabled = false;
+                item.querySelector('[name="item"]').checked = true;
+                fields.querySelector('input')?.focus();
+            }
+            return;
+        }
+        const control = event.target.closest('[data-mgo], [data-mnext]');
+        if (!control) return;
+        event.preventDefault();
+        const next = Number(control.dataset.mgo || control.dataset.mnext);
+        if (control.hasAttribute('data-mnext')) {
+            if (importing || dirty()) { notice('Save your current entries before choosing Next.',true); return; }
+            if (next < 4 && !assignmentId) { notice('Save the assignment instructions first.',true); return; }
+            if (next === 3 && !document.querySelector('[name="answers"]').value.trim()) { notice('Save your answers before asking for feedback.',true); return; }
+        } else if (!leave()) return;
+        if (dirty()) {
+            // Discarding resets the form instead of leaving hidden, unsaved entries behind.
+            section().querySelectorAll('form').forEach(form => {
+                form.reset(); form.dataset.serverError = 'false';
+                form.querySelectorAll('[data-saved-value]').forEach(field => {
+                    field.value = field.defaultValue = field.dataset.savedValue;
+                });
+                form.querySelectorAll('[data-document-role]').forEach(container=>{
+                    const preview=container.querySelector('[data-pdf-preview]');
+                    preview.innerHTML=container.querySelector('[data-saved-document]').innerHTML;
+                    preview.hidden=!container.querySelector('[data-document-token]').value;
+                    container.querySelector('textarea').required=container.dataset.documentRole!=='rubric' && preview.hidden;
+                });
+                form.querySelectorAll('[data-feedback-fields]').forEach(fields => {
+                    fields.hidden = true; fields.disabled = true;
+                    fields.querySelectorAll('input,textarea').forEach(field => {
+                        field.value = field.defaultValue = field.dataset.originalValue;
+                    });
+                });
+                form.querySelectorAll('[name="item"]').forEach(field => { field.checked=false; field.defaultChecked=false; });
+            });
+        }
+        document.getElementById('mistake-notice').hidden = true;
+        countCharacters(); show(next);
+    });
+    document.getElementById('assignment-picker')?.addEventListener('change', event => {
+        if (!leave()) { event.target.value = assignmentId; return; }
+        submitting=true;
+        location.href = event.target.value ? '/mistakes?id=' + encodeURIComponent(event.target.value) + '&step=2' : '/mistakes';
+    });
+    function countCharacters() {
+        const total = ['instructions','rubric','answers'].reduce((sum,name) => sum + (document.querySelector('textarea[name="'+name+'"]').value.length),0);
+        let counter = document.getElementById('character-budget');
+        if (!counter) { counter = document.createElement('p'); counter.id = 'character-budget'; counter.className = 'char-budget'; document.querySelector('.assignment-picker').after(counter); }
+        counter.textContent = total.toLocaleString() + ' / 12,000 typed characters across instructions, rubric and answers';
+        counter.classList.toggle('over-limit', total > 12000);
+        return total;
+    }
+    document.addEventListener('input', countCharacters);
+    document.addEventListener('change', async event => {
+        const field = event.target;
+        if (!(field instanceof HTMLInputElement) || !field.hasAttribute('data-import') || !field.files?.length) return;
+        const target = document.getElementById('text-' + field.dataset.import);
+        const status = document.getElementById('import-note-' + field.dataset.import);
+        if (target.value.trim() && !window.confirm('Replace the current text with the contents of this file?')) { field.value = ''; return; }
+        const file = field.files[0];
+        if (file.size > 5 * 1024 * 1024) { status.textContent = 'Choose a file up to 5 MB.'; status.classList.add('import-error'); field.value=''; return; }
+        if (importing) { status.textContent = 'Wait for the other file to finish loading.'; field.value=''; return; }
+        importing = true;
+        const buttons = [...section().querySelectorAll('button:not([type="button"]), input[type="file"]')];
+        const disabled = buttons.map(button => button.disabled);
+        buttons.forEach(button => { button.disabled = true; });
+        status.textContent = 'Reading the file on this computer…'; status.classList.remove('import-error');
+        try {
+            const data = new FormData(); data.append('file',file);
+            const response = await fetch('/mistakes/import',{method:'POST',body:data});
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'The file could not be read.');
+            target.value = result.text;
+            const container=target.closest('[data-document-role]');
+            const token=container.querySelector('[data-document-token]');
+            const preview=container.querySelector('[data-pdf-preview]');
+            if(result.document){
+                token.value=result.document.token;target.required=false;preview.replaceChildren();preview.hidden=false;
+                const title=document.createElement('p');const strong=document.createElement('strong');strong.textContent=result.document.name+' · '+result.document.pages+' page(s)';title.append(strong);preview.append(title);
+                const help=document.createElement('p');help.className='window-help';help.textContent='All page images are included. Open a page to zoom in.';preview.append(help);
+                const pages=document.createElement('div');pages.className='pdf-pages';
+                for(let page=1;page<=result.document.pages;page++){
+                    const link=document.createElement('a');link.href='/mistakes/page?document='+encodeURIComponent(result.document.token)+'&page='+page;link.target='_blank';link.rel='noopener';
+                    const image=document.createElement('img');image.src=link.href;image.alt='PDF page '+page;image.loading='lazy';
+                    const caption=document.createElement('span');caption.textContent='Page '+page;link.append(image,caption);pages.append(link);
+                }
+                preview.append(pages);
+                const remove=document.createElement('button');remove.type='button';remove.className='quiet';remove.setAttribute('data-remove-document','');remove.textContent='Remove from assignment';preview.append(remove);
+            }else{token.value='';target.required=container.dataset.documentRole!=='rubric';preview.replaceChildren();preview.hidden=true;}
+            status.textContent = (result.document?'PDF attached. Review every page below before saving. ':'Text loaded. Review it below before saving. ') + (result.warning || '');
+            countCharacters(); target.focus();
+        } catch (error) {
+            status.textContent = error.message || 'The upload could not finish. Your existing text is unchanged.';
+            status.classList.add('import-error');
+        } finally {
+            importing = false; field.value = '';
+            buttons.forEach((button,index) => { button.disabled = disabled[index]; });
+        }
+    });
+    document.addEventListener('submit', event => {
+        if (event.defaultPrevented) return;
+        if (importing) { event.preventDefault(); notice('Wait for the file to finish loading before saving.',true); return; }
+        if (event.target.matches('.mistake-draft') && countCharacters() > 12000) {
+            event.preventDefault(); notice('The combined text is over the free-tier limit. Check a smaller section; nothing will be cut off.',true); return;
+        }
+        if (event.target.id === 'save-feedback' && !event.target.querySelector('[name="item"]:checked')) {
+            event.preventDefault(); notice('Select at least one practice item to save.',true); return;
+        }
+        submitting = true;
+        if (event.submitter) { const button=event.submitter;button.setAttribute('aria-busy','true');setTimeout(()=>{button.disabled=true;},0); }
+    });
+    window.addEventListener('beforeunload', event => {
+        if (!submitting && (importing || dirty())) { event.preventDefault(); event.returnValue=''; }
+    });
+    window.addEventListener('pageshow', () => { submitting=false;document.querySelectorAll('button[aria-busy]').forEach(button=>{button.disabled=false;button.removeAttribute('aria-busy');}); });
+    const messages = {
+        assignment:'Assignment instructions saved. Add your answers next.',
+        answers:'Answers saved. You can now request AI feedback.',
+        mistakes:'Selected practice items saved. Try one below.',
+        retry:'Your retry and self-assessment have been saved.'
+    };
+    const url = new URL(location.href);const saved=url.searchParams.get('saved');
+    if (document.body.dataset.merror !== 'true' && Object.hasOwn(messages,saved)) notice(messages[saved]);
+    if (url.searchParams.has('saved')) {url.searchParams.delete('saved');history.replaceState(null,'',url.pathname+url.search);}
+    show(active,false);countCharacters();
+    if (document.body.dataset.merror === 'true') section().querySelector('[role="alert"]')?.scrollIntoView({block:'center'});
+    const pending = document.querySelector('[data-grading-id]');
+    if (pending) {
+        async function poll() {
+            try {
+                const response = await fetch('/mistakes/status?id='+encodeURIComponent(pending.dataset.gradingId),{cache:'no-store'});
+                if (!response.ok) throw new Error();
+                const data = await response.json();
+                if (data.status !== 'GRADING') {
+                    feedbackReady = true;
+                    if (active === 3) location.href='/mistakes?id='+encodeURIComponent(assignmentId)+'&step=3';
+                    else notice('Your AI check has finished. Open Feedback to review the result.');
+                    return;
+                }
+                document.getElementById('grading-connection').textContent=data.progress || 'Checking your work…';
+            } catch (_) {
+                document.getElementById('grading-connection').textContent='Waiting for the server. Keep the Server tab running; your draft is saved.';
+            }
+            setTimeout(poll,2000);
+        }
+        setTimeout(poll,1500);
+    }
+})();
+</script></body></html>

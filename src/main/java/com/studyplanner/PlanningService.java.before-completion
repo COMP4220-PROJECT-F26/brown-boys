@@ -1,0 +1,61 @@
+package com.studyplanner;
+
+import java.sql.SQLException;
+import java.time.Clock;
+import java.util.ArrayList;
+
+public final class PlanningService {
+
+    private final ExamRepository exams;
+    private final TopicRepository topics;
+    private final AvailabilityRepository availability;
+    private final PlanRepository plans;
+    private final Clock clock;
+
+    public PlanningService(
+            ExamRepository exams,
+            TopicRepository topics,
+            AvailabilityRepository availability,
+            PlanRepository plans,
+            Clock clock) {
+
+        this.exams = exams;
+        this.topics = topics;
+        this.availability = availability;
+        this.plans = plans;
+        this.clock = clock;
+    }
+
+    public PlanRepository.SavedPlan generate() throws SQLException {
+        var tasks = new ArrayList<StudyPlanner.Task>();
+
+        for (var exam : exams.findAll()) {
+            for (var topic : topics.findByExam(exam.id())) {
+                tasks.add(new StudyPlanner.Task(
+                        exam.id(), topic.id(),
+                        exam.name(), topic.name(),
+                        exam.examDate(), topic.confidence(),
+                        topic.requiredMinutes()));
+            }
+        }
+
+        if (tasks.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Add an exam with at least one topic first.");
+        }
+
+        var limits = availability.findLimits();
+        var slots = new ArrayList<AvailabilitySlot>();
+
+        for (var limit : limits) {
+            for (var saved : availability.findSlots(limit.date())) {
+                slots.add(saved.slot());
+            }
+        }
+
+        var plan = new StudyPlanner().generate(tasks, slots, limits, clock);
+        plans.replace(plan, clock.instant());
+
+        return plans.read().orElseThrow();
+    }
+}
