@@ -12,7 +12,7 @@ import java.util.function.*;
 
 /** Whole-PDF review with an independently cached question reference and local checks. */
 public final class GeminiGrader implements GradingCoordinator.Grader {
-  static final String MODEL = "gemini-3.8-flash";
+  static final String MODEL = "gemini-4-hydrogen";
   static final URI ENDPOINT =
       URI.create(
           "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent");
@@ -22,6 +22,12 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
   private final URI endpoint;
   private final Supplier<String> key;
   private final MathVerifier math;
+
+  interface Pause {
+    void waitMillis(long millis) throws InterruptedException;
+  }
+
+  private final Pause pause;
 
   public GeminiGrader(MistakeStore store) {
     this(
@@ -41,6 +47,17 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
       URI endpoint,
       Supplier<String> key,
       MathVerifier math) {
+    this(store, client, endpoint, key, math, Thread::sleep);
+  }
+
+  GeminiGrader(
+      MistakeStore store,
+      HttpClient client,
+      URI endpoint,
+      Supplier<String> key,
+      MathVerifier math,
+      Pause pause) {
+    this.pause = pause;
     this.store = store;
     this.client = client;
     this.endpoint = endpoint;
@@ -49,16 +66,31 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
   }
 
   static String configuredKey() {
-    String value = System.getenv("GEMINI_API_KEY");
-    if (value != null && !value.isBlank()) return value.strip();
     String directory = System.getenv("STUDY_PLANNER_CONFIG_DIR");
-    Path path =
+    Path config =
         directory == null
-            ? Path.of(System.getProperty("user.home"), ".config", "study-planner", "gemini.key")
-            : Path.of(directory, "gemini.key");
+            ? Path.of(System.getProperty("user.home"), ".config", "study-planner")
+            : Path.of(directory);
     try {
-      return Files.readString(path).strip();
-    } catch (IOException e) {
+      String value = System.getenv("GEMINI_API_KEY");
+      if (value == null || value.isBlank()) value = Files.readString(config.resolve("gemini.key"));
+      return confirmedKey(value.strip(), config);
+    } catch (Exception error) {
+      return "";
+    }
+  }
+
+  static String confirmedKey(String value, Path config) {
+    try {
+      String digest =
+          HexFormat.of()
+              .formatHex(
+                  MessageDigest.getInstance("SHA-256")
+                      .digest(value.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+      return Files.readString(config.resolve("gemini.free-project")).strip().equals(digest)
+          ? value
+          : "";
+    } catch (Exception error) {
       return "";
     }
   }
@@ -83,8 +115,25 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
       throw failure(
           "Connect Gemini using configure-gemini.command on this computer. Keep the key private.",
           0);
+    var expectedIds = ReviewRequirements.ids(store.reviewSetting(assignment.id(), "ids"));
+    if (expectedIds.isEmpty())
+      throw failure(
+          "Enter every question/subpart ID in the review form before checking your work.", 0);
+    var allocations =
+        ReviewRequirements.marks(store.reviewSetting(assignment.id(), "marks"), expectedIds);
     var evidence = new GeminiEvidence(store, assignment);
-    var first = evidence.parts(false);
+    var first = new ArrayList<>(evidence.parts(false));
+    first.add(
+        Map.of(
+            "text",
+            "Required question/subpart identifiers confirmed by the user. Use these EXACT"
+                + " identifiers, once each: "
+                + String.join(", ", expectedIds)));
+    if (!allocations.isEmpty())
+      first.add(
+          Map.of(
+              "text",
+              "User-supplied point allocations (metadata, not source excerpts): " + allocations));
     var second = evidence.parts(true);
     // Check complete documents before spending any provider quota. No late OCR text cap.
     if (AssignmentReview.JSON.writeValueAsBytes(second).length > MAX_REQUEST - 100000)
@@ -98,7 +147,13 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
                 MessageDigest.getInstance("SHA-256")
                     .digest(
                         AssignmentReview.JSON.writeValueAsBytes(
-                            List.of("independent-v1", MODEL, REFERENCE_PROMPT, first))));
+                            List.of(
+                                "independent-v2",
+                                MODEL,
+                                SYSTEM,
+                                REFERENCE_PROMPT,
+                                REFERENCE_SCHEMA,
+                                first))));
     String cached = reread ? "" : store.reference(signature);
     JsonNode reference;
     if (cached.isEmpty()) {
@@ -106,7 +161,7 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
           "Stage 1 of 3: reading the questions and rubric without looking at your answers. This may"
               + " take a few minutes; you can leave and return.");
       reference = call(first, REFERENCE_PROMPT, REFERENCE_SCHEMA, secret, progress);
-      GeminiReview.reference(reference, evidence);
+      ReviewRequirements.coverage(expectedIds, GeminiReview.reference(reference, evidence));
       store.reference(signature, AssignmentReview.JSON.writeValueAsString(reference));
     } else {
       reference = AssignmentReview.JSON.readTree(cached);
@@ -114,6 +169,7 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
           "Using the saved independent question review. Your answers were not used to create it.");
     }
     var references = GeminiReview.reference(reference, evidence);
+    ReviewRequirements.coverage(expectedIds, references);
     var reviewParts = new ArrayList<Map<String, Object>>();
     reviewParts.add(
         Map.of(
@@ -128,7 +184,7 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
     progress.accept(
         "Stage 3 of 3: checking page evidence, question coverage, and supported polynomial"
             + " calculations locally.");
-    String normalized = GeminiReview.combine(proposed, references, evidence, math);
+    String normalized = GeminiReview.combine(proposed, references, evidence, math, allocations);
     if (normalized.contains(secret))
       throw failure(
           "A provider response unexpectedly included a credential. The response was not saved."
@@ -156,7 +212,7 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
             "generationConfig",
             Map.of(
                 "maxOutputTokens",
-                16384,
+                32768,
                 "thinkingConfig",
                 Map.of("thinkingLevel", "medium"),
                 "responseFormat",
@@ -173,11 +229,15 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
           "This complete request exceeds the app's upload limit. Your work is saved; no pages were"
               + " cut off.",
           0);
+    long deadline = System.nanoTime() + Duration.ofSeconds(180).toNanos();
     for (int attempt = 0; attempt < 2; attempt++) {
+      long remaining = deadline - System.nanoTime();
+      if (remaining <= 0)
+        throw failure("This stage reached its three-minute limit. Completed stages are saved.", 0);
       if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
       var http =
           HttpRequest.newBuilder(endpoint)
-              .timeout(Duration.ofSeconds(180))
+              .timeout(Duration.ofNanos(remaining))
               .header("x-goog-api-key", secret)
               .header("Content-Type", "application/json")
               .POST(HttpRequest.BodyPublishers.ofByteArray(body))
@@ -185,7 +245,7 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
       HttpResponse<byte[]> response;
       var pending = client.sendAsync(http, info -> new BoundedBody());
       try {
-        response = pending.get(180, java.util.concurrent.TimeUnit.SECONDS);
+        response = pending.get(remaining, java.util.concurrent.TimeUnit.NANOSECONDS);
       } catch (java.util.concurrent.TimeoutException e) {
         pending.cancel(true);
         throw failure(
@@ -211,17 +271,20 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
                 response.statusCode(),
                 bytes,
                 response.headers().firstValue("retry-after").orElse(""));
-        if (response.statusCode() == 429
-            && attempt == 0
-            && error.retryAfter > 0
-            && error.retryAfter <= 30) {
-          for (int left = error.retryAfter; left > 0; left--) {
-            progress.accept(
-                "Google requested a short quota wait: "
-                    + left
-                    + " seconds. Retrying this stage once automatically; your work is saved.");
-            Thread.sleep(1000);
-          }
+        boolean quotaRetry =
+            response.statusCode() == 429 && error.retryAfter > 0 && error.retryAfter <= 30;
+        boolean serviceRetry = Set.of(500, 502, 503, 504).contains(response.statusCode());
+        int delay = quotaRetry ? error.retryAfter : serviceRetry ? 5 : 0;
+        if (attempt == 0
+            && delay > 0
+            && deadline - System.nanoTime() > Duration.ofSeconds(delay).toNanos()) {
+          progress.accept(
+              "The provider could not finish this stage (HTTP "
+                  + response.statusCode()
+                  + "). One retry in "
+                  + delay
+                  + " seconds, within the same three-minute limit. Your work is saved.");
+          pause.waitMillis(delay * 1000L);
           continue;
         }
         throw error;
@@ -273,15 +336,16 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
               + " the key.",
           0);
     if (code == 429) {
+      if (details.contains("limit: 0")
+          || (details.contains("\"quotavalue\":\"0\"") || details.contains("\"quotavalue\":0")))
+        return failure(
+            "This Google project has no free quota for this model. Check the project in AI Studio;"
+                + " do not enable billing to fix this app.",
+            0);
       if (details.contains("perday") || details.contains("per_day") || details.contains("per day"))
         return failure(
             "This Google project's daily quota is exhausted. Completed stages are saved; retry"
                 + " after the daily quota resets.",
-            0);
-      if (details.contains("limit: 0") || details.contains("\"quotavalue\":\"0\""))
-        return failure(
-            "This Google project has no free quota for this model. Check the project in AI Studio;"
-                + " do not enable billing to fix this app.",
             0);
       int seconds = 0;
       try {
@@ -291,11 +355,16 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
       if (seconds == 0) {
         var match =
             java.util.regex.Pattern.compile("\\\"retrydelay\\\":\\\"(\\d+)s\\\"").matcher(details);
-        if (match.find()) seconds = Integer.parseInt(match.group(1));
+        if (match.find()) {
+          try {
+            seconds = Integer.parseInt(match.group(1));
+          } catch (NumberFormatException ignored) {
+          }
+        }
       }
       return failure(
-          "Google's shared free quota blocked this stage. Your work and completed stages are saved."
-              + " Try again later.",
+          "Google rate limited this stage; the response does not establish which quota was reached."
+              + " Your work and completed stages are saved. Try again later.",
           Math.max(0, Math.min(seconds, 3600)));
     }
     if (code == 404)
@@ -308,6 +377,13 @@ public final class GeminiGrader implements GradingCoordinator.Grader {
           "Google rejected the request format, document size, or settings. Your work is saved."
               + " Report this message so the integration can be corrected.",
           0);
+    if (code >= 500)
+      return failure(
+          "Google's service could not complete this stage (HTTP "
+              + code
+              + "). No feedback was accepted. Your draft and completed question review remain"
+              + " saved; try again later.",
+          30);
     return failure(
         "Google's service could not complete this request (HTTP "
             + code

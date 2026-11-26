@@ -62,6 +62,7 @@ public class GeminiGradingTest {
             "Q1: 5",
             new BigDecimal("2"),
             MistakeTrackerTest.NOW);
+    store.reviewSettings(id, "Q1", "");
     assessment.set(assessment());
     server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
     server.createContext(
@@ -304,7 +305,7 @@ public class GeminiGradingTest {
     store.claim(id);
     store.finish(id, feedback, "");
     String page = MistakeView.render(store, true, id, 3, "", Map.of());
-    assertTrue(page.contains("AI suggestion: needs review"));
+    assertTrue(page.contains("Answer needs a check"));
     assertTrue(page.contains("Check the source evidence"));
     assertTrue(page.contains("Local math check"));
     assertFalse(page.contains("Check my work with Groq"));

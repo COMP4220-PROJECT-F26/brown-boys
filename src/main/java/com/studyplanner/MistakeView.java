@@ -176,8 +176,8 @@ public final class MistakeView {
     content.append(
         "<section class=\"mistake-step\" data-mstep=\"3\"><header class=\"step-heading\"><p"
             + " class=\"eyebrow\">STEP 3 OF 4</p><h2 tabindex=\"-1\">Review your"
-            + " feedback.</h2><p>Suggested marks are a study aid. Check the evidence before saving"
-            + " a mistake for practice.</p></header>");
+            + " feedback.</h2><p>Start with suggested mistakes. Check the explanation, then choose"
+            + " what you want to practise.</p></header>");
     if (step == 3 && !error.isEmpty()) content.append(error(error));
     if (assignment == null || assignment.answers().isBlank())
       content.append(
@@ -206,6 +206,13 @@ public final class MistakeView {
             .append("\"><button class=\"secondary\">Cancel this check</button></form>");
       else {
         if (!assignment.error().isEmpty()) content.append(error(assignment.error()));
+        boolean hasFeedback =
+            "REVIEW".equals(assignment.status()) && !assignment.feedback().isBlank();
+        if (hasFeedback)
+          content.append(
+              "<details class=\"recheck-settings\"><summary>Check again or change review"
+                  + " settings</summary><p>Your current feedback is below. Rechecking uses the AI"
+                  + " service again; saved practice attempts stay in your queue.</p>");
         content
             .append(
                 "<form action=\"/mistakes\" method=\"post\" class=\"panel grade-action\"><input"
@@ -218,7 +225,22 @@ public final class MistakeView {
                 "</h3><p>Your text and complete attached PDFs will be sent to Google Gemini for AI"
                     + " feedback. Questions are reviewed independently before comparison with your"
                     + " answers. This can take several minutes on the first check. Google may use"
-                    + " free-tier submissions to improve its products.</p><button ")
+                    + " free-tier submissions to improve its products.</p>")
+            .append(
+                "<label>Question/subpart IDs<input name=\"expectedQuestions\" required"
+                    + " placeholder=\"Q1a, Q1b, Q2\" value=\"")
+            .append(e(MistakePage.one(fields, "expectedQuestions", store.reviewSetting(id, "ids"))))
+            .append(
+                "\"><small>Copy every question/subpart ID from your assignment, separated by"
+                    + " commas. The review must cover this exact list.</small></label>")
+            .append(
+                "<label>Marks per subpart (optional)<input name=\"questionMarks\""
+                    + " placeholder=\"Q1a=2, Q1b=3, Q2=5\" value=\"")
+            .append(e(MistakePage.one(fields, "questionMarks", store.reviewSetting(id, "marks"))))
+            .append(
+                "\"><small>Use the stated marks for every listed subpart. Leave blank for feedback"
+                    + " without a score. An answer key alone does not define"
+                    + " marks.</small></label><button ")
             .append(configured ? "" : "disabled")
             .append(">")
             .append(
@@ -236,6 +258,7 @@ public final class MistakeView {
                       + " questions were read incorrectly; it takes an extra AI request.</p>");
         }
         content.append("</form>");
+        if (hasFeedback) content.append("</details>");
         if ("REVIEW".equals(assignment.status()) && !assignment.feedback().isBlank()) {
           try {
             appendReview(
@@ -264,7 +287,11 @@ public final class MistakeView {
         "<section class=\"mistake-step\" data-mstep=\"4\"><header class=\"step-heading\"><p"
             + " class=\"eyebrow\">STEP 4 OF 4</p><h2 tabindex=\"-1\">Turn mistakes into"
             + " practice.</h2><p>Untried items and items needing practice come first. A later"
-            + " unsuccessful retry brings an item back to the front group.</p></header>");
+            + " unsuccessful retry brings an item back to the front group.</p><ol"
+            + " class=\"practice-guide\"><li>Open the original question and try it again in your"
+            + " own words.</li><li>Compare your working with the explanation.</li><li>Save your"
+            + " self-check below. These buttons do not ask the AI to grade"
+            + " you.</li></ol></header>");
     if (step == 4 && !error.isEmpty()) content.append(error(error));
     var mistakes = store.mistakes();
     if (mistakes.isEmpty())
@@ -494,17 +521,26 @@ public final class MistakeView {
           .append(percent)
           .append("%)</span></p>");
     } else html.append("<p class=\"notice\">").append(e(review.scoreNote())).append("</p>");
-    html.append("<p class=\"window-help\">")
+    html.append("<p>Reviewed <strong>")
+        .append(review.items().size())
         .append(
-            "rubric".equals(review.basis())
-                ? "AI-suggested score using the supplied rubric. It can still be wrong."
-                : "Estimated feedback based on the instructions; no verified instructor grading is"
-                    + " implied.")
-        .append("</p><p>")
-        .append(e(review.summary()))
-        .append(
-            "</p><p><strong>Select the items you agree should go into your practice queue.</strong>"
-                + " You can edit a practice item before saving it.</p></section>");
+            "</strong> question parts. AI feedback is a study suggestion, not an instructor"
+                + " grade.</p>")
+        .append("<div class=\"review-overview\" aria-label=\"Feedback overview\">");
+    var groups = List.of("mistakes", "uncertain", "reading", "correct");
+    for (String group : groups) {
+      long count = review.items().stream().filter(item -> item.group().equals(group)).count();
+      html.append("<a href=\"#feedback-")
+          .append(group)
+          .append("\"><strong>")
+          .append(count)
+          .append("</strong><span>")
+          .append(groupTitle(group))
+          .append("</span></a>");
+    }
+    html.append(
+        "</div><p><strong>Choose only the items you want to practise.</strong> Nothing is selected"
+            + " automatically. Open the source evidence if a reading looks wrong.</p></section>");
     html.append(
             "<form action=\"/mistakes\" method=\"post\" id=\"save-feedback\" data-server-error=\"")
         .append("saveMistakes".equals(MistakePage.one(fields, "action", "")))
@@ -515,92 +551,171 @@ public final class MistakeView {
         .append("\"><input type=\"hidden\" name=\"reviewKey\" value=\"")
         .append(MistakeStore.reviewKey(a.feedback()))
         .append("\">");
-    for (int i = 0; i < review.items().size(); i++) {
-      var item = review.items().get(i);
-      boolean editing = fields.containsKey("question_" + i);
-      html.append(
-              "<article class=\"panel feedback-item\"><div class=\"feedback-heading\"><span"
-                  + " class=\"feedback-topic\">")
-          .append(e(item.topic()))
-          .append("</span><span class=\"status-badge ")
-          .append(item.status())
-          .append("\">")
-          .append("AI suggestion: ")
-          .append(e(item.status().replace('_', ' ')))
-          .append("</span></div><h3>")
-          .append(e(item.question()))
-          .append("</h3>");
-      if (item.earned() != null)
-        html.append("<p class=\"item-marks\">")
-            .append(item.earned().stripTrailingZeros().toPlainString())
-            .append(" / ")
-            .append(item.possible().stripTrailingZeros().toPlainString())
-            .append(" suggested marks</p>");
-      if (!item.verification().isEmpty())
-        html.append("<p class=\"verification-note\" role=\"note\">")
-            .append(e(item.verification()))
-            .append("</p>");
-      if (!item.sources().isEmpty()) {
-        html.append("<div class=\"evidence-links\"><strong>Check the source evidence</strong><ul>");
-        for (var source : item.sources()) {
-          html.append("<li>");
-          if (source.page() > 0)
-            html.append("<a target=\"_blank\" rel=\"noopener\" href=\"/mistakes/page?document=")
-                .append(e(source.token()))
-                .append("&amp;page=")
-                .append(source.page())
-                .append("\">")
-                .append(e(source.role()))
-                .append(" PDF · page ")
-                .append(source.page())
-                .append("</a>");
-          else html.append(e(source.role())).append(" · typed text");
-          html.append(
-                  source.textMatched()
-                      ? " — excerpt matched local text"
-                      : " — visual or unverified excerpt")
-              .append("<blockquote>")
-              .append(e(source.excerpt()))
-              .append("</blockquote></li>");
-        }
-        html.append("</ul></div>");
-      }
-      if (!item.answerExcerpt().isEmpty())
-        html.append("<p class=\"quote-label\">From your answer</p><blockquote>")
-            .append(e(item.answerExcerpt()))
-            .append("</blockquote>");
-      if (!item.requirementExcerpt().isEmpty())
-        html.append("<p class=\"quote-label\">Relevant requirement</p><blockquote>")
-            .append(e(item.requirementExcerpt()))
-            .append("</blockquote>");
-      html.append("<p>")
-          .append(e(item.explanation()))
-          .append("</p><p><strong>Improve it:</strong> ")
-          .append(e(item.improvement()))
-          .append(
-              "</p><div class=\"feedback-choice\"><label><input type=\"checkbox\" name=\"item\""
-                  + " value=\"")
-          .append(i)
+    for (String group : groups) {
+      long count = review.items().stream().filter(item -> item.group().equals(group)).count();
+      html.append("<details class=\"feedback-group\" id=\"feedback-")
+          .append(group)
           .append("\" ")
           .append(
-              fields.getOrDefault("item", List.of()).contains(Integer.toString(i)) ? "checked" : "")
-          .append(
-              "> Save this for practice</label><button type=\"button\" class=\"quiet\""
-                  + " data-edit-feedback>Edit practice item</button></div><fieldset"
-                  + " data-feedback-fields ")
-          .append(editing ? "" : "hidden disabled")
-          .append(">");
-      feedbackField(html, fields, i, "question", "Practice question", item.question(), 300, false);
-      feedbackField(html, fields, i, "topic", "Topic", item.topic(), 150, false);
-      feedbackField(html, fields, i, "reason", "Mistake reason", item.reason(), 150, false);
-      feedbackField(html, fields, i, "explanation", "Explanation", item.explanation(), 4000, true);
-      feedbackField(
-          html, fields, i, "improvement", "How to improve", item.improvement(), 4000, true);
-      html.append(
-          "<button type=\"button\" class=\"quiet\" data-cancel-feedback>Cancel changes to this"
-              + " item</button></fieldset></article>");
+              group.equals("mistakes") || group.equals("uncertain") || !fields.isEmpty()
+                  ? "open"
+                  : "")
+          .append("><summary>")
+          .append(groupTitle(group))
+          .append(" (")
+          .append(count)
+          .append(")</summary><p class=\"group-help\">")
+          .append(groupHelp(group))
+          .append("</p>");
+      if (count == 0) html.append("<p>No items in this group.</p>");
+      for (int i = 0; i < review.items().size(); i++) {
+        var item = review.items().get(i);
+        if (!item.group().equals(group)) continue;
+        boolean editing = fields.containsKey("question_" + i);
+        html.append(
+                "<article class=\"panel feedback-item\"><div class=\"feedback-heading\"><span"
+                    + " class=\"feedback-topic\">")
+            .append(e(item.topic()))
+            .append("</span><span class=\"status-badge ")
+            .append(item.status())
+            .append("\">")
+            .append(e(itemLabel(item)))
+            .append("</span></div><h3>")
+            .append(e(item.question()))
+            .append("</h3>");
+        if (item.earned() != null)
+          html.append("<p class=\"item-marks\">")
+              .append(item.earned().stripTrailingZeros().toPlainString())
+              .append(" / ")
+              .append(item.possible().stripTrailingZeros().toPlainString())
+              .append(" suggested marks</p>");
+        html.append("<p class=\"feedback-explanation\">")
+            .append(e(item.explanation()))
+            .append("</p>");
+        if (!item.improvement().isBlank())
+          html.append("<p><strong>Next step:</strong> ")
+              .append(e(item.improvement()))
+              .append("</p>");
+        if (item.readingCheck())
+          html.append(
+              "<p class=\"reading-hint\">Check the original page: a formula, diagram or excerpt"
+                  + " could not be verified automatically. This is separate from the AI’s answer"
+                  + " judgment.</p>");
+        html.append(
+            "<details class=\"feedback-evidence\"><summary>View source evidence &amp; checking"
+                + " details</summary>");
+        if (!item.verification().isEmpty())
+          html.append("<p class=\"verification-note\" role=\"note\">")
+              .append(e(item.verification()))
+              .append("</p>");
+        if (!item.sources().isEmpty()) {
+          html.append(
+              "<div class=\"evidence-links\"><strong>Check the source evidence</strong><ul>");
+          for (var source : item.sources()) {
+            html.append("<li>");
+            if (source.page() > 0)
+              html.append("<a target=\"_blank\" rel=\"noopener\" href=\"/mistakes/page?document=")
+                  .append(e(source.token()))
+                  .append("&amp;page=")
+                  .append(source.page())
+                  .append("\">")
+                  .append(e(source.role()))
+                  .append(" PDF · page ")
+                  .append(source.page())
+                  .append("</a>");
+            else html.append(e(source.role())).append(" · typed text");
+            html.append(
+                    source.textMatched()
+                        ? " — excerpt matched local text"
+                        : " — visual or unverified excerpt")
+                .append("<blockquote>")
+                .append(e(source.excerpt()))
+                .append("</blockquote></li>");
+          }
+          html.append("</ul></div>");
+        }
+        if (!item.answerExcerpt().isEmpty())
+          html.append("<p class=\"quote-label\">From your answer</p><blockquote>")
+              .append(e(item.answerExcerpt()))
+              .append("</blockquote>");
+        if (!item.requirementExcerpt().isEmpty())
+          html.append("<p class=\"quote-label\">Relevant requirement</p><blockquote>")
+              .append(e(item.requirementExcerpt()))
+              .append("</blockquote>");
+        html.append("</details>")
+            .append(
+                "<div class=\"feedback-choice\"><label><input type=\"checkbox\" name=\"item\""
+                    + " value=\"")
+            .append(i)
+            .append("\" ")
+            .append(
+                fields.getOrDefault("item", List.of()).contains(Integer.toString(i))
+                    ? "checked"
+                    : "")
+            .append(
+                "> Save this for practice</label><button type=\"button\" class=\"quiet\""
+                    + " data-edit-feedback>Edit practice item</button></div><fieldset"
+                    + " data-feedback-fields ")
+            .append(editing ? "" : "hidden disabled")
+            .append(">");
+        feedbackField(
+            html, fields, i, "question", "Practice question", item.question(), 300, false);
+        feedbackField(html, fields, i, "topic", "Topic", item.topic(), 150, false);
+        feedbackField(html, fields, i, "reason", "Mistake reason", item.reason(), 150, false);
+        feedbackField(
+            html, fields, i, "explanation", "Explanation", item.explanation(), 4000, true);
+        feedbackField(
+            html, fields, i, "improvement", "How to improve", item.improvement(), 4000, true);
+        html.append(
+            "<button type=\"button\" class=\"quiet\" data-cancel-feedback>Cancel changes to this"
+                + " item</button></fieldset></article>");
+      }
+      html.append("</details>");
     }
-    html.append("<button>Save selected practice items →</button></form>");
+    html.append(
+        "<div class=\"practice-save-bar\"><span data-selected-count role=\"status\""
+            + " aria-live=\"polite\">Choose items to practise</span><button>Save selected practice"
+            + " items →</button><button type=\"button\" class=\"secondary\" data-mgo=\"4\">Go to"
+            + " practice queue</button></div></form>");
+  }
+
+  private static String groupTitle(String group) {
+    return switch (group) {
+      case "mistakes" -> "Suggested mistakes";
+      case "reading" -> "Check PDF reading";
+      case "correct" -> "Looks correct";
+      default -> "Check this answer";
+    };
+  }
+
+  private static String groupHelp(String group) {
+    return switch (group) {
+      case "mistakes" ->
+          "The AI suggests a correction or missing step. Confirm it against your original before"
+              + " saving it for practice.";
+      case "reading" ->
+          "The AI thinks these answers are correct, but their source readings need checking. These"
+              + " are not counted as suggested mistakes.";
+      case "correct" ->
+          "The AI did not identify a mistake in these answers. This is not a guarantee that every"
+              + " step is correct.";
+      default ->
+          "The review could not reach a clear result, or an older result did not retain the"
+              + " original AI verdict. Read the explanation before deciding. A new check separates"
+              + " PDF reading checks from suggested mistakes.";
+    };
+  }
+
+  private static String itemLabel(AssignmentReview.Item item) {
+    return switch (item.group()) {
+      case "mistakes" ->
+          item.proposedStatus().equals("partly_correct")
+              ? "AI suggests a missing step"
+              : "AI suggests a correction";
+      case "reading" -> "AI: looks correct · check reading";
+      case "correct" -> "AI: looks correct";
+      default -> "Answer needs a check";
+    };
   }
 
   private static void feedbackField(

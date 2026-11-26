@@ -23,7 +23,49 @@ public record AssignmentReview(String summary, String basis, List<Item> items, S
       BigDecimal earned,
       BigDecimal possible,
       List<Source> sources,
-      String verification) {
+      String verification,
+      String proposedStatus,
+      boolean readingCheck,
+      boolean mathDisagreement) {
+    public Item(
+        String question,
+        String topic,
+        String status,
+        String reason,
+        String answerExcerpt,
+        String requirementExcerpt,
+        String explanation,
+        String improvement,
+        BigDecimal earned,
+        BigDecimal possible,
+        List<Source> sources,
+        String verification) {
+      this(
+          question,
+          topic,
+          status,
+          reason,
+          answerExcerpt,
+          requirementExcerpt,
+          explanation,
+          improvement,
+          earned,
+          possible,
+          sources,
+          verification,
+          status,
+          false,
+          false);
+    }
+
+    public String group() {
+      if (mathDisagreement) return "uncertain";
+      if (Set.of("incorrect", "partly_correct").contains(proposedStatus)) return "mistakes";
+      if (proposedStatus.equals("correct") && readingCheck) return "reading";
+      if (status.equals("correct")) return "correct";
+      return "uncertain";
+    }
+
     public Item(
         String question,
         String topic,
@@ -81,7 +123,9 @@ public record AssignmentReview(String summary, String basis, List<Item> items, S
   public static AssignmentReview parse(String content, MistakeStore.Assignment assignment) {
     try {
       JsonNode root = JSON.readTree(content);
-      if (root != null && root.path("pipeline").asText().equals("gemini-independent-v1"))
+      if (root != null
+          && Set.of("gemini-independent-v1", "gemini-independent-v2")
+              .contains(root.path("pipeline").asText()))
         return GeminiReview.parse(root, assignment);
       if (root == null || !root.isObject() || !root.path("items").isArray()) {
         throw new IllegalArgumentException("The AI response did not contain usable feedback.");

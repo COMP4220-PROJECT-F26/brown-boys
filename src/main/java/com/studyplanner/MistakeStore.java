@@ -117,6 +117,56 @@ public final class MistakeStore {
     documents = new VisionDocuments(file);
   }
 
+  public String reviewSetting(long id, String field) throws SQLException {
+    try (var c = open();
+        var statement = c.createStatement()) {
+      statement.executeUpdate(
+          "CREATE TABLE IF NOT EXISTS review_requirements(assignment_id INTEGER PRIMARY KEY, ids"
+              + " TEXT NOT NULL, marks TEXT NOT NULL)");
+      try (var q =
+          c.prepareStatement("SELECT ids,marks FROM review_requirements WHERE assignment_id=?")) {
+        q.setLong(1, id);
+        try (var r = q.executeQuery()) {
+          return r.next() ? r.getString(field.equals("ids") ? 1 : 2) : "";
+        }
+      }
+    }
+  }
+
+  public synchronized void reviewSettings(long id, String ids, String marks) throws SQLException {
+    var parsed = ReviewRequirements.ids(ids);
+    ReviewRequirements.marks(marks, parsed);
+    var assignment =
+        find(id)
+            .orElseThrow(() -> new IllegalArgumentException("That assignment no longer exists."));
+    if (assignment.status().equals("GRADING"))
+      throw new IllegalArgumentException(
+          "Wait for the current review or cancel it before changing review settings.");
+    String oldIds = reviewSetting(id, "ids"), oldMarks = reviewSetting(id, "marks");
+    String normalized = String.join(", ", parsed);
+    if (!oldIds.equals(normalized) || !oldMarks.equals(marks)) {
+      try (var c = open();
+          var q =
+              c.prepareStatement(
+                  "UPDATE mistake_assignments SET status='DRAFT',feedback='',error='' WHERE id=?"
+                      + " AND status<>'GRADING'")) {
+        q.setLong(1, id);
+        q.executeUpdate();
+      }
+    }
+    try (var c = open();
+        var q =
+            c.prepareStatement(
+                "INSERT INTO review_requirements(assignment_id,ids,marks) VALUES(?,?,?) ON"
+                    + " CONFLICT(assignment_id) DO UPDATE SET"
+                    + " ids=excluded.ids,marks=excluded.marks")) {
+      q.setLong(1, id);
+      q.setString(2, String.join(", ", parsed));
+      q.setString(3, marks);
+      q.executeUpdate();
+    }
+  }
+
   private Connection open() throws SQLException {
     return Database.open(url);
   }

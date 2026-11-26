@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: com.studyplanner.GeminiGradingTest
--------------------------------------------------------------------------------
-Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.665 s -- in com.studyplanner.GeminiGradingTest

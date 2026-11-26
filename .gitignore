@@ -1,0 +1,31 @@
+
+# Build files
+target/
+*.class
+
+# Python environment and cache
+.math-env/
+__pycache__/
+*.pyc
+
+# Local database and saved user work
+*.db
+*.db-*
+
+# Private settings
+.env
+.env.*
+!.env.example
+*.key
+gemini.free-project
+
+# macOS files
+.DS_Store
+._*
+
+# Logs and temporary backups
+*.log
+*.before-*
+
+# Node dependencies
+node_modules/
