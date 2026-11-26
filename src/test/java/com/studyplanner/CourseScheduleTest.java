@@ -230,4 +230,30 @@ public class CourseScheduleTest {
       assertFalse(c.path("required").toString().contains("COMP-4540"));
     }
   }
+
+  @Test
+  public void bundledCalendarEndpointReturnsTheOriginalPdf() throws Exception {
+    var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+    server.createContext(
+        "/schedule", new CourseSchedulePage(new CourseScheduleStore(temp.newFile().toPath())));
+    server.start();
+    try {
+      var client = HttpClient.newHttpClient();
+      var uri =
+          URI.create(
+              "http://127.0.0.1:" + server.getAddress().getPort() + "/schedule/calendar.pdf");
+      var response =
+          client.send(HttpRequest.newBuilder(uri).build(), HttpResponse.BodyHandlers.ofByteArray());
+      assertEquals(200, response.statusCode());
+      assertEquals("application/pdf", response.headers().firstValue("Content-Type").orElse(""));
+      try (var source = getClass().getResourceAsStream("/static/schedule-calendar.pdf")) {
+        assertArrayEquals(source.readAllBytes(), response.body());
+      }
+      assertTrue(
+          new String(response.body(), 0, 5, java.nio.charset.StandardCharsets.US_ASCII)
+              .startsWith("%PDF-"));
+    } finally {
+      server.stop(0);
+    }
+  }
 }

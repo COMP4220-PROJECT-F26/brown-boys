@@ -25,6 +25,32 @@ public final class CourseSchedulePage implements HttpHandler {
           return;
         }
       }
+      if (path.equals("/schedule/calendar.pdf")) {
+        if (!method.equals("GET")) {
+          send(x, 405, "text/plain", "Method not allowed.");
+          return;
+        }
+        try (var input = getClass().getResourceAsStream("/static/schedule-calendar.pdf")) {
+          if (input == null) {
+            send(
+                x,
+                404,
+                "text/plain",
+                "The bundled calendar is missing. Reinstall the schedule update.");
+            return;
+          }
+          byte[] bytes = input.readAllBytes();
+          x.getResponseHeaders().set("Content-Type", "application/pdf");
+          x.getResponseHeaders()
+              .set(
+                  "Content-Disposition", "inline; filename=undergraduate_calendar_winter_2027.pdf");
+          x.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
+          x.getResponseHeaders().set("Cache-Control", "private, max-age=3600");
+          x.sendResponseHeaders(200, bytes.length);
+          x.getResponseBody().write(bytes);
+          return;
+        }
+      }
       if (path.equals("/schedule/transcript")) {
         if (!method.equals("POST")) {
           send(x, 405, "application/json", "{\"error\":\"Method not allowed\"}");

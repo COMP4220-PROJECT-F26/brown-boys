@@ -131,3 +131,16 @@ Applying merges only the categories you select. Leave unchanged preserves existi
 Undo restores pre-import categories, including reverting later card moves; confirmation is requested.
 Use Save & continue to persist applied categories. The uploaded PDF and personal header are not stored.
 The parser does not perform OCR or interpret arbitrary universities' transcript formats.
+
+
+### Remaining-course suggestions and calendar links
+
+Step 2 shows remaining core/math courses as searchable cards. Completed and in-progress courses
+are hidden from suggestions, as are satisfied math alternatives and courses already chosen for the term.
+The summary counts named requirement groups only, not graduation completion or remaining electives.
+Custom elective entry remains available. Already completed/in-progress courses cannot be added through it.
+If progress changes after a course is selected, its selection is flagged for manual removal; existing
+section packages are not silently deleted. Removing one of two math alternatives restores the other choice.
+Calendar buttons open the exact uploaded Winter 2027 undergraduate calendar locally in a new tab.
+Program requirements link to PDF pages 575–576, and course cards link to their own source pages.
+Some PDF viewers ignore page fragments; use the displayed page number in the PDF viewer if needed.
