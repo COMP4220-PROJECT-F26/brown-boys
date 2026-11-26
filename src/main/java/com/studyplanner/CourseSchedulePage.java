@@ -25,6 +25,23 @@ public final class CourseSchedulePage implements HttpHandler {
           return;
         }
       }
+      if (path.equals("/schedule/transcript")) {
+        if (!method.equals("POST")) {
+          send(x, 405, "application/json", "{\"error\":\"Method not allowed\"}");
+          return;
+        }
+        var file = AssignmentUpload.read(x);
+        if (!file.name().toLowerCase(java.util.Locale.ROOT).endsWith(".pdf"))
+          throw new IllegalArgumentException("Choose a transcript PDF.");
+        try {
+          json(x, 200, CourseTranscript.read(file.bytes(), java.time.LocalDate.now()));
+        } catch (IOException error) {
+          throw new IllegalArgumentException(
+              "The transcript PDF could not be read. Use an unlocked, text-based PDF or move the"
+                  + " course cards manually.");
+        }
+        return;
+      }
       if (path.equals("/schedule/state") || path.equals("/schedule/compare")) {
         if (path.endsWith("state") && method.equals("GET")) {
           json(x, 200, store.load());

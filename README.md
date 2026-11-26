@@ -114,3 +114,20 @@ The search returns up to 50 schedules with a 100,000-node limit, in entry order;
 A saved selection must include one full option per course. Editing the inputs clears a stale selection.
 Data is saved in a separate table in study-planner.db. No existing exam or mistake data is changed.
 No AI, API key or paid service is used for this feature. Run mvn test for its automated checks.
+
+
+### Course cards and transcript import
+
+In Step 1, drag cards between Still to take, Completed and In progress, or use each card's
+Move to menu for keyboard/touch access. Search by code or name. Use Add a course for extra subjects.
+Transcript PDF upload is optional. It runs locally using PDF text extraction, without AI or external APIs.
+Supported format: text-based UWindsor Course/Description/Attempted/Earned/Grade rows, F/W/S year terms.
+Choose a PDF up to 5 MB/30 pages. Scanned, password-required or unfamiliar layouts need manual entry.
+Preview the detected groups and adjust categories before applying. Failed/withdrawn attempts, future
+registrations, old blank grades and ambiguous suffixes are not silently marked completed.
+Earned credit is grouped once across repeats; the six-credit final COMP-4990 part can complete the project,
+while an unfinished part alone cannot. Confirm course equivalencies and degree applicability yourself.
+Applying merges only the categories you select. Leave unchanged preserves existing entries.
+Undo restores pre-import categories, including reverting later card moves; confirmation is requested.
+Use Save & continue to persist applied categories. The uploaded PDF and personal header are not stored.
+The parser does not perform OCR or interpret arbitrary universities' transcript formats.

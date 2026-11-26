@@ -70,6 +70,15 @@ public final class CourseSchedule {
     for (var c : array(state, "inProgress", 100))
       if (!c.isTextual() || completed.contains(code(c.asText())) || !progress.add(c.asText()))
         throw new IllegalArgumentException("A course cannot be both completed and in progress.");
+    if (state.has("extraCourses")) {
+      var extraCodes = new HashSet<String>();
+      for (var extra : array(state, "extraCourses", 100)) {
+        String extraCode = code(text(extra, "code", 9));
+        text(extra, "name", 150);
+        if (!extraCodes.add(extraCode))
+          throw new IllegalArgumentException("Repeated extra course.");
+      }
+    }
     var ids = new HashSet<String>();
     var codes = new HashSet<String>();
     var result = new ArrayList<Course>();
