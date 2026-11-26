@@ -1,0 +1,185 @@
+{
+  "program": "Bachelor of Computer Science (Honours Applied Computing)",
+  "calendar": "Winter 2027",
+  "requirementsPage": 576,
+  "required": [
+    "COMP-1000",
+    "COMP-1400",
+    "COMP-1410",
+    "COMP-2120",
+    "COMP-2540",
+    "COMP-2560",
+    "COMP-2650",
+    "COMP-3057",
+    "COMP-3150",
+    "COMP-3220",
+    "COMP-3300",
+    "COMP-3340",
+    "COMP-3400",
+    "COMP-3670",
+    "COMP-4990",
+    "COMP-4150",
+    "COMP-4200",
+    "COMP-4220",
+    "COMP-4250"
+  ],
+  "alternatives": [
+    [
+      "MATH-1250",
+      "MATH-1260"
+    ],
+    [
+      "MATH-1720",
+      "MATH-1760"
+    ],
+    [
+      "STAT-2910"
+    ]
+  ],
+  "courses": [
+    {
+      "code": "STAT-2910",
+      "name": "Statistics for the Sciences",
+      "description": "STAT-2910. Statistics for the Sciences \nThis course will cover descriptive statistics, probability, discrete and continuous distributions, point and \ninterval estimation, hypothesis testing, goodness-of-fit and contingency tables. (Prerequisite: Grade 12 \n“U” Advanced Level Mathematics (MHF4U, MCV4U, MDM4U) or Grade 11 Functions and Applications \n(MCF3M) or Grade 11 Functions (MCR3U).) (Course equivalencies and antirequisites as stated in the \nUniversity of Windsor Senate Policy on Introductory Statistics Courses.) (May not be taken for credit after \ntaking STAT-2920 or STAT-2950.) (3 lecture hours, 1 tutorial hour per week.)",
+      "page": 648
+    },
+    {
+      "code": "COMP-1000",
+      "name": "Key Concepts in Computer Science",
+      "description": "COMP-1000. Key Concepts in Computer Science \nThe objectives of this course are to excite students' interest in computer science and to give students a \nprecise understanding of a number of difficult concepts that are fundamental to modern computer \nscience. Topics may include induction and recursion; algebraic characterization; syntax; semantics; \nformal logic; soundness, completeness, and decidability; specification, algorithm, and determinism; \ncomplexity. (Restricted to students registered in programs offered wholly or jointly by Computer Science \nor by Mathematics and Statistics, or with approval of Computer Science.) (3 lecture hours and 1.5 \nlaboratory hours a week).",
+      "page": 592
+    },
+    {
+      "code": "COMP-1400",
+      "name": "Introduction to Algorithms and Programming I",
+      "description": "COMP-1400. Introduction to Algorithms and Programming I \nThis course is the first of a two-course sequence designed to introduce students to algorithm design and \nprogramming in a high-level language such as C. The main objectives of the course are to develop the \nability to identify, understand and design solutions to a wide variety of problems. Topics include \ncomputer system overview, hardware and software, problem solving steps, concepts of variables, \nconstants, data types, algorithmic structure, sequential logic, decisions, loops, modular programming, \none-dimensional arrays, text files. If possible, problems like searching/sorting will be addressed. (3 \nlecture hours and 1.5 laboratory hours a week).",
+      "page": 592
+    },
+    {
+      "code": "COMP-1410",
+      "name": "Introduction to Algorithms and Programming II",
+      "description": "COMP-1410. Introduction to Algorithms and Programming II \nThis course is the continuation of COMP-1400 that introduces students to more advanced algorithm \ndesign and programming in a high-level language such as C. The main objectives of the course are to \ndevelop the ability to identify, understand, and design solutions to a wide variety of problems. Topics \ncovered include multi-dimensional arrays, pointers, strings, advanced modular programming, records, \nbinary files, recursion, stacks, linked lists and introduction to algorithm analysis. (Prerequisite: COMP-\n1000 (or MATH-1720) and COMP-1400.) (3 lecture and 1.5 laboratory hours a week).",
+      "page": 592
+    },
+    {
+      "code": "COMP-2120",
+      "name": "Object-Oriented Programming Using Java",
+      "description": "COMP-2120. Object-Oriented Programming Using Java \nConcepts of classes and objects, Java applications, frames, event handling, control structures, methods, \narrays, string manipulations, object-based programming, object-oriented programming - inheritance, \npolymorphism, interface and abstract classes, anonymous classes, data structures in Java, exception \nhandling, introduction to graphical user interface. (Prerequisite: COMP-1410 or COMP-2087.) (3 lecture \nhours and 1.5 laboratory hours a week)",
+      "page": 593
+    },
+    {
+      "code": "COMP-2540",
+      "name": "Data Structures and Algorithms",
+      "description": "COMP-2540. Data Structures and Algorithms \nAn introduction to the programming and analysis of linear and non-linear internal (main store) data \nstructures and associated algorithms. Topics include the formal notion of an algorithm, elementary time \nand space complexity; linear lists (such as stacks, queues, linked structures.); non-linear lists (trees, \nbinary trees); recursion; sorting techniques (such as heap sort, quick sort, merge sort, shell sort.); \nsearching techniques  (such as binary search, binary search trees, red-black trees, hashing.); algorithm \ndesign paradigms  (such as divide-and-conquer, dynamic programming, greedy algorithms); and \napplications.  (Prerequisite: COMP-1000 and COMP-1410. Restricted to Computer Science students or \npermission of the School of Computer Science.) (3 lecture hours and 1.5 laboratory hours a week.)  \n \nCOMP-2547 Applied Algorithms and Data Structures \nThis course provides an introduction to the programming and analysis of both linear and non-linear data \nstructures and their associated algorithms. Topics include the formal notion of algorithms; basics of time \nand space complexity; linear data structures (such as stacks, queues, linked lists); non-linear data \nstructures (such as trees, binary trees); recursion; sorting techniques (such as heap sort, quick sort, \nmerge sort); searching techniques (such as binary search, binary search trees, hashing); algorithm design \nparadigms (such as divide-and-conquer,  greedy algorithms); and applications. (Prerequisite: COMP-\n1000 and 2087, Prerequisite or Co-requisite: COMP-2087. Antirequisite: COMP-2540) (May not be used to \nfulfill the major requirements of any major or joint major in Computer Science, except for the Bachelor of \nInformation Technology (BIT) program. This course cannot be taken as a substitute for COMP-2540) (3 \nlecture hours a week).",
+      "page": 594
+    },
+    {
+      "code": "COMP-2560",
+      "name": "Systems Programming",
+      "description": "COMP-2560. Systems Programming \nThis course introduces students to advanced software development techniques in system programming \nusing the C language in the UNIX environment. Topics include introduction to modern operating systems, \nsystem calls, managing processes, the use of fork and exec, signals, file processing, filters, pipes, \nscripting languages, introduction to concurrency (e.g. synchronization), network programming (e.g. using \nsockets), client-server problems. (Prerequisite: COMP-1410 or COMP-2087) (3 lecture hours and 1.5 \nlaboratory hours a week)",
+      "page": 594
+    },
+    {
+      "code": "COMP-2650",
+      "name": "Computer Architecture I: Digital Design",
+      "description": "COMP-2650. Computer Architecture I: Digital Design  \nThis course covers fundamental concepts of digital design and CPU architecture. Topics covered include \nnumber systems, switching algebra, logic gates, circuit minimization combinational circuit, read-only \nmemory, random-access memory, programmable logic, synchronous and asynchronous sequential \ncircuits, latches, flip-flops, registers, counters, register transfer language. and CPU architecture \noverview. (Prerequisite: COMP-1400 or COMP-2087) (3 lecture hours and 1.5 laboratory hours a week).",
+      "page": 594
+    },
+    {
+      "code": "MATH-1250",
+      "name": "Linear Algebra I",
+      "description": "MATH-1250. Linear Algebra I \nThis course will cover linear systems, matrix algebra, determinants, n-dimensional vectors, dot product, \ncross product, orthogonalization, eigenvalues, eigenvectors, diagonalization and vector spaces. \n(Prerequisites: Both Ontario Grade 12 Advanced Functions (MHF4U) and Calculus and Vectors (MCV4U) \nor MATH-1280.) (Antirequisites: MATH-1260, MATH-1270.) (3 lecture hours, 2 tutorial hours per week.)",
+      "page": 643
+    },
+    {
+      "code": "MATH-1720",
+      "name": "Differential Calculus",
+      "description": "MATH-1720. Differential Calculus \nThis course will cover trigonometric functions and identities, inverse trigonometric functions, limits and \ncontinuity, derivatives and applications, mean value theorem, indeterminate forms and l’Hôpital’s rule, \nantiderivatives and an introduction to definite integrals. This course is for students who have taken both \nOntario Grade 12 Advanced Functions (MHF4U) and Ontario Grade 12 Calculus and Vectors (MCV4U). \nStudents who do not have credit for MCV4U should take MATH-1760. (Prerequisites: Ontario Grade 12 \nAdvanced Functions (MHF4U) and Ontario Grade 12 Calculus and Vectors (MCV4U) or MATH-1780.) \n(Antirequisite: MATH-1760.) (3 lecture hours, 1 tutorial hour per week.)",
+      "page": 644
+    },
+    {
+      "code": "COMP-3150",
+      "name": "Database Management Systems",
+      "description": "COMP-3150. Database Management Systems \nThis course will acquaint students with the Basic concepts of Database Systems. The topics covered will \ninclude 3-level architecture, introduction to file structures: B-trees, B+ Trees and Hashed files, relational \nmodel, relational algebra and calculus, SQL, and database design with Normalization Theory. \n(Prerequisite: COMP-2540 and COMP-2560 or COMP-2650.) (3 lecture hours a week)",
+      "page": 597
+    },
+    {
+      "code": "COMP-3300",
+      "name": "Operating Systems Fundamentals",
+      "description": "COMP-3300. Operating Systems Fundamentals \nOperating system services, introduction to primary components of multi-programming operating \nsystems, CPU scheduling, concurrent processes, process synchronization and interprocess \ncommunication, deadlocks, memory management, file systems, virtual memory, disk scheduling. \n(Prerequisite: COMP-2120, COMP-2540, COMP-2560, and COMP-2650 or COMP-2660.) (3 lecture hours \na week)",
+      "page": 598
+    },
+    {
+      "code": "COMP-3340",
+      "name": "World Wide Web Information Systems Development",
+      "description": "COMP-3340. World Wide Web Information Systems Development \nThis course is designed for people who want to make their data available to others over the Internet. \nTopics will include WWW authoring, WWW site planning, executable programs that create dynamic \ndocuments, the client-server model, multi-tier WWW software architecture, and security aspects. \n(Prerequisite: COMP-2120 and COMP-2540.) (3 lecture hours a week)",
+      "page": 598
+    },
+    {
+      "code": "COMP-3670",
+      "name": "Computer Networks",
+      "description": "COMP-3670. Computer Networks \nThis course is an introduction to computer networks and their protocols. Topics include network \narchitectures, transport, routing, and data link protocols, addressing, local area networks, flow and \ncongestion control, and network security. Examples will be drawn primarily from the Internet (e.g. TCP, \nUDP, IP) protocol suite. (Prerequisite: COMP-2120, COMP-2540 or COMP-2547, COMP-2560 and COMP-\n2650. Recommended corequisite: COMP-3300.)",
+      "page": 599
+    },
+    {
+      "code": "COMP-4250",
+      "name": "Big Data Analytics and Database Design",
+      "description": "COMP-4250. Big Data Analytics and Database Design  \nThis course introduces topics in data mining and data analytics with emphasis on Big Data. Students will \ngain knowledge on the practical design principles as well as theoretical foundations of Big Data \nprocessing systems.  Topics covered will include data storage design and processing of big data systems \nsuch as NOSQL databases, MapReduce and Hadoop; introduction to data mining concepts such as \nfrequent itemset and association rule mining, finding similar items, clustering, classification, link \nanalysis, and mining data streams. (Prerequisite: COMP-3150 or COMP-3250.) (3 lecture hours a week.)",
+      "page": 600
+    },
+    {
+      "code": "MATH-1760",
+      "name": "Functions and Differential Calculus",
+      "description": "MATH-1760. Functions and Differential Calculus \nThis course will cover a review of functions, trigonometric functions and identities, transcendental \nfunctions, inverse trigonometric functions, introduction to limits, continuity, derivatives and applications, \nmean value theorem, indeterminate forms and l’Hôpital’s rule, antiderivatives and an introduction to \ndefinite integrals. This course is for students who have taken Ontario Grade 12 Advanced Functions \n(MHF4U), but have not taken Ontario Grade 12 Calculus and Vectors (MCV4U). Students who have credit \nfor MCV4U should take MATH-1720. The course is equivalent to MATH-1720 for all prerequisite purposes. \n(Prerequisite: Ontario Grade 12Advanced Functions (MHF4U).) (Antirequisite: MATH-1720.) (4 lecture \nhours, 1 tutorial hour per week.)",
+      "page": 644
+    },
+    {
+      "code": "MATH-1260",
+      "name": "Vectors and Linear Algebra",
+      "description": "MATH-1260. Vectors and Linear Algebra \nThis course is for students without Ontario Grade 12 Calculus and Vectors (MCV4U). The course MATH-\n1250 is for students with MCV4U. This course will cover vectors, three-dimensional geometry, linear \nsystems, matrix algebra, determinants, n- dimensional vectors, dot product, cross product, \northogonalization, eigenvalues, eigenvectors, diagonalization and vector spaces. The course is",
+      "page": 643
+    },
+    {
+      "code": "COMP-4990",
+      "name": "Project Management: Techniques and Tools",
+      "description": "COMP-4990. Project Management: Techniques and Tools \nThis course requires students to complete an application development project in some area of Computer \nScience under the supervision of a faculty member. The course will typically involve the development of \nsome software or the design and/or implementation of some algorithm. Students will be required to \nsubmit project reports and give presentations on the technical components of the project. (a 6 credit",
+      "page": 602
+    },
+    {
+      "code": "COMP-3400",
+      "name": "Advanced Object-Oriented System Design Using C++",
+      "description": "COMP-3400. Advanced Object-Oriented System Design Using C++ \nThe main objective of this course is to explore advanced topics of the object-oriented paradigm through \nthe use of the C++ programming language. Topics covered include advanced object-oriented design, the \nuse of abstraction to manage complexity, objects and classes, inheritance and class hierarchies, \nmultiple inheritance, operator and method overloading, namespaces and visibility, templates, dynamic \nbinding and virtual functions, exception handling, multi-threading and C++ standard library. In addition, \nthe course will include a practical project, solving a real-life problem, implemented in C++, involving the \nclient/server methodology, and an interface to a database using a graphics toolkit. (Prerequisites: COMP-\n2120, COMP-2560.) (3 lecture hours a week)",
+      "page": 598
+    },
+    {
+      "code": "COMP-3057",
+      "name": "Cyber-Ethics",
+      "description": "COMP-3057. Cyber-Ethics \nThis course will examine key challenges and topics related to ethics and societal change in the digital \nage, focusing on how law, morality, and public policy influence and are influenced by digital \ntechnologies. Students will be critically assessing issues surrounding, but not limited to, free speech, \nproperty rights (particularly intellectual property), privacy, security, and artificial intelligence. Students \nwill be expected to demonstrate understanding of ethical digital stewardship, Indigenous digital \nsovereignty, and the importance of respecting cultural values in technology design. Students will analyze \nethical issues raised by theorists, policy makers, legal experts, Indigenous scholars, and computer \nscientists to demonstrate a comprehensive understanding of cyber ethics in today's society. \n(Prerequisites: COMP-2057 or completed Semester 4 of studies) (3 lecture hours a week) \n \nCOMP-3067 Applied Databases \nThis course will acquaint students with the basic concepts and application of relational database \nsystems. The topic covered will include 3-level architecture, relational bases, Structured Query Language \n(SQL) and query formulation, and normalization concepts. Prerequisite: COMP-2547, Antirequisite: \nCOMP-3150) (May not be used to fulfill the major requirements of any major or joint major in Computer \nScience, except for the Bachelor of Information Technology (BIT) program. This course cannot be taken as \na substitute for COMP-3150) (3 lecture hours a week).",
+      "page": 597
+    },
+    {
+      "code": "COMP-3220",
+      "name": "Object-Oriented Software Analysis and Design",
+      "description": "COMP-3220. Object-Oriented Software Analysis and Design",
+      "page": 597
+    },
+    {
+      "code": "COMP-4150",
+      "name": "Advanced and Practical Database Systems",
+      "description": "COMP-4150. Advanced and Practical Database Systems \nThis course covers both advanced theoretical database materials as well as specific database \napplication development tools needed in the industry. The course completes database design and theory \ninitiated in COMP-3150 and then adds database application development languages.  Students will be \nexposed to the running environments (e.g., their compilers) and applying these on the database theory \nand design of the first part to develop full application. (Prerequisites: COMP-3150 and COMP-3300.) (3 \nlecture hours a week)",
+      "page": 600
+    },
+    {
+      "code": "COMP-4200",
+      "name": "Mobile Application Development",
+      "description": "COMP-4200. Mobile Application Development \nStudents taking this course will learn how to create a mobile application for the Android platform. The \ntopics covered will include: use of the mobile application development environment, specification of the \nrequirements for a mobile application, design and implementation of the end-user interface, managing \ndata in a mobile application environment, interfacing with data and programs residing on remote servers, \ncreation of object-oriented programs to implement the mobile application, use of libraries and third-party \nsoftware resources, deployment of a mobile application so that it is available to the public, and \ndocumentation, including creation of end-user instructions, and design/program documentation. \nStudents will work individually and will develop a mobile application that has been approved by the \ninstructor of the course. (Prerequisites: COMP-3150, COMP-3220.) (3 lecture hours a week.)",
+      "page": 600
+    },
+    {
+      "code": "COMP-4220",
+      "name": "Agile Software Development",
+      "description": "COMP-4220. Agile Software Development \nThis project-oriented course is designed to give students experience in developing projects using Agile \nsoftware development process.  The course will discuss principles of Agile methods for software \ndevelopment, with a concentration on the extreme Programming methodology, and will teach concepts \nrelated to its practices.  Topics will include software and user interface design, build and development \ntools, data persistence, and proper software testing.  Projects will involve the creation of industry-\noriented software (e.g. in Java) and will expose participants to tools commonly used in industry. \n(Prerequisite: COMP-3220.)(3 lecture hours a week.)",
+      "page": 600
+    }
+  ]
+}

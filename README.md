@@ -92,3 +92,25 @@ mvn test
 The tests use local fixtures and mocked HTTP endpoints, not paid or live model calls.
 The math bridge test requires the local SymPy environment installed by the start command.
 Never upload API keys, `.math-env`, `target`, or your database to source control.
+
+
+## Course Schedule Builder
+
+Open http://127.0.0.1:8080/schedule after starting the app.
+1. Confirm the Winter 2027 calendar, set actual teaching dates, and enter completed/in-progress course codes.
+2. Choose term courses. Review prerequisites, restrictions and section pairings yourself.
+3. Add complete allowed lecture/lab/tutorial packages. Add each weekly meeting to its package.
+4. Compare, choose and save a clash-free schedule. Print the saved timetable or save it as a PDF.
+
+Program checklist source: uploaded University of Windsor Winter 2027 Undergraduate Calendar,
+pp. 575–576; program-wide rules p. 572. Course excerpts include their source page numbers.
+The checklist covers the named core/math requirements; electives, exclusions, equivalents,
+transfer credit, averages and Co-op conditions still need university review. This is not a degree audit.
+Check which calendar applies to the student. No live timetable or university registration connection exists.
+Section times are manually entered; offered courses and seats are not inferred from the calendar.
+Weekly patterns only: holidays, alternate weeks, travel time and exam periods are not modeled.
+Use whole-minute same-day meetings. Adjacent classes are allowed. Explicit asynchronous options have no meetings.
+The search returns up to 50 schedules with a 100,000-node limit, in entry order; limits are reported.
+A saved selection must include one full option per course. Editing the inputs clears a stale selection.
+Data is saved in a separate table in study-planner.db. No existing exam or mistake data is changed.
+No AI, API key or paid service is used for this feature. Run mvn test for its automated checks.
