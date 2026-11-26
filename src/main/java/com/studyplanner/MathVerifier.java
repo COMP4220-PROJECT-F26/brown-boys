@@ -24,7 +24,7 @@ public class MathVerifier {
       return new Result("unsupported", "", "", "No supported polynomial comparison was supplied.");
     if (!Files.isExecutable(python) || !Files.isRegularFile(script))
       return new Result(
-          "unavailable", "", "", "Local math checks are not installed. Run setup-math.command.");
+          "unavailable", "", "", "Local math checks are not installed. Run start-planner.command to install them.");
     Process process = null;
     try {
       process =

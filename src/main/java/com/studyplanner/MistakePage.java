@@ -179,6 +179,8 @@ public final class MistakePage implements HttpHandler {
         }
         case "grade" -> {
           required(id);
+          store.reviewSettings(
+              id, one(fields, "expectedQuestions", ""), one(fields, "questionMarks", ""));
           grading.start(id, "yes".equals(one(fields, "reread", "")));
           redirect(exchange, id, 3, "");
         }

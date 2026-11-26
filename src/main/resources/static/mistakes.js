@@ -14,7 +14,7 @@
         if (bad) { element.tabIndex = -1; element.focus(); }
     }
     function dirty() {
-        const forms = [...section().querySelectorAll('form.mistake-draft, form.practice-form, #save-feedback')];
+        const forms = [...section().querySelectorAll('form.mistake-draft, form.practice-form, form.grade-action, #save-feedback')];
         return forms.some(form => form.dataset.serverError === 'true' || [...form.elements].some(field => {
             if(field.hasAttribute('data-document-token') && !field.matches(':disabled')) return field.value !== field.dataset.savedValue;
             if (field.matches(':disabled') || !['INPUT', 'TEXTAREA', 'SELECT'].includes(field.tagName) || ['hidden','submit','file'].includes(field.type)) return false;
@@ -39,6 +39,7 @@
         });
         const url = new URL(location.href); url.searchParams.set('step',String(active));
         history.replaceState(null,'',url.pathname + url.search);
+        const budget = document.getElementById("character-budget"); if (budget) budget.hidden = active > 2;
         if (focus) { section().querySelector('h2')?.focus({preventScroll:true}); document.querySelector('.wizard-nav').scrollIntoView({block:'start'}); }
     }
     document.addEventListener('click', event => {
@@ -66,6 +67,14 @@
                 item.querySelector('[name="item"]').checked = true;
                 fields.querySelector('input')?.focus();
             }
+            updateSelection();
+            return;
+        }
+        const overview = event.target.closest('.review-overview a');
+        if (overview) {
+            event.preventDefault();
+            const group = document.getElementById(overview.hash.slice(1));
+            if (group) { group.open = true; group.scrollIntoView({block:"start"}); const summary=group.querySelector("summary"); summary?.focus({preventScroll:true}); }
             return;
         }
         const control = event.target.closest('[data-mgo], [data-mnext]');
@@ -100,7 +109,7 @@
             });
         }
         document.getElementById('mistake-notice').hidden = true;
-        countCharacters(); show(next);
+        countCharacters(); updateSelection(); show(next);
     });
     document.getElementById('assignment-picker')?.addEventListener('change', event => {
         if (!leave()) { event.target.value = assignmentId; return; }
@@ -113,8 +122,21 @@
         if (!counter) { counter = document.createElement('p'); counter.id = 'character-budget'; counter.className = 'char-budget'; document.querySelector('.assignment-picker').after(counter); }
         counter.textContent = total.toLocaleString() + ' / 12,000 typed characters across instructions, rubric and answers';
         counter.classList.toggle('over-limit', total > 12000);
+        counter.hidden = active > 2;
         return total;
     }
+    function updateSelection() {
+        const form = document.getElementById('save-feedback');
+        if (!form) return;
+        const count = form.querySelectorAll('[name="item"]:checked').length;
+        const label = form.querySelector('[data-selected-count]');
+        if (label) label.textContent = count === 1 ? '1 item selected for practice' : count + ' items selected for practice';
+        const button = form.querySelector('.practice-save-bar button:not([type="button"])');
+        if (button) button.disabled = count === 0;
+    }
+    document.addEventListener('change', event => {
+        if (event.target.matches?.('#save-feedback [name="item"]')) updateSelection();
+    });
     document.addEventListener('input', countCharacters);
     document.addEventListener('change', async event => {
         const field = event.target;
@@ -162,6 +184,10 @@
             buttons.forEach((button,index) => { button.disabled = disabled[index]; });
         }
     });
+    document.addEventListener('invalid', event => {
+        event.target.closest('.feedback-group')?.setAttribute('open', '');
+        event.target.closest('.recheck-settings')?.setAttribute('open', '');
+    }, true);
     document.addEventListener('submit', event => {
         if (event.defaultPrevented) return;
         if (importing) { event.preventDefault(); notice('Wait for the file to finish loading before saving.',true); return; }
@@ -187,7 +213,7 @@
     const url = new URL(location.href);const saved=url.searchParams.get('saved');
     if (document.body.dataset.merror !== 'true' && Object.hasOwn(messages,saved)) notice(messages[saved]);
     if (url.searchParams.has('saved')) {url.searchParams.delete('saved');history.replaceState(null,'',url.pathname+url.search);}
-    show(active,false);countCharacters();
+    show(active,false);countCharacters();updateSelection();
     if (document.body.dataset.merror === 'true') section().querySelector('[role="alert"]')?.scrollIntoView({block:'center'});
     const pending = document.querySelector('[data-grading-id]');
     if (pending) {
@@ -199,7 +225,7 @@
                 if (data.status !== 'GRADING') {
                     feedbackReady = true;
                     if (active === 3) location.href='/mistakes?id='+encodeURIComponent(assignmentId)+'&step=3';
-                    else notice('Your AI check has finished. Open Feedback to review the result.');
+                    else notice(data.status === 'FAILED' ? 'The AI review could not finish. Your work is saved; open Feedback for the reason.' : 'Your AI check has finished. Open Feedback to review the result.', data.status === 'FAILED');
                     return;
                 }
                 document.getElementById('grading-connection').textContent=data.progress || 'Checking your work…';

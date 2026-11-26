@@ -7,7 +7,7 @@ import java.util.*;
 
 /** Normalizes AI proposals with server-owned evidence and local math results. */
 final class GeminiReview {
-  static final String PIPELINE = "gemini-independent-v1";
+  static final String PIPELINE = "gemini-independent-v2";
 
   static String text(JsonNode n, String field, int max) {
     var v = n.get(field);
@@ -53,6 +53,16 @@ final class GeminiReview {
   static String combine(
       JsonNode root, List<JsonNode> references, GeminiEvidence evidence, MathVerifier math)
       throws Exception {
+    return combine(root, references, evidence, math, Map.of());
+  }
+
+  static String combine(
+      JsonNode root,
+      List<JsonNode> references,
+      GeminiEvidence evidence,
+      MathVerifier math,
+      Map<String, BigDecimal> allocations)
+      throws Exception {
     var raw = root.path("items");
     if (!raw.isArray() || raw.size() != references.size())
       throw new IllegalArgumentException(
@@ -82,6 +92,7 @@ final class GeminiReview {
       String status = text(proposal, "status", 30);
       if (!Set.of("correct", "partly_correct", "incorrect", "needs_review").contains(status))
         throw new IllegalArgumentException("The AI returned an unsupported result.");
+      String proposedStatus = status;
       String explanation = text(proposal, "explanation", 4000),
           improvement = text(proposal, "improvement", 4000);
       var sources = new ArrayList<AssignmentReview.Source>();
@@ -119,7 +130,8 @@ final class GeminiReview {
                 "No supported local math check for this item. The assessment remains an AI"
                     + " suggestion.";
           };
-      if (!reference.path("uncertainty").asText().isBlank() || !grounded) {
+      boolean readingCheck = !reference.path("uncertainty").asText().isBlank() || !grounded;
+      if (readingCheck) {
         status = "needs_review";
         verification =
             "Source reading needs review. A page reference is not proof of accurate reading. "
@@ -144,6 +156,9 @@ final class GeminiReview {
       item.put("question", id);
       item.put("topic", text(reference, "topic", 150));
       item.put("status", status);
+      item.put("proposed_status", proposedStatus);
+      item.put("reading_check", readingCheck);
+      item.put("math_disagreement", check.result().equals("mismatch"));
       item.put("reason", text(proposal, "reason", 150));
       item.put("explanation", explanation);
       item.put("improvement", improvement);
@@ -165,11 +180,14 @@ final class GeminiReview {
       item.set("sources", AssignmentReview.JSON.valueToTree(sources));
       boolean score =
           output.path("basis").asText().equals("rubric")
+              && allocations.containsKey(id)
               && !status.equals("needs_review")
               && !check.result().equals("mismatch");
       BigDecimal earned = number(proposal.get("earned")),
           possible = number(proposal.get("possible"));
       if (!score
+          || possible == null
+          || (allocations.containsKey(id) && possible.compareTo(allocations.get(id)) != 0)
           || earned == null
           || possible == null
           || earned.signum() < 0
@@ -199,6 +217,13 @@ final class GeminiReview {
     return v.precision() <= 12 && v.scale() <= 4 ? v : null;
   }
 
+  private static String validStatus(JsonNode n, String field) {
+    String value = text(n, field, 30);
+    if (!Set.of("correct", "partly_correct", "incorrect", "needs_review").contains(value))
+      throw new IllegalArgumentException("Invalid feedback suggestion.");
+    return value;
+  }
+
   static AssignmentReview parse(JsonNode root, MistakeStore.Assignment assignment) {
     var result = new ArrayList<AssignmentReview.Item>();
     String note = "";
@@ -224,7 +249,8 @@ final class GeminiReview {
       if (!Set.of("correct", "partly_correct", "incorrect", "needs_review").contains(status))
         throw new IllegalArgumentException("Invalid feedback status.");
       BigDecimal earned = number(n.get("earned")), possible = number(n.get("possible"));
-      if (!basis.equals("rubric")
+      if (!root.path("pipeline").asText().equals(PIPELINE)
+          || !basis.equals("rubric")
           || status.equals("needs_review")
           || sources.stream().anyMatch(s -> !s.textMatched())) {
         earned = null;
@@ -252,7 +278,10 @@ final class GeminiReview {
               earned,
               possible,
               List.copyOf(sources),
-              text(n, "verification", 6000)));
+              text(n, "verification", 6000),
+              n.has("proposed_status") ? validStatus(n, "proposed_status") : status,
+              n.path("reading_check").asBoolean(false),
+              n.path("math_disagreement").asBoolean(false)));
     }
     if (!basis.equals("rubric"))
       note =
