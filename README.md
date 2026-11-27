@@ -144,3 +144,28 @@ section packages are not silently deleted. Removing one of two math alternatives
 Calendar buttons open the exact uploaded Winter 2027 undergraduate calendar locally in a new tab.
 Program requirements link to PDF pages 575–576, and course cards link to their own source pages.
 Some PDF viewers ignore page fragments; use the displayed page number in the PDF viewer if needed.
+
+
+### Editing, clashes and elective planning
+
+Step 3 supports Edit/Save/Cancel on individual meetings and inline option renaming.
+Choose multiple weekdays to add a repeated meeting in one action. Overlap validation rejects an
+entire batch without partially adding days. Changes clear the selected timetable; compare again.
+Conflict messages name both courses/options, meeting times and the exact overlap interval.
+Examples of excluded combinations remain available even when valid schedules were found.
+
+Step 2 includes a reviewed-credit elective tracker for the page-576 categories: 2 additional COMP,
+1 Arts/Languages, 1 Social Science and 13 other courses. Assign a completed non-core course to one
+category only. This records the user's reviewed classification, not official category approval.
+Unassigned slots do not imply that many new courses are required; classify existing credits first.
+Credits moved out of Completed remain listed for review but no longer count in the tracker.
+Core/math requirements and COMP-XXX7 in the additional-COMP category cannot be double-counted.
+
+Elective discovery uses 14 course-description entries from the supplied Winter 2027 calendar.
+Interest keywords and unassigned categories affect ranking; there are no AI calls or paid services.
+Suggestions exclude completed, in-progress and already selected courses. Prerequisites, degree
+applicability, current offerings and seats are unverified; read source links and check UWinsite.
+Official timetable and UWinsite links open the university's website. There is no account sync,
+credential collection, registration automation or live API integration in this release.
+University references: https://www.uwindsor.ca/registrar/541/timetable-information and
+https://ask.uwindsor.ca/app/answers/detail/a_id/549/ (Browse Course Catalog).

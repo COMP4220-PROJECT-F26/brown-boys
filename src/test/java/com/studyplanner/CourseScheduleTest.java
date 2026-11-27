@@ -256,4 +256,61 @@ public class CourseScheduleTest {
       server.stop(0);
     }
   }
+
+  @Test
+  public void clashMessageNamesBothCoursesOptionsAndExactOverlap() throws Exception {
+    var s = state();
+    course(s, "COMP-1400", "Lecture01", "09:00", "10:00");
+    course(s, "COMP-1410", "Lecture02", "09:30", "11:00");
+    var message = CourseSchedule.solve(s).conflicts().getFirst();
+    assertTrue(message.contains("COMP-1400 / Lecture01"));
+    assertTrue(message.contains("COMP-1410 / Lecture02"));
+    assertTrue(message.contains("MONDAY"));
+    assertTrue(message.contains("Overlap: 09:30–10:00"));
+  }
+
+  @Test
+  public void electiveCreditsCannotBeDoubleCountedOrUseCoreCourses() throws Exception {
+    var s = state();
+    var assignments = s.putArray("electiveAssignments");
+    assignments.addObject().put("code", "PSYC-1150").put("bucket", "social").put("reviewed", true);
+    assignments.addObject().put("code", "PSYC-1150").put("bucket", "free").put("reviewed", true);
+    assertThrows(IllegalArgumentException.class, () -> CourseSchedule.validate(s));
+    assignments
+        .removeAll()
+        .addObject()
+        .put("code", "COMP-1400")
+        .put("bucket", "comp")
+        .put("reviewed", true);
+    assertThrows(IllegalArgumentException.class, () -> CourseSchedule.validate(s));
+  }
+
+  @Test
+  public void excludedCompElectiveAndUnreviewedCategoryAreRejected() throws Exception {
+    var s = state();
+    var a = s.putArray("electiveAssignments").addObject();
+    a.put("code", "COMP-2057").put("bucket", "comp").put("reviewed", true);
+    assertThrows(IllegalArgumentException.class, () -> CourseSchedule.validate(s));
+    a.put("code", "COMP-3710").put("reviewed", false);
+    assertThrows(IllegalArgumentException.class, () -> CourseSchedule.validate(s));
+    a.put("reviewed", true);
+    CourseSchedule.validate(s);
+  }
+
+  @Test
+  public void electiveAssignmentsSurviveReloadAndDoNotRequireOldCreditToStayCompleted()
+      throws Exception {
+    var store = new CourseScheduleStore(temp.newFile().toPath());
+    var s = store.load();
+    s.putArray("completed").add("PSYC-1150");
+    s.putArray("electiveAssignments")
+        .addObject()
+        .put("code", "PSYC-1150")
+        .put("bucket", "social")
+        .put("reviewed", true);
+    store.save(s);
+    ((ArrayNode) s.path("completed")).removeAll();
+    store.save(s);
+    assertEquals("PSYC-1150", store.load().at("/electiveAssignments/0/code").asText());
+  }
 }

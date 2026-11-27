@@ -47,6 +47,18 @@ public final class CourseSchedule {
     }
   }
 
+  static Set<String> coreCodes() {
+    try (var input = CourseSchedule.class.getResourceAsStream("/static/schedule-catalog.json")) {
+      var data = AssignmentReview.JSON.readTree(input);
+      var codes = new HashSet<String>();
+      data.path("required").forEach(c -> codes.add(c.asText()));
+      data.path("alternatives").forEach(group -> group.forEach(c -> codes.add(c.asText())));
+      return codes;
+    } catch (Exception error) {
+      throw new IllegalStateException("The program requirement catalog could not be read.");
+    }
+  }
+
   public static List<Course> validate(JsonNode state) {
     if (!state.isObject()) throw new IllegalArgumentException("Invalid schedule data.");
     if (!text(state, "calendar", 40).equals("Winter 2027"))
@@ -79,6 +91,26 @@ public final class CourseSchedule {
           throw new IllegalArgumentException("Repeated extra course.");
       }
     }
+    if (state.has("electiveAssignments")) {
+      var assigned = new HashSet<String>();
+      for (var assignment : array(state, "electiveAssignments", 100)) {
+        String course = code(text(assignment, "code", 9));
+        if (coreCodes().contains(course))
+          throw new IllegalArgumentException(
+              "Core courses and listed math alternatives cannot also fill an elective category.");
+        if (!assignment.path("reviewed").asBoolean())
+          throw new IllegalArgumentException(
+              "Review elective category eligibility before assigning a course.");
+        String bucket = text(assignment, "bucket", 20);
+        if (!assigned.add(course) || !Set.of("comp", "arts", "social", "free").contains(bucket))
+          throw new IllegalArgumentException(
+              "Assign each elective course to only one valid category.");
+        if (bucket.equals("comp") && (!course.startsWith("COMP-") || course.endsWith("7")))
+          throw new IllegalArgumentException(
+              "Additional COMP electives must be COMP courses excluding COMP-XXX7.");
+      }
+    }
+    if (state.has("electiveInterests")) text(state, "electiveInterests", 300);
     var ids = new HashSet<String>();
     var codes = new HashSet<String>();
     var result = new ArrayList<Course>();
@@ -173,7 +205,9 @@ public final class CourseSchedule {
       this.end = end;
     }
 
-    void visit(int index, List<String> chosen, List<Meeting> meetings) {
+    record Placed(Meeting meeting, String course, String option) {}
+
+    void visit(int index, List<String> chosen, List<Placed> meetings) {
       if (++nodes > 100000) {
         limited = true;
         return;
@@ -193,25 +227,37 @@ public final class CourseSchedule {
         boolean clash = false;
         for (var m : active)
           for (var old : meetings)
-            if (overlap(m, old)) {
+            if (overlap(m, old.meeting)) {
               clash = true;
               if (conflicts.size() < 12)
                 conflicts.add(
                     course.code
                         + " / "
                         + o.name
-                        + ": "
+                        + " ("
                         + DayOfWeek.of(m.day)
                         + " "
                         + m.start
                         + "–"
                         + m.end
-                        + " overlaps another chosen class.");
+                        + ") overlaps "
+                        + old.course
+                        + " / "
+                        + old.option
+                        + " ("
+                        + old.meeting.start
+                        + "–"
+                        + old.meeting.end
+                        + "). Overlap: "
+                        + (m.start.isAfter(old.meeting.start) ? m.start : old.meeting.start)
+                        + "–"
+                        + (m.end.isBefore(old.meeting.end) ? m.end : old.meeting.end)
+                        + ".");
             }
         if (clash) continue;
         chosen.add(o.id);
         var next = new ArrayList<>(meetings);
-        next.addAll(active);
+        for (var meeting : active) next.add(new Placed(meeting, course.code, o.name));
         visit(index + 1, chosen, next);
         chosen.removeLast();
       }

@@ -181,5 +181,185 @@
       "description": "COMP-4220. Agile Software Development \nThis project-oriented course is designed to give students experience in developing projects using Agile \nsoftware development process.  The course will discuss principles of Agile methods for software \ndevelopment, with a concentration on the extreme Programming methodology, and will teach concepts \nrelated to its practices.  Topics will include software and user interface design, build and development \ntools, data persistence, and proper software testing.  Projects will involve the creation of industry-\noriented software (e.g. in Java) and will expose participants to tools commonly used in industry. \n(Prerequisite: COMP-3220.)(3 lecture hours a week.)",
       "page": 600
     }
+  ],
+  "electives": [
+    {
+      "code": "ENGL-1005",
+      "name": "Topics in Literature",
+      "description": "ENGL-1005. Topics in Literature \nAn introduction to literary texts selected by subject, genre, or relation to another field of study.  (May be \nrepeated for credit if the topics are different.) (Credit cannot be obtained for both ENGL-1005 and ENGL-\n1229, ENGL-1239, ENGL-1289 or ENGL-1409 unless topic is different.)",
+      "page": 100,
+      "area": "arts",
+      "tags": [
+        "writing",
+        "literature",
+        "communication"
+      ]
+    },
+    {
+      "code": "ENGL-1010",
+      "name": "Academic Writing",
+      "description": "ENGL-1010. Academic Writing  \nAn introduction to the fundamentals of effective writing in academic contexts. Topics may include \nlanguage, essay writing conventions, critical thinking, research, editing and revising, and academic \nintegrity. (1.5 lecture, 1.5 laboratory hours per week.) (Arts elective only; does not count for credit in the \nmajor or minor course requirements of any English or English and Creative Writing degree programs.)  \n(Credit cannot be obtained for both ENGL 1010 and ENGL 1001 or GART 1510.)",
+      "page": 100,
+      "area": "arts",
+      "tags": [
+        "writing",
+        "literature",
+        "communication"
+      ]
+    },
+    {
+      "code": "PHIL-1290",
+      "name": "Contemporary Moral Issues",
+      "description": "PHIL-1290. Contemporary Moral Issues \nA critical examination of philosophical arguments about controversial moral issues. Readings will be \nchosen by the instructor on issues connected with one or several areas such as: biomedical ethics, \neuthanasia, suicide, environmental ethics, the treatment of animals, war and violence, pornography, \ncensorship. Some non-Western Philosophical sources may be used.",
+      "page": 176,
+      "area": "arts",
+      "tags": [
+        "ethics",
+        "philosophy",
+        "reasoning"
+      ]
+    },
+    {
+      "code": "HIST-1030",
+      "name": "Past to Present: Understanding History",
+      "description": "HIST-1030. Past to Present: Understanding History \nThis course is specifically designed for first semester history majors, to introduce them to the history \ndepartment, different kinds of historical inquiry, and the basics of historical research. Further, it is \ndesigned to create a cohort of the new history majors, both through participating in this class together \nand by working in small groups.",
+      "page": 109,
+      "area": "arts",
+      "tags": [
+        "history",
+        "society"
+      ]
+    },
+    {
+      "code": "PSYC-1150",
+      "name": "Introduction to Psychology as a Behavioural Science",
+      "description": "PSYC-1150. Introduction to Psychology as a Behavioural Science \nIntroduction to selected areas in psychology including learning, perception, physiological psychology, \nemotion, and motivation.",
+      "page": 223,
+      "area": "social",
+      "tags": [
+        "psychology",
+        "people",
+        "behaviour"
+      ]
+    },
+    {
+      "code": "PSYC-1160",
+      "name": "Introduction to Psychology as a Social Science",
+      "description": "PSYC-1160. Introduction to Psychology as a Social Science \nIntroduction to selected areas in psychology including developmental, social, personality, and clinical.",
+      "page": 223,
+      "area": "social",
+      "tags": [
+        "psychology",
+        "people",
+        "behaviour"
+      ]
+    },
+    {
+      "code": "SACR-1100",
+      "name": "Foundations of Social Life",
+      "description": "SACR-1100. Foundations of Social Life \nThis course will introduce students to the key concepts, theories, and methods appropriate to Sociology, \nand Criminology. Focus will be on application of issues important to studying social life using multiple \nperspectives while exercising the sociological imagination. Topics may include discussion of culture, \ngender, social stratification, race and ethnicity, family, and crime and deviance.",
+      "page": 277,
+      "area": "social",
+      "tags": [
+        "society",
+        "culture",
+        "people"
+      ]
+    },
+    {
+      "code": "POLS-1000",
+      "name": "Introduction to Canadian Government and Politics",
+      "description": "POLS-1000. Introduction to Canadian Government and Politics \nAn introduction to the politics and government of Canada. The course will focus on political culture, the \nconstitution, federalism, the executive, parliament, public service, courts, political parties, interest \ngroups, and elections. (3 lecture hours or 2 lecture hours, 1 tutorial hour a week.)",
+      "page": 196,
+      "area": "social",
+      "tags": [
+        "politics",
+        "government",
+        "society"
+      ]
+    },
+    {
+      "code": "ECON-1100",
+      "name": "Introduction to Economics I",
+      "description": "ECON-1100. Introduction to Economics I \nAn introduction to microeconomics intended to provide students with the tools necessary to begin to \nunderstand and evaluate how resources are allocated in a market economy. Specific topics include how \nmarkets function, theories of the business firm, of consumer behaviour and of income distribution. The \neconomic roles of labour unions and government are also covered. The theories are applied to \ncontemporary Canadian economic problems.",
+      "page": 615,
+      "area": "social",
+      "tags": [
+        "economics",
+        "business",
+        "markets"
+      ]
+    },
+    {
+      "code": "COMP-3710",
+      "name": "Artificial Intelligence Concepts",
+      "description": "COMP-3710. Artificial Intelligence Concepts \nThis course covers fundamental concepts in Artificial Intelligence. Topics include informed and \nuninformed search, problem solving using propositional and first-order logics, knowledge representation \nand reasoning, plausible and uncertain reasoning, machine learning, ethical implications. An overview of \nsome applied Artificial Intelligence such as natural language processing, planning and agent systems will \nbe included. (Prerequisites: COMP-2540 and (STAT-2910 or STAT-2920) (3 lecture hours a week)",
+      "page": 599,
+      "area": "computing",
+      "tags": [
+        "computing",
+        "technology",
+        "artificial intelligence",
+        "ai"
+      ]
+    },
+    {
+      "code": "COMP-3500",
+      "name": "Introduction to Multimedia Systems",
+      "description": "COMP-3500. Introduction to Multimedia Systems \nThis course provides the student with basic concepts and techniques used in multimedia systems. \nTopics include components of multimedia systems (text, audio, and video), media formats and \nstandards, data compression techniques, hypermedia techniques, and authoring tools. (Prerequisite:  \nCOMP-2540 and COMP-2650.) (3 lecture hours a week)",
+      "page": 598,
+      "area": "computing",
+      "tags": [
+        "computing",
+        "technology",
+        "games",
+        "graphics",
+        "design",
+        "media"
+      ]
+    },
+    {
+      "code": "COMP-3520",
+      "name": "Introduction to Computer Graphics",
+      "description": "COMP-3520. Introduction to Computer Graphics \nAn introduction to computer graphics hardware and software, interfaces, standards, programming \nlibraries, fundamental algorithms, rendering techniques, and algorithms for 2D and 3D applications. \nSubstantial programming work is vital to this course. (Prerequisite:  COMP-2540 and MATH-1250.) (3 \nlecture hours a week)",
+      "page": 598,
+      "area": "computing",
+      "tags": [
+        "computing",
+        "technology",
+        "games",
+        "graphics",
+        "design",
+        "media"
+      ]
+    },
+    {
+      "code": "COMP-3770",
+      "name": "Game Design, Development and Tools",
+      "description": "COMP-3770. Game Design, Development and Tools \nThis course introduces professional game design and development tools. Students will become \nproficient in the use of a commercial grade game engine (e.g., Unity3D) and associated \nscripting/programming languages (e.g., C#) through programming intensive hands-on assignments. \nTopics may include game design and development concepts such as game objects and game \ncomponents, game physics and collision handling, basic artificial intelligence, 2D and 3D graphics, \ntextures and shaders, sprite animation, 3D animation, and audio. (Prerequisites: COMP-2120 and COMP-\n2540.) (3 lecture hours a week)",
+      "page": 599,
+      "area": "computing",
+      "tags": [
+        "computing",
+        "technology",
+        "games",
+        "graphics",
+        "design",
+        "media"
+      ]
+    },
+    {
+      "code": "COMP-4670",
+      "name": "Network Security",
+      "description": "COMP-4670. Network Security \nThis course will introduce students to advanced topics in network security. Topics will include encryption \nand authentication techniques, detection and analysis of intrusions, and the security of electronic mail \nand web access. (Restricted to Computer Science students) (Prerequisites: COMP-3670.) (3 lecture \nhours a week.)",
+      "page": 601,
+      "area": "computing",
+      "tags": [
+        "computing",
+        "technology",
+        "security",
+        "networks"
+      ]
+    }
   ]
 }
