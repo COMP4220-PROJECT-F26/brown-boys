@@ -92,3 +92,80 @@ mvn test
 The tests use local fixtures and mocked HTTP endpoints, not paid or live model calls.
 The math bridge test requires the local SymPy environment installed by the start command.
 Never upload API keys, `.math-env`, `target`, or your database to source control.
+
+
+## Course Schedule Builder
+
+Open http://127.0.0.1:8080/schedule after starting the app.
+1. Confirm the Winter 2027 calendar, set actual teaching dates, and enter completed/in-progress course codes.
+2. Choose term courses. Review prerequisites, restrictions and section pairings yourself.
+3. Add complete allowed lecture/lab/tutorial packages. Add each weekly meeting to its package.
+4. Compare, choose and save a clash-free schedule. Print the saved timetable or save it as a PDF.
+
+Program checklist source: uploaded University of Windsor Winter 2027 Undergraduate Calendar,
+pp. 575–576; program-wide rules p. 572. Course excerpts include their source page numbers.
+The checklist covers the named core/math requirements; electives, exclusions, equivalents,
+transfer credit, averages and Co-op conditions still need university review. This is not a degree audit.
+Check which calendar applies to the student. No live timetable or university registration connection exists.
+Section times are manually entered; offered courses and seats are not inferred from the calendar.
+Weekly patterns only: holidays, alternate weeks, travel time and exam periods are not modeled.
+Use whole-minute same-day meetings. Adjacent classes are allowed. Explicit asynchronous options have no meetings.
+The search returns up to 50 schedules with a 100,000-node limit, in entry order; limits are reported.
+A saved selection must include one full option per course. Editing the inputs clears a stale selection.
+Data is saved in a separate table in study-planner.db. No existing exam or mistake data is changed.
+No AI, API key or paid service is used for this feature. Run mvn test for its automated checks.
+
+
+### Course cards and transcript import
+
+In Step 1, drag cards between Still to take, Completed and In progress, or use each card's
+Move to menu for keyboard/touch access. Search by code or name. Use Add a course for extra subjects.
+Transcript PDF upload is optional. It runs locally using PDF text extraction, without AI or external APIs.
+Supported format: text-based UWindsor Course/Description/Attempted/Earned/Grade rows, F/W/S year terms.
+Choose a PDF up to 5 MB/30 pages. Scanned, password-required or unfamiliar layouts need manual entry.
+Preview the detected groups and adjust categories before applying. Failed/withdrawn attempts, future
+registrations, old blank grades and ambiguous suffixes are not silently marked completed.
+Earned credit is grouped once across repeats; the six-credit final COMP-4990 part can complete the project,
+while an unfinished part alone cannot. Confirm course equivalencies and degree applicability yourself.
+Applying merges only the categories you select. Leave unchanged preserves existing entries.
+Undo restores pre-import categories, including reverting later card moves; confirmation is requested.
+Use Save & continue to persist applied categories. The uploaded PDF and personal header are not stored.
+The parser does not perform OCR or interpret arbitrary universities' transcript formats.
+
+
+### Remaining-course suggestions and calendar links
+
+Step 2 shows remaining core/math courses as searchable cards. Completed and in-progress courses
+are hidden from suggestions, as are satisfied math alternatives and courses already chosen for the term.
+The summary counts named requirement groups only, not graduation completion or remaining electives.
+Custom elective entry remains available. Already completed/in-progress courses cannot be added through it.
+If progress changes after a course is selected, its selection is flagged for manual removal; existing
+section packages are not silently deleted. Removing one of two math alternatives restores the other choice.
+Calendar buttons open the exact uploaded Winter 2027 undergraduate calendar locally in a new tab.
+Program requirements link to PDF pages 575–576, and course cards link to their own source pages.
+Some PDF viewers ignore page fragments; use the displayed page number in the PDF viewer if needed.
+
+
+### Editing, clashes and elective planning
+
+Step 3 supports Edit/Save/Cancel on individual meetings and inline option renaming.
+Choose multiple weekdays to add a repeated meeting in one action. Overlap validation rejects an
+entire batch without partially adding days. Changes clear the selected timetable; compare again.
+Conflict messages name both courses/options, meeting times and the exact overlap interval.
+Examples of excluded combinations remain available even when valid schedules were found.
+
+Step 2 includes a reviewed-credit elective tracker for the page-576 categories: 2 additional COMP,
+1 Arts/Languages, 1 Social Science and 13 other courses. Assign a completed non-core course to one
+category only. This records the user's reviewed classification, not official category approval.
+Unassigned slots do not imply that many new courses are required; classify existing credits first.
+Credits moved out of Completed remain listed for review but no longer count in the tracker.
+Core/math requirements and COMP-XXX7 in the additional-COMP category cannot be double-counted.
+
+Elective discovery uses 14 course-description entries from the supplied Winter 2027 calendar.
+Interest keywords and unassigned categories affect ranking; there are no AI calls or paid services.
+Suggestions exclude completed, in-progress and already selected courses. Prerequisites, degree
+applicability, current offerings and seats are unverified; read source links and check UWinsite.
+Official timetable and UWinsite links open the university's website. There is no account sync,
+credential collection, registration automation or live API integration in this release.
+University references: https://www.uwindsor.ca/registrar/541/timetable-information and
+https://ask.uwindsor.ca/app/answers/detail/a_id/549/ (Browse Course Catalog).
