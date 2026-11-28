@@ -169,3 +169,51 @@ Official timetable and UWinsite links open the university's website. There is no
 credential collection, registration automation or live API integration in this release.
 University references: https://www.uwindsor.ca/registrar/541/timetable-information and
 https://ask.uwindsor.ca/app/answers/detail/a_id/549/ (Browse Course Catalog).
+
+
+## Assignment Workload Planner
+
+Open http://127.0.0.1:8080/workload after starting Study Planner.
+1. Add assignments, their exact local deadlines, estimated remaining minutes, importance and next-action notes.
+2. Save usual weekday work hours, an assignment-minute daily budget and preferred block length.
+   Optional date exceptions replace the routine for that date, including weekends or days off (0 minutes).
+3. Follow the first target and daily list. Log actual time, then review the updated plan.
+
+Earlier deadlines come first. Importance breaks matching-deadline ties. Work fills the earliest usable
+windows, with shorter blocks where needed; breaks are not inserted automatically. There is one work
+window per day, a 180-day deadline horizon and a maximum of 100 tracked assignments. Unfit and overdue
+minutes are shown explicitly. Work is never scheduled after its exact deadline; extensions require editing it.
+The total estimate includes logged time after an assignment is added; it cannot be lowered below that time.
+Mark complete ends an assignment without inventing work logs. Pause excludes it from planning; archive
+retains the assignment and history. Logs can be undone. Refresh reads other tabs' saved changes.
+
+Saved PLANNED/COMPLETED exam sessions and the selected course timetable are avoided. Exam daily limits do not cap assignment targets. Actual assignment logs reduce that date's assignment budget.
+These are derived assignment targets, not persistent reservations in the Exam Planner: regenerating exam
+sessions can change available time. Refresh this page after changing other schedules. Weekly course
+patterns inherit the Course Schedule Builder's date range and holiday/alternating-week limitations.
+An out-of-date exam plan is flagged, and its existing saved sessions remain protected until it is rebuilt.
+Assignments have their own routine; exam availability windows do not define assignment work hours.
+
+Everything runs locally, without AI, API keys or service fees. Data uses a separate workload_state table
+in study-planner.db. Existing exam, mistake and course tables are read but not edited by this feature.
+Revision checks reject stale saves from another tab. Run mvn test for model, storage and HTTP checks.
+
+
+## Simpler study-time setup
+
+In Exam Planner Step 3, pick a date range and weekdays, a clearly labeled AM/PM start time,
+and a duration. Preview the actual windows and study sessions, then Save these hours & build my plan.
+This uses the same scheduling algorithm as the saved plan; preview alone writes nothing.
+Dates are limited to the next 180 days. Starts that have passed and dates on/after the last exam
+are skipped with an explanation. There must be at least one eligible selected date.
+On selected dates, existing and new windows are merged, and the full saved windows become available:
+there is no separate cap to enter in this flow. Other dates and completed history are preserved.
+Selected classes are excluded in both previews and newly generated exam plans. Completed exam
+sessions continue to consume their day's allowance and occupy their original scheduled time.
+Legacy windows and optional smaller exam daily limits remain under advanced controls.
+After changing a class timetable, generate an updated exam plan to use its new times.
+
+Assignment work hours are independent of Exam Planner daily limits. No exam setup is required
+for assignments. Assignment targets still avoid selected classes and saved exam sessions; actual
+assignment logs reduce the assignment day's budget. Refresh targets after changing other schedules.
+Assignment targets remain suggestions, not reservations in the exam schedule. No AI or service fees.

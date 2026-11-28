@@ -42,6 +42,8 @@ public class StudyPlannerApp {
     HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 8080), 0);
 
     server.createContext("/", StudyPlannerApp::handle);
+    server.createContext("/study-time", new StudyTimeSetup(Path.of("study-planner.db"), repository, topicRepository, availabilityRepository, planRepository, CLOCK));
+    server.createContext("/workload", new WorkloadPage(new WorkloadStore(Path.of("study-planner.db"), CLOCK)));
     server.createContext("/schedule", new CourseSchedulePage(new CourseScheduleStore(Path.of("study-planner.db"))));
     server.createContext("/topics", new TopicPage(repository, topicRepository, view));
 
