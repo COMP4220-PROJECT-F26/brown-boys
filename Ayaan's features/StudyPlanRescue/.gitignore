@@ -1,0 +1,7 @@
+target/
+out/
+.classpath
+.project
+.settings/
+*.class
+.DS_Store
