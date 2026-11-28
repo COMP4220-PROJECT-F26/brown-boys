@@ -82,8 +82,8 @@ public final class AppView {
         page = page.replace("<!--INITIAL_STEP-->", Integer.toString(errorStep));
 
         page = page.replace("<!--AVAILABILITY-->",
-                AvailabilitySection.render(
-                        availability, clock, availabilityError, availabilityFields, completedByDay, plannedByDay));
+                StudyTimeSetup.wrap(AvailabilitySection.render(
+                        availability, clock, availabilityError, availabilityFields, completedByDay, plannedByDay)));
 
         return page.replace("<!--STUDY_PLAN-->",
                 StudyPlanSection.render(plans, clock, planError));
