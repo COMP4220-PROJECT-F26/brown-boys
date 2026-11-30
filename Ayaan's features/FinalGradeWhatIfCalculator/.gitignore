@@ -1,0 +1,11 @@
+/out/
+/target/
+/build/
+*.class
+*.log
+.DS_Store
+.idea/
+.settings/
+.project
+.classpath
+*.iml
