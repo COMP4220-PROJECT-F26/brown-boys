@@ -1,219 +1,233 @@
 # Study Planner
 
-Requires Java 21, Maven, and Python 3. The application runs locally at http://127.0.0.1:8080.
+One local website for all eight study tools. Open **http://127.0.0.1:8080/home**.
+The left navigation is shared across every page. Your work is saved in `study-planner.db`
+in the project folder; restarting the server does not reset it.
 
-## Update the existing project
+## Start the website
 
-1. Extract the ZIP in Downloads, keeping the `study-planner-final` folder together.
-2. In the Server tab, press Control+C and wait for the `%` prompt.
-3. In a separate Commands tab, run:
+Open the **Overview** at [127.0.0.1:8080/home](http://127.0.0.1:8080/home) to see all eight tools,
+including Study Plan Rescue, Timed Mock Exam Planner, Group Study Time Finder and Final Grade What-If Calculator.
+
+| What you have | Install first |
+| --- | --- |
+| Ready-to-run ZIP with `study-planner.jar` | Java 21 or newer |
+| GitHub clone or source ZIP | A Java 21 or newer **JDK**. The included Maven wrapper downloads Maven and dependencies on the first build. |
+
+Extract the whole ZIP before running a launcher. Leave the launcher window open while you use the site.
+
+- **Mac:** double-click `start-planner.command`, or open Terminal in the folder and run `bash start-planner.command`.
+- **Windows:** double-click `start-planner.bat` after extracting the folder.
+- **Linux:** run `bash start-planner.command` in the folder.
+
+If the browser doesn’t open automatically, visit the Overview link above. Press Control+C in the
+launcher window to stop the app. If port 8080 is already in use, stop the previous server first so
+your browser opens the intended copy.
+
+If you already have study data, keep a backup of `study-planner.db`. Use the same app folder each
+time, or copy the database into the new app folder while both copies are stopped.
+
+## What each tool does
+
+| Tool | Start here | Result |
+| --- | --- | --- |
+| Exam study plan | Add an exam, its topics, and study hours | Study sessions before each exam, with unfit work shown |
+| Assignment workload | Add deadlines, estimates, and usual work hours | Daily targets and a clear next task |
+| Course timetable | Review progress, choose remaining courses, enter offered sections | Compare combinations and select a timetable |
+| Study Plan Rescue | Mark ended sessions completed or missed | Preview and save replacement study time |
+| Mistake Tracker | Save questions and answers, as text or PDFs | Review AI feedback and choose practice items |
+| Timed Mock Exam Planner | Set up practice, optionally linked to an exam | Persistent timer, answer count, and manually entered score |
+| Final Grade What-If Calculator | Enter assessments, weights and known marks | Target calculations and saved hypothetical scenarios |
+| Group Study Time Finder | Add members and their weekly free hours | Find shared time and confirm a meeting |
+
+## How the tools connect
+
+- **One calendar:** selected classes, saved exam sessions, confirmed group meetings involving
+  you, planned mock exams, and running mock timers are visible from Overview.
+- **Keep time clear:** exam planning, Rescue and assignment targets avoid confirmed class,
+  group and mock bookings. Group booking and mock scheduling check existing commitments.
+  Changing a class timetable or calendar booking flags the exam plan for rebuilding.
+- **Real history:** completed and missed exam sessions survive a normal rebuild. Rescue
+  replacements retain a link to the missed session, including after restarting the server.
+- **Assessments to assignments:** choose **Plan this work** on an ungraded assessment to add
+  one linked assignment with its actual deadline and estimate. Reopening it does not duplicate it.
+  Removing the grade assessment keeps the assignment and its work logs.
+- **Practice to mistakes:** a finished mock links to Mistake Tracker. Upload or type the actual
+  questions and answers there; an aggregate score alone cannot identify which answers were wrong.
+- **Refresh after other tabs change:** stale saves are rejected instead of overwriting newer work.
+  Overview also points out overlapping bookings and ended sessions needing a status.
+
+Assignment targets are suggestions, **not reservations** in the exam calendar. Changing exam
+sessions can change the assignment plan; refresh it afterwards. Assignment daily budgets are
+independent of exam daily limits. Logged assignment minutes reduce that date's assignment budget;
+completed exam minutes consume their exam day's limit. Classes, group meetings and mocks block
+clock time but are not counted as completed exam-topic work.
+
+Everything runs in this local app. Group membership is entered manually; this is not an online
+shared account system, and it does not send invitations or synchronize other people's devices.
+Use the same member name across groups for the same person; use distinct names for different
+people. Mark your own member entry as **This is me** to connect those group bookings to your calendar.
+
+## Exam study plan and Rescue
+
+Follow the four steps: exam, topics, study hours, plan. In study hours, choose dates and weekdays,
+a labeled AM/PM start and duration, then **Preview these hours**. The preview explains skipped
+past starts, dates on/after the last exam, and busy time. Save only after checking the actual sessions.
+The range is limited to 180 days. Existing windows merge with new ones on selected dates;
+completed history and other dates are preserved. Advanced controls retain optional smaller daily limits.
+
+Earlier exams are scheduled first, then weaker topics. Work is never placed on or after its exam day.
+Study estimates include minutes already completed and cannot be reduced below those minutes.
+
+In Rescue, explicitly record ended sessions as **Completed** or **Missed** first. Choose a missed
+session or rebuild a week, preview the replacement sessions, then save. Preview alone writes nothing.
+Unrelated plans are preserved when rescuing one missed session. A changed plan requires a fresh preview.
+Rescue uses the same exam topics, availability, daily limits and history as the Exam Planner.
+
+## Assignment workload
+
+Add assignments with exact local deadlines, estimated total work, importance and a next-action note.
+Set usual weekday work hours, assignment minutes per day and a block length. Optional date exceptions
+replace the routine, including weekends or days off. Then follow the daily list and log actual work.
+
+Earlier deadlines come first; importance breaks matching-deadline ties. Work fills the earliest usable
+windows, with shorter blocks where needed. There are no automatic breaks. Overdue and unfit minutes
+are shown explicitly. Estimates cannot drop below logged time. Complete, pause and archive preserve
+history; work logs can be undone. There is one work window per day, a 180-day deadline horizon and
+up to 100 assignments. No exam setup or AI key is required.
+
+## Course timetable
+
+This is a planning checklist for **Honours Applied Computing**, based on the supplied UWindsor
+Winter 2027 undergraduate calendar, not an official graduation audit or registration connection.
+
+1. Confirm the applicable calendar and actual teaching dates. Drag course cards between Still to
+   take, Completed and In progress, or use the accessible Move to menu.
+2. Choose remaining courses and review prerequisites. Completed and in-progress courses are hidden
+   from suggestions. Calendar links open the relevant source page locally.
+3. Enter complete allowed lecture/lab/tutorial section packages. Select multiple weekdays to add
+   a repeated meeting. Edit times directly; invalid batches do not partially save.
+4. Compare combinations and select a timetable. Clashes name both courses and their overlapping
+   times. Changing inputs clears a stale selection, so compare again. Print or save the timetable as PDF.
+
+Optional transcript import is local, with no AI or external upload. Supported input is a text-based
+UWindsor PDF with Course/Description/Attempted/Earned/Grade rows and F/W/S year terms, up to
+5 MB/30 pages. Preview and correct detected categories before applying, then Save & continue.
+Scanned, encrypted and unfamiliar layouts require manual entry. The transcript PDF and its personal
+header are not retained. Repeated credits are counted once; failed/withdrawn and ambiguous rows are
+not silently treated as completed. Confirm transfer credit, equivalents and final-project parts yourself.
+
+Named core/math requirements come from calendar pp. 575–576, with program-wide rules on p. 572.
+The elective tracker records reviewed credits against 2 additional COMP, 1 Arts/Languages,
+1 Social Science and 13 other-course slots. A course can be assigned to only one category;
+core/math credits cannot be counted twice. Classify existing credits before treating empty slots as
+courses still needed. Elective discovery ranks 14 source-calendar entries by interests and unassigned
+categories; it does not verify offerings, seats, eligibility or degree applicability. Check UWinsite.
+
+There is no account sync, credential collection, registration automation or live university API.
+Meetings repeat weekly within the entered date range; holiday exceptions, alternating weeks, travel
+and exam periods are not modeled. Meetings use whole-minute same-day times; adjacent meetings are
+allowed. Explicit asynchronous options have no meetings. Search returns up to 50 combinations with
+a 100,000-node limit, reporting those limits rather than claiming an exhaustive ranking.
+
+## Grades, groups and mock exams
+
+**Grade what-if:** weights may not exceed 100%; an incomplete course outline is clearly flagged.
+Actual grades and hypothetical grades are separate. Save named scenarios without replacing actual
+marks. Targets above what the remaining weight can achieve are reported as impossible, not rounded
+into a misleading pass.
+
+**Group study:** add each member's weekly hours, choose a date range of up to 31 days, and find
+options. Confirming creates a booking; merely viewing a suggestion does not. Existing bookings for
+the same members are protected across groups. Meetings can be edited or cancelled. Availability
+changes do not silently cancel already confirmed meetings.
+
+**Mock exams:** a planned time reserves a calendar slot; only **Start now** starts the timer.
+A mock linked to a saved exam must finish before that exam day. The timer keeps running when the
+page or server is closed, using saved timestamps; pause explicitly for a break. Only one attempt can
+be active. Save answered counts, finish, then enter correct answers yourself. These totals are not
+AI grading. Time-outs and results survive reopening. Archive practice to release its planned time
+while retaining results; restore it before trying again.
+
+## Mistake Tracker and optional Gemini setup
+
+Only AI feedback needs a provider key. The other seven tools and practice self-checks work without one.
+Your existing configuration is kept. To configure a different key, use the Commands tab:
 
 ```bash
-bash "$HOME/Downloads/study-planner-final/install-update.command"
+bash configure-gemini.command
 ```
 
-The installer backs up existing code and the database before copying the update.
-It runs tests and restores the previous code if validation fails. It does not overwrite
-your database, saved PDFs, or API configuration. Keep the backup until satisfied.
+On Windows, run `python scripts/configure_gemini.py` from the repository.
+Use a Google project with **billing disabled**. Type FREE only after checking that project's billing
+state. The app records your confirmation but cannot verify billing using an API key. The key stays
+outside the repository in your user configuration folder. Restart the server after configuration.
+No paid fallback is enabled. Google may use free-tier submissions to improve its products.
 
-4. For a first installation or a changed key, configure Gemini in the Commands tab.
-If the current app is already connected, skip to step 5:
+Install Python only if you want the Gemini setup script or the additional local math check. To
+enable local math checks, run the commands for your OS from the app folder:
 
 ```bash
-bash "$HOME/Documents/study-planner/configure-gemini.command"
+# Mac or Linux
+python3 -m venv .math-env
+.math-env/bin/python3 -m pip install sympy==1.14.0 mpmath==1.3.0
 ```
 
-Use a key from a Google project with **billing disabled**. Type FREE only after checking
-that project's billing state. Press Return at the hidden key prompt to reuse the saved key.
-This confirmation is tied to the key; changing the key requires reconfirmation.
-Google has no per-request free-only switch. The application cannot verify project billing
-using an API key and never enables billing. Free-tier submissions may be used to improve products.
+```bat
+:: Windows Command Prompt
+python -m venv .math-env
+.math-env\Scripts\python.exe -m pip install sympy==1.14.0 mpmath==1.3.0
+```
 
-5. In the Server tab, run:
+Save instructions and answers as text or complete PDFs with diagrams. Confirm every question/subpart
+ID, separated by commas, rather than ranges. Optionally provide stated maximum marks for every ID;
+leave them blank for feedback without a score. An answer key alone does not define maximum marks.
+The independent question review is cached before comparison with your answers. Missing or extra
+question results are rejected. Supported calculations are checked by a restricted local SymPy parser.
+Ambiguous source readings, visual-only evidence and mathematical disagreements need manual review.
+
+Inspect feedback before selecting practice items. Saved retries record your **self-assessment**, not
+an AI-certified result. Read the original question, try again, compare the explanation, and choose
+Got it or Still needs practice. New attempts and earlier attempts remain saved.
+
+Free quotas and provider outages still apply. This integration cannot eliminate HTTP 429/503 or
+connection failures. Completed stages remain cached; failed or incomplete responses do not become
+accepted feedback. No new paid provider, subscription or live grading request was added by this update.
+
+## Development and compatibility
+
+The root Maven reactor builds the four partner modules followed by `web-app`. Shared website sources
+remain under `src/`; web build output remains in root `target/` for the launchers. The partner apps in
+`Ayaan's features/` remain available independently. Their old TSV/JSON files are **not automatically
+imported** into the website; the website uses the shared SQLite database instead.
 
 ```bash
-bash "$HOME/Documents/study-planner/start-planner.command"
+bash start-planner.command --check-only
+# Windows: start-planner.bat --check-only
+npm ci
+npm run test:ui
 ```
 
-Leave that tab running. Use Command+T for a separate Commands tab before pasting other commands.
-The first run installs SymPy in `.math-env` and downloads Maven dependencies. Both are free software.
+Install Node.js 24 with npm for interface tests. Set up the optional Python environment above to
+include the real math bridge test. Java tests use local fixtures or mocked provider responses, and
+interface tests use an isolated local server. Maven creates the runnable `target/study-planner.jar`.
+Run `python scripts/check_app.py` to check the packaged app from an empty folder.
+Run Python math tests with `.math-env/bin/python3 -m unittest discover -s math-tests`
+(or `.math-env\Scripts\python.exe -m unittest discover -s math-tests` on Windows).
 
-## Review an assignment
+## GitHub and project evidence
 
-The existing guided exam planner and Mistake Tracker are included. In Mistake Tracker,
-save instructions and answers, including full PDFs with diagrams. In the feedback step:
+- [Repository and main history](https://github.com/COMP4220-PROJECT-F26/brown-boys)
+- [Project board](https://github.com/orgs/COMP4220-PROJECT-F26/projects/44/views/2)
+- [Burnup chart](https://github.com/orgs/COMP4220-PROJECT-F26/projects/44/insights)
+- [Workload chart](https://github.com/orgs/COMP4220-PROJECT-F26/projects/44/insights/2)
+- [Sprint chart](https://github.com/orgs/COMP4220-PROJECT-F26/projects/44/insights/3)
+- [Pull requests](https://github.com/COMP4220-PROJECT-F26/brown-boys/pulls)
+- [GitHub Actions](https://github.com/COMP4220-PROJECT-F26/brown-boys/actions)
 
-- List every question/subpart ID from the assignment, separated by commas, e.g. `Q1a, Q1b, Q2`.
-- Optionally enter the stated marks for **every** listed ID, e.g. `Q1a=2, Q1b=3, Q2=5`.
-- Leave the marks field blank when there is no marking scheme. An answer key alone cannot define a score.
+Use a feature, bugfix or patch branch for a focused change. Link its issue in the
+pull request. Integrate reviewed work through `develop`, then use a release PR into `main`.
+The included workflow builds and checks the app on Linux, macOS and Windows. Tests use sample data and do not require a Gemini key.
 
-The AI must return the exact confirmed question list. Missing or extra items reject the review.
-Use the same identifiers as the assignment. List each subpart separately; do not enter ranges.
-If the AI misreads the list, check your IDs and choose Read questions again & recheck.
-
-Gemini 4 Hydrogen reads the questions/rubric first without student answers, then compares
-the complete answers. Supported calculations are checked with a restricted local SymPy parser.
-Ambiguous readings, visual-only evidence, and mathematical disagreements need manual review.
-Point allocations prevent invented maximum marks; suggested earned marks still require inspection.
-Older Gemini independent reviews without the new scoring safeguards no longer display an overall score.
-
-## Clearer feedback and practice
-
-The feedback overview separates suggested mistakes, unresolved answers, PDF readings to check,
-and answers that look correct. Open a group to inspect its items. The AI verdict is shown
-separately from source verification; uncertain source readings still prevent a score.
-The explanation comes first; source excerpts and checking details are expandable.
-Select practice items yourself. The selected-item count updates before saving.
-
-Older reviews did not retain the original AI verdict after a source warning. Those items stay
-in "Check this answer"; the update does not infer a verdict from their explanation.
-To separate them, open "Check again or change review settings" and choose "Check saved answers again".
-This makes a new AI comparison and normally reuses the cached question review. It may encounter
-free-service limits. Existing saved mistakes and retry history remain available.
-
-Practice provides three steps: retry the original question, compare the explanation, and save
-your self-assessment. Retry buttons do not call the AI. Refresh to see saved attempts and status.
-
-## Free-service limitations
-
-The configured provider is Google's `gemini-4-hydrogen`. There is no paid model fallback.
-Free quotas and service failures still apply; this update cannot remove HTTP 429 or 503 errors.
-Transient 5xx errors receive at most one retry, within the same three-minute stage deadline.
-Known daily/zero-quota errors are not automatically retried. Completed question reviews are cached.
-Failed or incomplete requests never become accepted feedback. No live grading accuracy or
-provider availability guarantee is made. PDF size/page limits remain visible in the upload form.
-
-## Development
-
-```bash
-mvn test
-```
-
-The tests use local fixtures and mocked HTTP endpoints, not paid or live model calls.
-The math bridge test requires the local SymPy environment installed by the start command.
-Never upload API keys, `.math-env`, `target`, or your database to source control.
-
-
-## Course Schedule Builder
-
-Open http://127.0.0.1:8080/schedule after starting the app.
-1. Confirm the Winter 2027 calendar, set actual teaching dates, and enter completed/in-progress course codes.
-2. Choose term courses. Review prerequisites, restrictions and section pairings yourself.
-3. Add complete allowed lecture/lab/tutorial packages. Add each weekly meeting to its package.
-4. Compare, choose and save a clash-free schedule. Print the saved timetable or save it as a PDF.
-
-Program checklist source: uploaded University of Windsor Winter 2027 Undergraduate Calendar,
-pp. 575–576; program-wide rules p. 572. Course excerpts include their source page numbers.
-The checklist covers the named core/math requirements; electives, exclusions, equivalents,
-transfer credit, averages and Co-op conditions still need university review. This is not a degree audit.
-Check which calendar applies to the student. No live timetable or university registration connection exists.
-Section times are manually entered; offered courses and seats are not inferred from the calendar.
-Weekly patterns only: holidays, alternate weeks, travel time and exam periods are not modeled.
-Use whole-minute same-day meetings. Adjacent classes are allowed. Explicit asynchronous options have no meetings.
-The search returns up to 50 schedules with a 100,000-node limit, in entry order; limits are reported.
-A saved selection must include one full option per course. Editing the inputs clears a stale selection.
-Data is saved in a separate table in study-planner.db. No existing exam or mistake data is changed.
-No AI, API key or paid service is used for this feature. Run mvn test for its automated checks.
-
-
-### Course cards and transcript import
-
-In Step 1, drag cards between Still to take, Completed and In progress, or use each card's
-Move to menu for keyboard/touch access. Search by code or name. Use Add a course for extra subjects.
-Transcript PDF upload is optional. It runs locally using PDF text extraction, without AI or external APIs.
-Supported format: text-based UWindsor Course/Description/Attempted/Earned/Grade rows, F/W/S year terms.
-Choose a PDF up to 5 MB/30 pages. Scanned, password-required or unfamiliar layouts need manual entry.
-Preview the detected groups and adjust categories before applying. Failed/withdrawn attempts, future
-registrations, old blank grades and ambiguous suffixes are not silently marked completed.
-Earned credit is grouped once across repeats; the six-credit final COMP-4990 part can complete the project,
-while an unfinished part alone cannot. Confirm course equivalencies and degree applicability yourself.
-Applying merges only the categories you select. Leave unchanged preserves existing entries.
-Undo restores pre-import categories, including reverting later card moves; confirmation is requested.
-Use Save & continue to persist applied categories. The uploaded PDF and personal header are not stored.
-The parser does not perform OCR or interpret arbitrary universities' transcript formats.
-
-
-### Remaining-course suggestions and calendar links
-
-Step 2 shows remaining core/math courses as searchable cards. Completed and in-progress courses
-are hidden from suggestions, as are satisfied math alternatives and courses already chosen for the term.
-The summary counts named requirement groups only, not graduation completion or remaining electives.
-Custom elective entry remains available. Already completed/in-progress courses cannot be added through it.
-If progress changes after a course is selected, its selection is flagged for manual removal; existing
-section packages are not silently deleted. Removing one of two math alternatives restores the other choice.
-Calendar buttons open the exact uploaded Winter 2027 undergraduate calendar locally in a new tab.
-Program requirements link to PDF pages 575–576, and course cards link to their own source pages.
-Some PDF viewers ignore page fragments; use the displayed page number in the PDF viewer if needed.
-
-
-### Editing, clashes and elective planning
-
-Step 3 supports Edit/Save/Cancel on individual meetings and inline option renaming.
-Choose multiple weekdays to add a repeated meeting in one action. Overlap validation rejects an
-entire batch without partially adding days. Changes clear the selected timetable; compare again.
-Conflict messages name both courses/options, meeting times and the exact overlap interval.
-Examples of excluded combinations remain available even when valid schedules were found.
-
-Step 2 includes a reviewed-credit elective tracker for the page-576 categories: 2 additional COMP,
-1 Arts/Languages, 1 Social Science and 13 other courses. Assign a completed non-core course to one
-category only. This records the user's reviewed classification, not official category approval.
-Unassigned slots do not imply that many new courses are required; classify existing credits first.
-Credits moved out of Completed remain listed for review but no longer count in the tracker.
-Core/math requirements and COMP-XXX7 in the additional-COMP category cannot be double-counted.
-
-Elective discovery uses 14 course-description entries from the supplied Winter 2027 calendar.
-Interest keywords and unassigned categories affect ranking; there are no AI calls or paid services.
-Suggestions exclude completed, in-progress and already selected courses. Prerequisites, degree
-applicability, current offerings and seats are unverified; read source links and check UWinsite.
-Official timetable and UWinsite links open the university's website. There is no account sync,
-credential collection, registration automation or live API integration in this release.
-University references: https://www.uwindsor.ca/registrar/541/timetable-information and
-https://ask.uwindsor.ca/app/answers/detail/a_id/549/ (Browse Course Catalog).
-
-
-## Assignment Workload Planner
-
-Open http://127.0.0.1:8080/workload after starting Study Planner.
-1. Add assignments, their exact local deadlines, estimated remaining minutes, importance and next-action notes.
-2. Save usual weekday work hours, an assignment-minute daily budget and preferred block length.
-   Optional date exceptions replace the routine for that date, including weekends or days off (0 minutes).
-3. Follow the first target and daily list. Log actual time, then review the updated plan.
-
-Earlier deadlines come first. Importance breaks matching-deadline ties. Work fills the earliest usable
-windows, with shorter blocks where needed; breaks are not inserted automatically. There is one work
-window per day, a 180-day deadline horizon and a maximum of 100 tracked assignments. Unfit and overdue
-minutes are shown explicitly. Work is never scheduled after its exact deadline; extensions require editing it.
-The total estimate includes logged time after an assignment is added; it cannot be lowered below that time.
-Mark complete ends an assignment without inventing work logs. Pause excludes it from planning; archive
-retains the assignment and history. Logs can be undone. Refresh reads other tabs' saved changes.
-
-Saved PLANNED/COMPLETED exam sessions and the selected course timetable are avoided. Exam daily limits do not cap assignment targets. Actual assignment logs reduce that date's assignment budget.
-These are derived assignment targets, not persistent reservations in the Exam Planner: regenerating exam
-sessions can change available time. Refresh this page after changing other schedules. Weekly course
-patterns inherit the Course Schedule Builder's date range and holiday/alternating-week limitations.
-An out-of-date exam plan is flagged, and its existing saved sessions remain protected until it is rebuilt.
-Assignments have their own routine; exam availability windows do not define assignment work hours.
-
-Everything runs locally, without AI, API keys or service fees. Data uses a separate workload_state table
-in study-planner.db. Existing exam, mistake and course tables are read but not edited by this feature.
-Revision checks reject stale saves from another tab. Run mvn test for model, storage and HTTP checks.
-
-
-## Simpler study-time setup
-
-In Exam Planner Step 3, pick a date range and weekdays, a clearly labeled AM/PM start time,
-and a duration. Preview the actual windows and study sessions, then Save these hours & build my plan.
-This uses the same scheduling algorithm as the saved plan; preview alone writes nothing.
-Dates are limited to the next 180 days. Starts that have passed and dates on/after the last exam
-are skipped with an explanation. There must be at least one eligible selected date.
-On selected dates, existing and new windows are merged, and the full saved windows become available:
-there is no separate cap to enter in this flow. Other dates and completed history are preserved.
-Selected classes are excluded in both previews and newly generated exam plans. Completed exam
-sessions continue to consume their day's allowance and occupy their original scheduled time.
-Legacy windows and optional smaller exam daily limits remain under advanced controls.
-After changing a class timetable, generate an updated exam plan to use its new times.
-
-Assignment work hours are independent of Exam Planner daily limits. No exam setup is required
-for assignments. Assignment targets still avoid selected classes and saved exam sessions; actual
-assignment logs reduce the assignment day's budget. Refresh targets after changing other schedules.
-Assignment targets remain suggestions, not reservations in the exam schedule. No AI or service fees.
+Keep `study-planner.db`, uploaded personal work, API keys, `.math-env`, `target`,
+`node_modules`, logs and backup files outside source control.
