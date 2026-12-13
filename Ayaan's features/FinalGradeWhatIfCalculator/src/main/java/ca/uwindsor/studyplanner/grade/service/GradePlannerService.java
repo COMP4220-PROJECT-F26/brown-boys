@@ -8,7 +8,9 @@ import java.util.stream.Collectors;
 public final class GradePlannerService {
     private static final double EPS = 1e-7;
     private final PlannerData data;
-    public GradePlannerService(PlannerData data) { this.data = Objects.requireNonNull(data); }
+    private final java.time.Clock clock;
+    public GradePlannerService(PlannerData data) { this(data, java.time.Clock.systemDefaultZone()); }
+    public GradePlannerService(PlannerData data, java.time.Clock clock) { this.data = Objects.requireNonNull(data); this.clock = Objects.requireNonNull(clock); }
     public PlannerData data() { return data; }
     public List<Assessment> assessmentsFor(String courseId) {
         return data.assessments().stream().filter(a -> a.courseId().equals(courseId)).collect(Collectors.toList());
@@ -60,7 +62,7 @@ public final class GradePlannerService {
             .map(Assessment::id).collect(Collectors.toSet());
         Map<String,Double> valid = new LinkedHashMap<>();
         predictions.forEach((id, grade) -> { if (pendingIds.contains(id)) valid.put(id, grade); });
-        GradeScenario scenario = new GradeScenario(UUID.randomUUID().toString(),courseId,name,target,LocalDateTime.now(),valid);
+        GradeScenario scenario = new GradeScenario(UUID.randomUUID().toString(),courseId,name,target,LocalDateTime.now(clock),valid);
         data.scenarios().add(scenario); return scenario;
     }
     public void deleteScenario(String id) {

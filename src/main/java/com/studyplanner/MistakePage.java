@@ -26,6 +26,7 @@ public final class MistakePage implements HttpHandler {
     int step = 1;
     Map<String, List<String>> fields = Map.of();
     try {
+      if (!HttpSupport.allowLocalPost(exchange)) return;
       String path = exchange.getRequestURI().getPath();
       String method = exchange.getRequestMethod();
       if ("POST".equals(method)) {
@@ -376,10 +377,6 @@ public final class MistakePage implements HttpHandler {
 
   private static void send(HttpExchange e, int status, String type, String text)
       throws IOException {
-    byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
-    e.getResponseHeaders().set("Content-Type", type + "; charset=UTF-8");
-    e.getResponseHeaders().set("Cache-Control", "no-store");
-    e.sendResponseHeaders(status, bytes.length);
-    e.getResponseBody().write(bytes);
+    HttpSupport.send(e, status, type, text, "mistakes");
   }
 }

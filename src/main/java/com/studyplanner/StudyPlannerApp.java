@@ -2,9 +2,12 @@ package com.studyplanner;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
+import java.awt.Desktop;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.BindException;
 import java.net.InetSocketAddress;
+import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
@@ -39,12 +42,35 @@ public class StudyPlannerApp {
     planRepository = new PlanRepository(Path.of("study-planner.db"));
     view = new AppView(repository, topicRepository, availabilityRepository, planRepository, CLOCK);
 
-    HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 8080), 0);
+    HttpServer server;
+    try {
+      server = HttpServer.create(new InetSocketAddress("127.0.0.1", 8080), 0);
+    } catch (BindException occupied) {
+      System.err.println("Port 8080 is already in use. Stop the previous Study Planner server, then start this copy again.");
+      System.exit(1);
+      return;
+    }
 
     server.createContext("/", StudyPlannerApp::handle);
-    server.createContext("/study-time", new StudyTimeSetup(Path.of("study-planner.db"), repository, topicRepository, availabilityRepository, planRepository, CLOCK));
-    server.createContext("/workload", new WorkloadPage(new WorkloadStore(Path.of("study-planner.db"), CLOCK)));
-    server.createContext("/schedule", new CourseSchedulePage(new CourseScheduleStore(Path.of("study-planner.db"))));
+    var suite = new SuitePage(new SuiteStore(Path.of("study-planner.db"), CLOCK));
+    for (String path :
+        java.util.List.of(
+            "/home", "/grades", "/groups", "/mock-exams", "/rescue", "/suite", "/assets"))
+      server.createContext(path, suite);
+
+    server.createContext(
+        "/study-time",
+        new StudyTimeSetup(
+            Path.of("study-planner.db"),
+            repository,
+            topicRepository,
+            availabilityRepository,
+            planRepository,
+            CLOCK));
+    server.createContext(
+        "/workload", new WorkloadPage(new WorkloadStore(Path.of("study-planner.db"), CLOCK)));
+    server.createContext(
+        "/schedule", new CourseSchedulePage(new CourseScheduleStore(Path.of("study-planner.db"))));
     server.createContext("/topics", new TopicPage(repository, topicRepository, view));
 
     var mistakes = new MistakeStore(Path.of("study-planner.db"));
@@ -66,13 +92,29 @@ public class StudyPlannerApp {
 
     server.start();
 
-    System.out.println("Study Planner: http://127.0.0.1:8080");
+    System.out.println("Study Planner: http://127.0.0.1:8080/home");
     System.out.println("Database: " + Path.of("study-planner.db").toAbsolutePath());
     System.out.println("Press Control+C to stop.");
+    if (java.util.Arrays.asList(args).contains("--open-browser")) {
+      openBrowser();
+    }
+  }
+
+  private static void openBrowser() {
+    if (!Desktop.isDesktopSupported()) return;
+    try {
+      Desktop desktop = Desktop.getDesktop();
+      if (desktop.isSupported(Desktop.Action.BROWSE)) {
+        desktop.browse(URI.create("http://127.0.0.1:8080/home"));
+      }
+    } catch (IOException | UnsupportedOperationException e) {
+      System.out.println("Open http://127.0.0.1:8080/home in your browser.");
+    }
   }
 
   private static void handle(HttpExchange exchange) throws IOException {
     try {
+      if (!HttpSupport.allowLocalPost(exchange)) return;
       String path = exchange.getRequestURI().getPath();
       String method = exchange.getRequestMethod();
 
@@ -236,13 +278,6 @@ public class StudyPlannerApp {
 
   private static void send(HttpExchange exchange, int status, String type, String text)
       throws IOException {
-
-    byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
-
-    exchange.getResponseHeaders().set("Content-Type", type + "; charset=UTF-8");
-    exchange.getResponseHeaders().set("Cache-Control", "no-store");
-
-    exchange.sendResponseHeaders(status, bytes.length);
-    exchange.getResponseBody().write(bytes);
+    HttpSupport.send(exchange, status, type, text, "exams");
   }
 }
