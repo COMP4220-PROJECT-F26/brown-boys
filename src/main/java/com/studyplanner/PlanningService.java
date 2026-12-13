@@ -86,7 +86,7 @@ public final class PlanningService {
     }
 
     return new StudyPlanner()
-        .generate(tasks, availability.withoutClassMeetings(slots), limits, completed, clock);
+        .generate(tasks, availability.withoutClassMeetings(slots, clock), limits, completed, clock);
   }
 
   public PlanRepository.SavedPlan complete(long id) throws SQLException {

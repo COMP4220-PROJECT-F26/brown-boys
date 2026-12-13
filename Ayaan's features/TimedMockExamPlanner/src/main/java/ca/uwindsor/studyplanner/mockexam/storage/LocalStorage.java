@@ -8,7 +8,7 @@ import java.time.*;
 import java.util.*;
 
 /** Small local store, kept separate from Study Plan Rescue's data. */
-public final class LocalStorage {
+public class LocalStorage {
     private static final String HEADER = "TIMED_MOCK_EXAMS\t1";
     private final Path file;
 

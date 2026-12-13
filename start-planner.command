@@ -1,16 +1,37 @@
 #!/bin/bash
 set -euo pipefail
-PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-cd "$PROJECT_DIR"
-command -v java >/dev/null || { echo "Install Java 21 first."; exit 1; }
-command -v mvn >/dev/null || { echo "Install Maven first: brew install maven"; exit 1; }
-if [[ ! -x .math-env/bin/python3 ]] || ! .math-env/bin/python3 -I -c 'import sympy; assert sympy.__version__ == "1.14.0"' >/dev/null 2>&1; then
-  command -v python3 >/dev/null || { echo "Install Python 3 first: brew install python"; exit 1; }
-  python3 -m venv .math-env
-  .math-env/bin/python3 -m pip install --disable-pip-version-check 'sympy==1.14.0' 'mpmath==1.3.0'
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+
+JAVA_BIN=java
+if [[ -n "${JAVA_HOME:-}" ]]; then
+  JAVA_BIN="$JAVA_HOME/bin/java"
 fi
-mvn test org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy-dependencies
-if [[ "${1:-}" == --check-only ]]; then exit 0; fi
-echo "Open http://127.0.0.1:8080"
-echo "Leave this Server tab running. Use Command+T for a separate Commands tab."
-exec java -cp "target/classes:target/dependency/*" com.studyplanner.StudyPlannerApp
+java_major=$("$JAVA_BIN" -XshowSettings:properties -version 2>&1 |
+  awk '/java\.specification\.version = / { print $NF }' || true)
+if [[ ! "$java_major" =~ ^[0-9]+$ ]] || (( java_major < 21 )); then
+  echo 'Install Java 21 or newer, then open this launcher again.'
+  exit 1
+fi
+
+if [[ "${1:-}" == --check-only ]]; then
+  bash ./mvnw package
+  exit 0
+fi
+
+if [[ -f study-planner.jar ]]; then
+  app=study-planner.jar
+else
+  if [[ -n "${JAVA_HOME:-}" ]]; then
+    javac_bin="$JAVA_HOME/bin/javac"
+  else
+    javac_bin=javac
+  fi
+  if ! "$javac_bin" -version >/dev/null 2>&1; then
+    echo 'Building from GitHub needs the Java 21 JDK. Install the JDK or use the prebuilt app.'
+    exit 1
+  fi
+  echo 'Building Study Planner. The first build downloads dependencies.'
+  bash ./mvnw -DskipTests package
+  app=target/study-planner.jar
+fi
+exec "$JAVA_BIN" -jar "$app" --open-browser
