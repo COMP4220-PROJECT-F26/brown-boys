@@ -102,10 +102,6 @@ public final class WorkloadStore {
           }
         }
     }
-    for (var booking :
-        SharedCalendar.entries(
-            url, LocalDate.now(clock), LocalDate.now(clock).plusDays(180), clock, false))
-      if (!booking.kind().equals("Class")) busy.add(SharedCalendar.busy(booking));
     var root = AssignmentReview.JSON.createObjectNode();
     root.set("state", state);
     root.set(

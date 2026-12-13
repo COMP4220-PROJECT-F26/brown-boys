@@ -230,12 +230,7 @@ public final class AvailabilityRepository {
   /** The selected class timetable is busy time, not a study window. */
   public List<AvailabilitySlot> withoutClassMeetings(List<AvailabilitySlot> slots)
       throws SQLException {
-    return withoutClassMeetings(slots, java.time.Clock.systemDefaultZone());
-  }
-
-  public List<AvailabilitySlot> withoutClassMeetings(
-      List<AvailabilitySlot> slots, java.time.Clock clock) throws SQLException {
-    return SharedCalendar.free(databaseUrl, slots, clock);
+    return StudyTimeSetup.withoutClasses(databaseUrl, slots);
   }
 
   private static int minuteOfDay(LocalTime time) {

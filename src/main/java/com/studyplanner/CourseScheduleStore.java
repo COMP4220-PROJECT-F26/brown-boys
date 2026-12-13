@@ -42,36 +42,28 @@ public final class CourseScheduleStore {
     if (revision < 0) throw new IllegalArgumentException("Reload the saved schedule first.");
     String json = AssignmentReview.JSON.writeValueAsString(state);
     try (var c = Database.open(url)) {
-      c.setAutoCommit(false);
-      try {
-        if (revision == 0) {
-          try (var s =
-              c.prepareStatement(
-                  "INSERT OR IGNORE INTO course_schedule_state(id,revision,json) VALUES(1,1,?)")) {
-            s.setString(1, json);
-            if (s.executeUpdate() != 1)
-              throw new IllegalArgumentException(
-                  "Another tab saved a newer version. Reload before saving; your entries have not"
-                      + " been replaced.");
-          }
-        } else
-          try (var s =
-              c.prepareStatement(
-                  "UPDATE course_schedule_state SET revision=revision+1,json=? WHERE id=1 AND"
-                      + " revision=?")) {
-            s.setString(1, json);
-            s.setLong(2, revision);
-            if (s.executeUpdate() != 1)
-              throw new IllegalArgumentException(
-                  "Another tab saved a newer version. Reload before saving; your entries have not"
-                      + " been replaced.");
-          }
-        SharedCalendar.dirty(c);
-        c.commit();
-      } catch (Exception error) {
-        c.rollback();
-        throw error;
-      }
+      if (revision == 0) {
+        try (var s =
+            c.prepareStatement(
+                "INSERT OR IGNORE INTO course_schedule_state(id,revision,json) VALUES(1,1,?)")) {
+          s.setString(1, json);
+          if (s.executeUpdate() != 1)
+            throw new IllegalArgumentException(
+                "Another tab saved a newer version. Reload before saving; your entries have not"
+                    + " been replaced.");
+        }
+      } else
+        try (var s =
+            c.prepareStatement(
+                "UPDATE course_schedule_state SET revision=revision+1,json=? WHERE id=1 AND"
+                    + " revision=?")) {
+          s.setString(1, json);
+          s.setLong(2, revision);
+          if (s.executeUpdate() != 1)
+            throw new IllegalArgumentException(
+                "Another tab saved a newer version. Reload before saving; your entries have not"
+                    + " been replaced.");
+        }
     }
     state.put("revision", revision + 1);
   }

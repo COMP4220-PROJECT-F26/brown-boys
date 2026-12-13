@@ -207,7 +207,7 @@ public final class RescueEngine {
                 }
                 long free = Duration.between(slot, nextBusy).toMinutes();
                 int minutes = (int) Math.min(Math.min(free, (long) chunkMinutes), (long) due);
-                if (minutes < 1) { slot = nextBusy.isAfter(slot) ? nextBusy : slot.plusMinutes(5); continue; }
+                if (minutes < 5) { slot = nextBusy.isAfter(slot) ? nextBusy : slot.plusMinutes(5); continue; }
                 String identity = goal.id() + "|" + (missedSourceId.isEmpty() ? "" : missedSourceId + "|")
                         + slot + "|" + minutes;
                 String deterministicId = UUID.nameUUIDFromBytes(
