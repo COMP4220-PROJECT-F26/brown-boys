@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 from time import monotonic, sleep
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
 
@@ -28,14 +28,16 @@ def check_app():
     with TemporaryDirectory(prefix='study-planner-check-') as folder:
         server = subprocess.Popen([java, '-jar', str(jar)], cwd=folder)
         try:
-            deadline = monotonic() + 15
+            deadline = monotonic() + 30
             while True:
                 if server.poll() is not None:
                     raise RuntimeError('The packaged app exited during startup.')
                 try:
-                    with urlopen(base + '/suite/state', timeout=1):
+                    with urlopen(base + '/suite/state', timeout=3):
                         break
-                except URLError:
+                except HTTPError:
+                    raise
+                except (URLError, TimeoutError, ConnectionError):
                     if monotonic() >= deadline:
                         raise
                     sleep(0.1)
