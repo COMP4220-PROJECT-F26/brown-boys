@@ -1,7 +1,6 @@
 
 # Build files
 target/
-/study-planner.jar
 *.class
 
 # Python environment and cache
@@ -30,6 +29,3 @@ gemini.free-project
 
 # Node dependencies
 node_modules/
-
-# Maven reactor metadata (web output remains in target/)
-.reactor-target/

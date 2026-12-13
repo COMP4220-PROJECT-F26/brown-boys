@@ -15,7 +15,6 @@ public final class CourseSchedulePage implements HttpHandler {
 
   public void handle(HttpExchange x) throws IOException {
     try {
-      if (!HttpSupport.allowLocalPost(x)) return;
       String path = x.getRequestURI().getPath(), method = x.getRequestMethod();
       if (method.equals("POST")) {
         String origin = x.getRequestHeaders().getFirst("Origin"),
@@ -151,6 +150,11 @@ public final class CourseSchedulePage implements HttpHandler {
 
   private static void send(HttpExchange x, int status, String type, String text)
       throws IOException {
-    HttpSupport.send(x, status, type, text, "schedule");
+    byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+    x.getResponseHeaders().set("Content-Type", type + "; charset=UTF-8");
+    x.getResponseHeaders().set("Cache-Control", "no-store");
+    x.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
+    x.sendResponseHeaders(status, bytes.length);
+    x.getResponseBody().write(bytes);
   }
 }

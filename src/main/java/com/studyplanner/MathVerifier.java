@@ -11,11 +11,7 @@ public class MathVerifier {
   private final Path python, script;
 
   public MathVerifier() {
-    this(
-        System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("win")
-            ? Path.of(".math-env", "Scripts", "python.exe")
-            : Path.of(".math-env", "bin", "python3"),
-        Path.of("scripts", "check_math.py"));
+    this(Path.of(".math-env", "bin", "python3"), Path.of("scripts", "check_math.py"));
   }
 
   MathVerifier(Path python, Path script) {
@@ -23,19 +19,12 @@ public class MathVerifier {
     this.script = script;
   }
 
-  boolean installed() {
-    return Files.isExecutable(python) && Files.isRegularFile(script);
-  }
-
   public Result check(String expected, String actual) {
     if (expected.isBlank() || actual.isBlank())
       return new Result("unsupported", "", "", "No supported polynomial comparison was supplied.");
-    if (!installed())
+    if (!Files.isExecutable(python) || !Files.isRegularFile(script))
       return new Result(
-          "unavailable",
-          "",
-          "",
-          "Local math checks are not installed. See the optional math-check setup in README.md.");
+          "unavailable", "", "", "Local math checks are not installed. Run start-planner.command to install them.");
     Process process = null;
     try {
       process =

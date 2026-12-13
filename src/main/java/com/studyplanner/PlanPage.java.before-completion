@@ -1,0 +1,71 @@
+package com.studyplanner;
+
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpHandler;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.sql.SQLException;
+
+public final class PlanPage implements HttpHandler {
+
+    private final PlanningService service;
+    private final AppView view;
+
+    public PlanPage(PlanningService service, AppView view) {
+        this.service = service;
+        this.view = view;
+    }
+
+    @Override
+    public void handle(HttpExchange exchange) throws IOException {
+        try {
+            if (!"/plan".equals(exchange.getRequestURI().getPath())) {
+                send(exchange, 404, "text/plain", "Page not found.");
+                return;
+            }
+
+            if ("GET".equals(exchange.getRequestMethod())) {
+                redirect(exchange);
+                return;
+            }
+
+            if (!"POST".equals(exchange.getRequestMethod())) {
+                exchange.getResponseHeaders().set("Allow", "GET, POST");
+                send(exchange, 405, "text/plain", "Method not allowed.");
+                return;
+            }
+
+            try {
+                service.generate();
+                redirect(exchange);
+            } catch (IllegalArgumentException exception) {
+                send(exchange, 400, "text/html",
+                        view.planError(exception.getMessage()));
+            }
+        } catch (SQLException exception) {
+            exception.printStackTrace();
+            send(exchange, 500, "text/plain",
+                    "The plan could not be saved. Please try again.");
+        } finally {
+            exchange.close();
+        }
+    }
+
+    private static void redirect(HttpExchange exchange) throws IOException {
+        exchange.getResponseHeaders().set("Location", "/#study-plan");
+        exchange.sendResponseHeaders(303, -1);
+    }
+
+    private static void send(
+            HttpExchange exchange, int status, String type, String text)
+            throws IOException {
+
+        byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+        exchange.getResponseHeaders().set(
+                "Content-Type", type + "; charset=UTF-8");
+        exchange.getResponseHeaders().set("Cache-Control", "no-store");
+        exchange.sendResponseHeaders(status, bytes.length);
+        exchange.getResponseBody().write(bytes);
+    }
+}

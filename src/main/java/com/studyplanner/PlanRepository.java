@@ -108,13 +108,12 @@ public final class PlanRepository {
             for (String table : List.of("exams", "topics")) {
                 String column = table.equals("exams") ? "exam_id" : "topic_id";
 
-                statement.executeUpdate("DROP TRIGGER IF EXISTS plan_cleanup_" + table);
                 statement.executeUpdate("""
                         CREATE TRIGGER IF NOT EXISTS plan_cleanup_%s
                         AFTER DELETE ON %s
                         BEGIN
                             DELETE FROM study_plan_sessions
-                            WHERE %s = OLD.id AND status = 'PLANNED';
+                            WHERE %s = OLD.id AND status <> 'COMPLETED';
 
                             DELETE FROM study_plan_shortfalls
                             WHERE %s = OLD.id;
@@ -154,7 +153,7 @@ public final class PlanRepository {
                 try (Statement statement = connection.createStatement()) {
                     statement.executeUpdate("""
                             DELETE FROM study_plan_sessions
-                            WHERE status = 'PLANNED'
+                            WHERE status <> 'COMPLETED'
                             """);
                     statement.executeUpdate("DELETE FROM study_plan_shortfalls");
                 }
