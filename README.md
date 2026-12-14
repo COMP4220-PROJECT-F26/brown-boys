@@ -16,9 +16,9 @@ including Study Plan Rescue, Timed Mock Exam Planner, Group Study Time Finder an
 
 Extract the whole ZIP before running a launcher. Leave the launcher window open while you use the site.
 
-- **Mac:** double-click `start-planner.command`, or open Terminal in the folder and run `bash start-planner.command`.
+- **Mac:** open Terminal in the folder and run `bash start-planner.sh`.
 - **Windows:** double-click `start-planner.bat` after extracting the folder.
-- **Linux:** run `bash start-planner.command` in the folder.
+- **Linux:** run `bash start-planner.sh` in the folder.
 
 If the browser doesn’t open automatically, visit the Overview link above. Press Control+C in the
 launcher window to stop the app. If port 8080 is already in use, stop the previous server first so
@@ -152,10 +152,10 @@ while retaining results; restore it before trying again.
 ## Mistake Tracker and optional Gemini setup
 
 Only AI feedback needs a provider key. The other seven tools and practice self-checks work without one.
-Your existing configuration is kept. To configure a different key, use the Commands tab:
+To set your key, open Terminal in the app folder:
 
 ```bash
-bash configure-gemini.command
+python3 scripts/configure_gemini.py
 ```
 
 On Windows, run `python scripts/configure_gemini.py` from the repository.
@@ -197,12 +197,11 @@ accepted feedback. No new paid provider, subscription or live grading request wa
 ## Development and compatibility
 
 The root Maven reactor builds the four partner modules followed by `web-app`. Shared website sources
-remain under `src/`; web build output remains in root `target/` for the launchers. The partner apps in
-`Ayaan's features/` remain available independently. Their old TSV/JSON files are **not automatically
-imported** into the website; the website uses the shared SQLite database instead.
+live under `src/` and the four feature modules supply their Java logic and tests. The web app uses
+one SQLite database. Data from the earlier standalone prototypes stays in their original files.
 
 ```bash
-bash start-planner.command --check-only
+bash start-planner.sh --check-only
 # Windows: start-planner.bat --check-only
 npm ci
 npm run test:ui

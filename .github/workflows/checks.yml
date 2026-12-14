@@ -48,7 +48,7 @@ jobs:
       - name: Build and run Java tests on macOS or Linux
         if: runner.os != 'Windows'
         shell: bash
-        run: bash start-planner.command --check-only
+        run: bash start-planner.sh --check-only
       - name: Build and run Java tests on Windows
         if: runner.os == 'Windows'
         shell: cmd
