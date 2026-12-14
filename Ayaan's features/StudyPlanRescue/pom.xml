@@ -23,10 +23,6 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version>
       </plugin>
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.1.0</version>
-        <configuration><mainClass>ca.uwindsor.studyplanner.rescue.ui.RescueApp</mainClass></configuration>
-      </plugin>
     </plugins>
   </build>
 </project>
