@@ -69,46 +69,7 @@ public final class StudyTimeSetup implements HttpHandler {
 
   public static List<AvailabilitySlot> withoutClasses(String url, List<AvailabilitySlot> slots)
       throws SQLException {
-    JsonNode schedule;
-    try (var c = Database.open(url)) {
-      try {
-        schedule = AssignmentReview.JSON.readTree(classJson(c));
-      } catch (IOException e) {
-        throw new SQLException("The saved course timetable could not be read.", e);
-      }
-    }
-    var selected = new HashSet<String>();
-    schedule.path("selected").forEach(n -> selected.add(n.asText()));
-    if (selected.isEmpty()) return List.copyOf(slots);
-    try {
-      var first = LocalDate.parse(schedule.path("startDate").asText());
-      var last = LocalDate.parse(schedule.path("endDate").asText());
-      var out = new ArrayList<AvailabilitySlot>();
-      for (var slot : slots) {
-        var occupied = new ArrayList<WorkloadPlanner.Busy>();
-        var date = slot.date();
-        if (!date.isBefore(first) && !date.isAfter(last))
-          for (var course : schedule.path("courses"))
-            for (var option : course.path("options"))
-              if (selected.contains(option.path("id").asText()))
-                for (var meeting : option.path("meetings"))
-                  if (meeting.path("day").asInt() == date.getDayOfWeek().getValue())
-                    occupied.add(
-                        new WorkloadPlanner.Busy(
-                            date.atTime(LocalTime.parse(meeting.path("start").asText())),
-                            date.atTime(LocalTime.parse(meeting.path("end").asText())),
-                            "Class"));
-        for (var free :
-            WorkloadPlanner.subtract(
-                new WorkloadPlanner.Busy(
-                    date.atTime(slot.start()), date.atTime(slot.end()), "Study"),
-                occupied))
-          out.add(new AvailabilitySlot(date, free.start().toLocalTime(), free.end().toLocalTime()));
-      }
-      return List.copyOf(out);
-    } catch (RuntimeException e) {
-      throw new SQLException("Check your saved class dates and times in Course schedules.", e);
-    }
+    return SharedCalendar.free(url, slots, Clock.systemDefaultZone());
   }
 
   ObjectNode snapshot() throws Exception {
@@ -145,13 +106,14 @@ public final class StudyTimeSetup implements HttpHandler {
     root.put("savedPlan", plans.read().map(Object::toString).orElse(""));
     try (var c = Database.open(url)) {
       root.put("classes", classJson(c));
+      root.set("bookings", SharedCalendar.saved(c, "suite_state"));
     }
     String revision =
         HexFormat.of()
             .formatHex(
                 MessageDigest.getInstance("SHA-256")
                     .digest(root.toString().getBytes(StandardCharsets.UTF_8)));
-    root.remove(List.of("classes", "savedPlan"));
+    root.remove(List.of("classes", "savedPlan", "bookings"));
     root.put("revision", revision);
     root.put("today", LocalDate.now(clock).toString());
     root.put("now", LocalDateTime.now(clock).withSecond(0).withNano(0).toString());
@@ -328,7 +290,7 @@ public final class StudyTimeSetup implements HttpHandler {
                 .mapToInt(AvailabilitySlot::minutes)
                 .sum(),
         usable =
-            availability.withoutClassMeetings(proposal.slots).stream()
+            availability.withoutClassMeetings(proposal.slots, clock).stream()
                 .filter(s -> proposal.changed.contains(s.date()))
                 .mapToInt(AvailabilitySlot::minutes)
                 .sum();

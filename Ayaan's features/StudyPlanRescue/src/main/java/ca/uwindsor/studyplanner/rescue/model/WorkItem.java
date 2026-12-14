@@ -15,8 +15,8 @@ public record WorkItem(String id, String course, String topic, LocalDate examDat
         if (id.isBlank() || course.isBlank() || topic.isBlank()) {
             throw new IllegalArgumentException("ID, course and topic cannot be empty.");
         }
-        if (targetMinutes < 5 || targetMinutes > 100_000) {
-            throw new IllegalArgumentException("Study target must be between 5 and 100000 minutes.");
+        if (targetMinutes < 0 || targetMinutes > 100_000) {
+            throw new IllegalArgumentException("Study target must be between 0 and 100000 minutes.");
         }
         if (confidence < 1 || confidence > 5) {
             throw new IllegalArgumentException("Confidence must be between 1 and 5.");

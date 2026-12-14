@@ -316,9 +316,10 @@ public class GeminiGradingTest {
 
   @Test
   public void realMathBridgeCatchesKnownPolynomialDiscrepancyWhenInstalled() {
-    Assume.assumeTrue(Files.isExecutable(Path.of(".math-env/bin/python3")));
+    var verifier = new MathVerifier();
+    Assume.assumeTrue(verifier.installed());
     var check =
-        new MathVerifier()
+        verifier
             .check("(x-(-b+sqrt(b**2-4*c))/2)*(x-(-b-sqrt(b**2-4*c))/2)", "x**2+b*x+a*c");
     assertEquals("mismatch", check.result());
     assertTrue(check.expected().contains("c"));

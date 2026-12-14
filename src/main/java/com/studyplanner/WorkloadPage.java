@@ -14,6 +14,7 @@ public final class WorkloadPage implements HttpHandler {
 
   public void handle(HttpExchange x) throws IOException {
     try {
+      if (!HttpSupport.allowLocalPost(x)) return;
       String path = x.getRequestURI().getPath(), method = x.getRequestMethod();
       if (method.equals("POST")) {
         String origin = x.getRequestHeaders().getFirst("Origin"),
@@ -100,11 +101,6 @@ public final class WorkloadPage implements HttpHandler {
 
   private static void send(HttpExchange x, int status, String type, String text)
       throws IOException {
-    byte[] b = text.getBytes(StandardCharsets.UTF_8);
-    x.getResponseHeaders().set("Content-Type", type + "; charset=UTF-8");
-    x.getResponseHeaders().set("Cache-Control", "no-store");
-    x.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
-    x.sendResponseHeaders(status, b.length);
-    x.getResponseBody().write(b);
+    HttpSupport.send(x, status, type, text, "workload");
   }
 }
